@@ -1,0 +1,50 @@
+# Lean 4 Formalization Barriers and Scope Audit (`sylver-coinage-openings`)
+
+This file records the exact boundary between what is proved in pure-kernel Lean 4 (`SylverCoinage`, exposed via all 36 compared theorems in `Challenge.lean` / `Solution.lean` / `comparator.json`, zero `sorry`, zero `native_decide`, standard 3 axioms only) and what remains outside Lean 4 as literature-dependent reductions or large compute-scale tables/open problems.
+
+**Authorship & Review Notice:** Generated and checked by AI systems. No human mathematician has yet refereed the proof.
+
+---
+
+## 1. Upgraded Coverage Summary (36/36 Compared Pure-Kernel Lean 4 Theorems)
+
+In addition to exposing all algebraic and theoretical theorems from the original 184-declaration `SylverCoinage` library in `Challenge.lean` / `comparator.json`, this Max-Compared-Lean package proves the slice-7 period-6 shift counterexample (`Q2`), the entire `H_2..H_{30}` ordinary-semigroup crossover — including exact winning-move uniqueness `W(H_{14}) = {5}`, `W(H_{20}) = {5}`, `W(H_{22}) = {7}`, `W(H_{26}) = {12}`, and re-stabilizations `H_{24}, H_{28}, H_{30} ∈ P` — the exact winning-move sets `W(5, 41) = {39, 42}` and `W(5, 42) = {41, 43}`, and the key finite refutations in pure-kernel Lean 4 (`SylverCoinage/KunzSlice7.lean`, `SylverCoinage/Crossover.lean`, `SylverCoinage/CrossoverUniq20.lean`, `SylverCoinage/CrossoverUniq22*.lean`, `SylverCoinage/CertTree.lean`, `SylverCoinage/OrdinaryH24*.lean`, `SylverCoinage/Ord2630*.lean`, `SylverCoinage/Ordinary2630.lean`, `SylverCoinage/Pair5*.lean`):
+
+| Result | Previous Status | Current Pure-Kernel Lean 4 Status |
+|---|---|---|
+| Mod-4 Kunz cone bijection & all 7 slices `c ∈ {0..6}` + `(+6,0,+6)` shift + `Δ_5, Δ_6` bijections & 6-cycle | Lean (`SylverCoinage`, not Comparator-exposed) | **Compared in Lean 4** (`kunz4_bijection`, `kunz4_seven_slices_classification_set`, `kunz4_tail_period_six_invariance`, `kunz4_slice5_slice6_tail_bijections`) |
+| Boyers et al. 2024 Prop. 8(5) counterexample `(3,3,2)` (`W = {5,7}`) & repaired `s ≥ 2` family | Lean (not Comparator-exposed) | **Compared in Lean 4** (`boyers_family_kunz4_identity`, `boyers_prop8_counterexample_x13`, `boyers_prop8_repaired_family`) |
+| Slice-7 period-6 shift counterexample (`Q2`: `(14, 7, 17) ∈ P` vs `(20, 7, 23) ∈ N` via legal move `67`) | Python only (omitted from prior ledger) | **Upgraded & Compared in Lean 4** (`kunz4_slice7_shift_counterexample`, pure-kernel Kunz-4 slice-7 base box `1 ≤ k1 ≤ 20`, `244` valid states / `17` P-states in `KunzSlice7.lean`) |
+| Ordinary semigroups `H_2..H_{12} ∈ P` + `H_{12}` Kunz rescue (`4→5→11`, `4→{6,7,9}`) | Lean (not Comparator-exposed) | **Compared in Lean 4** (`isP_ordinary_le_ten`, `isP_ordinary_H12`, `ordinary_H12_kunz_rescue`) |
+| `H_{14} ∈ N` uniqueness `W(H_{14}) = {5}` | `certificate_only` (existence only in Lean) | **Upgraded & Compared in Lean 4** (`ordinary_H14_crossover_unique_five`, 22-state `certH14Uniq`) |
+| `H_{16} ∈ P`, `H_{18} ∈ P` | `certificate_only` (Python only) | **Upgraded & Compared in Lean 4** (`isP_ordinary_H16`, `isP_ordinary_H18`) |
+| `H_{20} ∈ N` (`5`) & exact uniqueness `W(H_{20}) = {5}` | `E1` barrier (existence only in Lean; uniqueness Python only) | **Upgraded & Compared in Lean 4** (`isN_ordinary_H20_via_five`, `ordinary_H20_crossover_unique_five`, 159-state `certH20Uniq` + reuse of `isP_H20_add5`, `isP_H18`) |
+| `H_{22} ∈ N` (`7`) & exact uniqueness `W(H_{22}) = {7}` | `E1` barrier (existence only in Lean; uniqueness Python only) | **Upgraded & Compared in Lean 4** (`isN_ordinary_H22_via_seven`, `ordinary_H22_crossover_unique_seven`, 4 parallel shards `certH22UniqA`..`D` + reuse of `isP_H20_add5`, `isP_H22_add7`) |
+| `H_{24} ∈ P` (`F = 23` re-stabilization after `H_{20}, H_{22} ∈ N`) | Python only (`m1_verify.py`) | **Upgraded & Compared in Lean 4** (`isP_ordinary_H24`, 628-state `h24Tree` across 8 parallel pure-kernel shards `OrdinaryH24S0`..`S7`) |
+| `H_{26} ∈ N` exact uniqueness `W(H_{26}) = {12}`, `H_{28} ∈ P`, `H_{30} ∈ P` (`Table 2` / `Q3`) | Python only (naive trees: `1,179`/`2,684`/`4,502` P-states) | **Upgraded & Compared in Lean 4** (`ordinary_H26_crossover_unique_twelve`, `isP_ordinary_H28`, `isP_ordinary_H30`, unified 2,278-state `ord2630Tree` / `33,665` replies across 16 parallel pure-kernel shards `Ord2630S0`..`S15` reusing `h24Tree`, plus algebraic subsumption `12 < 24`) |
+| All-`m` quiet enders `Q_m ∈ N` (`m ≥ 3`) & all-`(a, b)` Blok family `M_{a,b} ∈ P` (`1 ≤ b < a`) | Lean (not Comparator-exposed) | **Compared in Lean 4** (`quietEnderQ_all_m`, `blokFamily_gcd_one_and_isP`) |
+| `2 Q_8 ∈ N` via odd move `5` (`⟨5, 16..28⟩ ∈ P`) | `certificate_only` (Python only) | **Upgraded & Compared in Lean 4** (`twoQ8_refuted_by_five`, 14-state `cert2Q8Add5`) |
+| Explicit reply `11` on `⟨10, 14, 16, 24⟩` (`⟨10, 11, 14, 16, 24⟩ ∈ P`, `⟨10, 14, 16, 24⟩ ∈ N`; `⟨10, 16, 24⟩ ∈ P` refutes Conway's `{16, 24}` conjecture) | `certificate_only` (Python only) | **Upgraded & Compared in Lean 4** (`conway_16_24_dyadic_mate_refuted`, 33-state `certConwayRefute`) |
+| Exact winning moves `W(5, 41) = {39, 42}` and `W(5, 42) = {41, 43}` (`F = 159, 163`) | `E3` compute table (`m1_verify.py` only) | **Upgraded & Compared in Lean 4** (`winning_moves_5_41`, `winning_moves_5_42`, shared 381-state `pair5Tree` across 12 parallel pure-kernel shards `Pair5S0`..`S11`, reusing `⟨5, 41, 42⟩ ∈ P`, algebraic subsumption, and pure-arithmetic enders) |
+| Exact `{2,3}`-filter, Weak-Antisymmetry Ender soundness, bit-reversal equivalence, & polynomial-doubling bitmask closure | Lean (not Comparator-exposed) | **Compared in Lean 4** (`two_three_filter_exact_set`, `weak_antisymmetry_ender_sound_set`, `bit_reversal_ender_iff`, `poly_doubling_bitmask_transition`) |
+
+---
+
+## 2. Genuine Barriers Remaining Outside Lean 4 (3 Barrier Rows: `E2`, `E3`, `E4`)
+
+With the slice-7 shift counterexample, `H_{20}` / `H_{22}` / `H_{26}` uniqueness, `H_{24}, H_{28}, H_{30} ∈ P`, `W(5, 41) = {39, 42}`, and `W(5, 42) = {41, 43}` now proved and compared in pure-kernel Lean 4, **3 barrier rows** remain outside Lean 4 (with finite-state computations archived in exact zero-float integer Python in `evidence/pod/theoretician/m1_verify.py`, covering `80` coprime `{p, q}` pairs `p = 5, q ≤ 42; p = 7, q ≤ 26; p = 11, q ≤ 15; p = 13, q ≤ 14`, opening-16 odd `q ≤ 15`, and opening-16 even `r ≤ 58` across `204,322` shared states):
+
+1. **Barrier `E2` — Short `gcd = 2` Quiet-End P-Position Certificates (`outside_lean_class: external_literature_not_in_mathlib`):**
+   - `2 Q_6 = ⟨12, 14, 16, 18, 20⟩ ∈ P` and `2 Q_7 = ⟨14, 16, 18, 20, 22, 24⟩ ∈ P` (fenced as prior work on Sicherman's `ppos.html`), together with `E = {8, 14}`, `F = {12, 14, 16}`, `{10, 14, 16, 18}`, and `K = {10, 16, 24}` (modulo `{8, 10, 22}`), are non-finite-complement (`gcd = 2`, infinite gap set) positions.
+   - Their P-position proofs rely on the **Quiet End Theorem** from the literature — originally Berlekamp–Conway–Guy (*Winning Ways*) / Hutchings and Sicherman (2002), with the modern numerical-semigroup proof by **Eaton, Herzinger, Pierce, and Thompson (2020)** (*Amer. Math. Monthly* 127(8), 706–715, DOI `10.1080/00029890.2020.1785254`) — to reduce infinitely many odd moves `> t(half)` to finitely many obligations, together with classical non-finite-complement `gcd = 2` P-positions from **Sicherman / Blok** (`{4, 6}`, Blok's `{8, 12}` pairing `A_1 = {8, 10, 12, 14}`, and `{8, 10, 22}` for `K`), alongside finite `gcd = 1` P-certificates within this short `gcd = 2` reduction subset (specifically up to `187` states / `2,252` edges at Frobenius `F = 43` for `2 Q_7 ∪ {26, 31}`; this `F = 43` bound scopes only the short `gcd = 2` quiet-end subset in `E2`, whereas `K` has `10` even gaps including reply `38 → 47` at child Frobenius `75`). Because the Quiet End Theorem for infinite-gap `gcd = 2` dilations and those non-finite-complement `gcd = 2` P-position reductions are not formalized in Mathlib or `SylverCoinage`, `E2` is classified as `external_literature_not_in_mathlib` (and remains certified in `evidence/pod/theoretician/m1_verify.py`).
+2. **Barrier `E3` — Remaining Coprime `{p, q}` Winning-Reply Tables (`outside_lean_class: external_compute_scale`):**
+   - Beyond the two `{5, 41}` and `{5, 42}` entries now proved in pure-kernel Lean 4 (`winning_moves_5_41`, `winning_moves_5_42`), the remaining `78` of the `80` coprime `{p, q}` pairs in `evidence/pod/theoretician/m1_verify.py` (`p = 5, q ≤ 42; p = 7, q ≤ 26; p = 11, q ≤ 15; p = 13, q ≤ 14`; part of the `204,322`-state shared-table run) — together with the broader published Sicherman `mnlist.html` `q ≤ 40` grid (`103` pairs) and the `105`-pair extended grid (`F ≤ 233`) — exceed practical pure-kernel Lean 4 reduction budgets for the full multi-pair grid without `native_decide`.
+3. **Barrier `E4` — Opening `16` Multi-Million-State Subgame Tables (`outside_lean_class: external_compute_scale`):**
+   - `evidence/pod/theoretician/m1_verify.py` verifies opening-16 odd replies `{16, q}` for `q ≤ 15` and even replies `{16, 2k, r}` for `r ≤ 58` (within its `204,322`-state shared cache), while archival extended runs (and Cilibrasi 2026) extend odd replies `{16, q}` through `q ∈ {17, 19}` (up to `5,270,225` evaluated states at `{16, 19} → [53]`) and higher even-reply witnesses (up to `1,535,952` states at `{16, 17, 90}`), exceeding pure-kernel Lean 4 reduction scale by several orders of magnitude.
+
+---
+
+## 3. Statement-Precision & Open-Problem Notes
+
+- **Weak-Antisymmetry Converse Precision (`m1-report.md` §3.1(3)):** The prose report stated an `iff` between "unique end `t`" and weak antisymmetry; that converse fails when `t = k * x` for `k ≥ 3`. Lean 4 formalizes the exact sound direction (`IsWeakAntisymEnder S t → IsN S`) and the exact bit-reversal equivalence (`IsWeakAntisymEnder S t ↔ ∀ i, (g &&& rev).testBit i = true → 2 * i = t`).
+- **General Single-Move Openings:** Whether opening with `16` (or general 3-smooth composites `2^a 3^b`) is a winning move in Conway's Sylver Coinage remains an open problem.

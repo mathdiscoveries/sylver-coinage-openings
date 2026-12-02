@@ -1,0 +1,377 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "SylverCoinage.HasFrobenius",
+      "type": "Set ℕ → ℕ → Prop",
+      "value": "fun (S : Set ℕ) (t : ℕ) => t ∉ S ∧ ∀ (x : ℕ), t < x → x ∈ S"
+    },
+    {
+      "kind": "def",
+      "name": "SylverCoinage.HasGapMask",
+      "type": "Set ℕ → ℕ → Prop",
+      "value": "fun (S : Set ℕ) (g : ℕ) => ∀ (n : ℕ), g.testBit n = true ↔ n ∉ S"
+    },
+    {
+      "kind": "def",
+      "name": "SylverCoinage.InKunz4",
+      "type": "ℕ → ℕ → ℕ → Prop",
+      "value": "fun (k1 k2 k3 : ℕ) => 1 ≤ k1 ∧ k2 ≤ 2 * k1 ∧ k2 ≤ 2 * k3 + 1 ∧ k3 ≤ k1 + k2 ∧ k1 ≤ k2 + k3 + 1"
+    },
+    {
+      "kind": "def",
+      "name": "SylverCoinage.IsN",
+      "type": "Set ℕ → Prop",
+      "value": "fun (S : Set ℕ) => SylverCoinage.Outcome false S"
+    },
+    {
+      "kind": "def",
+      "name": "SylverCoinage.IsNumSemigroup",
+      "type": "Set ℕ → Prop",
+      "value": "fun (S : Set ℕ) => 0 ∈ S ∧ (∀ (a b : ℕ), a ∈ S → b ∈ S → a + b ∈ S) ∧ 1 ∉ S ∧ ∃ (N : ℕ), ∀ (x : ℕ), N ≤ x → x ∈ S"
+    },
+    {
+      "kind": "def",
+      "name": "SylverCoinage.IsP",
+      "type": "Set ℕ → Prop",
+      "value": "fun (S : Set ℕ) => SylverCoinage.Outcome true S"
+    },
+    {
+      "kind": "def",
+      "name": "SylverCoinage.IsQuietEnderSet",
+      "type": "Set ℕ → ℕ → Prop",
+      "value": "fun (S : Set ℕ) (t : ℕ) =>\n  (∃ (r : ℕ), t = 2 * r + 1) ∧ SylverCoinage.HasFrobenius S t ∧ ∀ (u v : ℕ), 1 ≤ u → u < t → u + v = t → u ∉ S → v ∈ S"
+    },
+    {
+      "kind": "def",
+      "name": "SylverCoinage.IsWeakAntisymEnder",
+      "type": "Set ℕ → ℕ → Prop",
+      "value": "fun (S : Set ℕ) (t : ℕ) =>\n  2 ≤ t ∧ SylverCoinage.HasFrobenius S t ∧ ∀ (u v : ℕ), 1 ≤ u → u < v → v < t → u + v = t → u ∈ S ∨ v ∈ S"
+    },
+    {
+      "kind": "def",
+      "name": "SylverCoinage.KunzSliceP",
+      "type": "ℕ → ℕ → ℕ → Prop",
+      "value": "fun (c k1 k3 : ℕ) =>\n  match c with\n  | 0 => k1 = 1 ∧ k3 = 0\n  | 1 => 1 ≤ k1 ∧ k3 = k1\n  | 2 => (∃ (s : ℕ), k1 = 2 * s + 1 ∧ k3 = 2 * s + 2) ∨ ∃ (s : ℕ), k1 = 2 * s + 2 ∧ k3 = 2 * s + 1\n  | 3 =>\n    k1 = 3 ∧ k3 = 1 ∨ (∃ (s : ℕ), 1 ≤ s ∧ k1 = 2 * s ∧ k3 = 2 * s + 1) ∨ ∃ (s : ℕ), 2 ≤ s ∧ k1 = 2 * s + 1 ∧ k3 = 2 * s\n  | 4 =>\n    k1 = 2 ∧ k3 = 4 ∨\n      (∃ (s : ℕ), 2 ≤ s ∧ k1 = 2 * s ∧ k3 = 2 * s + 2) ∨ ∃ (s : ℕ), 2 ≤ s ∧ k1 = 2 * s + 1 ∧ k3 + 1 = 2 * s\n  | 5 =>\n    k1 = 4 ∧ k3 = 7 ∨\n      k1 = 5 ∧ k3 = 8 ∨\n        k1 = 6 ∧ k3 = 3 ∨\n          k1 = 7 ∧ k3 = 9 ∨\n            k1 = 8 ∧ k3 = 5 ∨\n              k1 = 9 ∧ k3 = 6 ∨\n                ∃ (q : ℕ),\n                  1 ≤ q ∧\n                    (k1 = 6 * q + 4 ∧ k3 = 6 * q + 7 ∨\n                      k1 = 6 * q + 5 ∧ k3 = 6 * q + 8 ∨\n                        k1 = 6 * q + 6 ∧ k3 = 6 * q + 4 ∨\n                          k1 = 6 * q + 7 ∧ k3 = 6 * q + 9 ∨\n                            k1 = 6 * q + 8 ∧ k3 = 6 * q + 5 ∨ k1 = 6 * q + 9 ∧ k3 = 6 * q + 6)\n  | 6 =>\n    k1 = 4 ∧ k3 = 8 ∨\n      k1 = 5 ∧ k3 = 7 ∨\n        k1 = 6 ∧ k3 = 9 ∨\n          k1 = 7 ∧ k3 = 3 ∨\n            k1 = 8 ∧ k3 = 6 ∨\n              k1 = 9 ∧ k3 = 5 ∨\n                ∃ (q : ℕ),\n                  1 ≤ q ∧\n                    (k1 = 6 * q + 4 ∧ k3 = 6 * q + 8 ∨\n                      k1 = 6 * q + 5 ∧ k3 = 6 * q + 7 ∨\n                        k1 = 6 * q + 6 ∧ k3 = 6 * q + 9 ∨\n                          k1 = 6 * q + 7 ∧ k3 = 6 * q + 4 ∨\n                            k1 = 6 * q + 8 ∧ k3 = 6 * q + 6 ∨ k1 = 6 * q + 9 ∧ k3 = 6 * q + 5)\n  | x => False"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "implicit",
+              "name": "S",
+              "type": "Set ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": null,
+              "type": "∀ (x : ℕ), 2 ≤ x → x ∉ S → SylverCoinage.Outcome false (SylverCoinage.playMove S x)"
+            }
+          ],
+          "name": "SylverCoinage.Outcome.isP",
+          "type": "∀ {S : Set ℕ},\n  (∀ (x : ℕ), 2 ≤ x → x ∉ S → SylverCoinage.Outcome false (SylverCoinage.playMove S x)) → SylverCoinage.Outcome true S"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "implicit",
+              "name": "S",
+              "type": "Set ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "x",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": null,
+              "type": "2 ≤ x"
+            },
+            {
+              "binder": "explicit",
+              "name": null,
+              "type": "x ∉ S"
+            },
+            {
+              "binder": "explicit",
+              "name": null,
+              "type": "SylverCoinage.Outcome true (SylverCoinage.playMove S x)"
+            }
+          ],
+          "name": "SylverCoinage.Outcome.isN",
+          "type": "∀ {S : Set ℕ} (x : ℕ),\n  2 ≤ x → x ∉ S → SylverCoinage.Outcome true (SylverCoinage.playMove S x) → SylverCoinage.Outcome false S"
+        }
+      ],
+      "kind": "inductive",
+      "name": "SylverCoinage.Outcome",
+      "type": "Bool → Set ℕ → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "SylverCoinage.blokFamilySet",
+      "type": "ℕ → ℕ → Set ℕ",
+      "value": "fun (a b : ℕ) => ↑(AddSubmonoid.closure {8, 12, 4 * a + 1, 4 * a + 3, 8 * b + 2, 8 * b + 6})",
+      "value_typed": "fun (a b : ℕ) => (↑(AddSubmonoid.closure {8, 12, 4 * a + 1, 4 * a + 3, 8 * b + 2, 8 * b + 6}) : Set ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "SylverCoinage.kunz4Set",
+      "type": "ℕ → ℕ → ℕ → Set ℕ",
+      "value": "fun (k1 k2 k3 : ℕ) =>\n  {n : ℕ |\n    (∃ (q : ℕ), n = 4 * q) ∨\n      (∃ (q : ℕ), k1 ≤ q ∧ n = 4 * q + 1) ∨ (∃ (q : ℕ), k2 ≤ q ∧ n = 4 * q + 2) ∨ ∃ (q : ℕ), k3 ≤ q ∧ n = 4 * q + 3}"
+    },
+    {
+      "equations": [
+        {
+          "name": "SylverCoinage.lowMask.eq_1",
+          "statement": "SylverCoinage.lowMask 0 = 1"
+        },
+        {
+          "name": "SylverCoinage.lowMask.eq_2",
+          "statement": "∀ (k : ℕ), SylverCoinage.lowMask k.succ = 2 * SylverCoinage.lowMask k + 1"
+        }
+      ],
+      "kind": "def",
+      "name": "SylverCoinage.lowMask",
+      "type": "ℕ → ℕ",
+      "value": "fun (x : ℕ) => Nat.brecOn x SylverCoinage.lowMask._f"
+    },
+    {
+      "kind": "def",
+      "name": "SylverCoinage.ordinarySet",
+      "type": "ℕ → Set ℕ",
+      "value": "fun (k : ℕ) => {n : ℕ | n = 0 ∨ 2 * k ≤ n}"
+    },
+    {
+      "kind": "def",
+      "name": "SylverCoinage.playMove",
+      "type": "Set ℕ → ℕ → Set ℕ",
+      "value": "fun (S : Set ℕ) (x : ℕ) => ↑(AddSubmonoid.closure (insert x S))",
+      "value_typed": "fun (S : Set ℕ) (x : ℕ) => (↑(AddSubmonoid.closure (insert x S)) : Set ℕ)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SylverCoinage.polyDoubleFuel.eq_1",
+          "statement": "∀ (inS mask t shift : ℕ), SylverCoinage.polyDoubleFuel inS mask t shift 0 = inS"
+        },
+        {
+          "name": "SylverCoinage.polyDoubleFuel.eq_2",
+          "statement": "∀ (inS mask t shift k : ℕ), SylverCoinage.polyDoubleFuel inS mask t shift k.succ = if (shift == 0 || decide (t < shift)) = true then inS else SylverCoinage.polyDoubleFuel ((inS ||| inS <<< shift) &&& mask) mask t (2 * shift) k"
+        }
+      ],
+      "kind": "def",
+      "name": "SylverCoinage.polyDoubleFuel",
+      "type": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (inS mask t shift x : ℕ) =>\n  Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ → ℕ) x (SylverCoinage.polyDoubleFuel._f mask t) inS shift"
+    },
+    {
+      "kind": "def",
+      "name": "SylverCoinage.quietEnderQSet",
+      "type": "ℕ → Set ℕ",
+      "value": "fun (m : ℕ) => ↑(AddSubmonoid.closure {x : ℕ | m ≤ x ∧ x + 2 ≤ 2 * m})",
+      "value_typed": "fun (m : ℕ) => (↑(AddSubmonoid.closure {x : ℕ | m ≤ x ∧ x + 2 ≤ 2 * m}) : Set ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "SylverCoinage.stepGapsAt",
+      "type": "ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (t g mv : ℕ) =>\n  if (mv == 0 || decide (t < mv)) = true then g\n  else\n    have mask := SylverCoinage.lowMask t;\n    have inS := mask ^^^ g;\n    have closed := SylverCoinage.polyDoubleFuel inS mask t mv (t + 1);\n    mask ^^^ closed"
+    }
+  ],
+  "footguns": [],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "SylverCoinage.bit_reversal_ender_iff",
+      "statement": "∀ (S : Set ℕ) (t g rev : ℕ), SylverCoinage.IsNumSemigroup S → 2 ≤ t → SylverCoinage.HasFrobenius S t → SylverCoinage.HasGapMask S g → (∀ (i j : ℕ), i + j = t → rev.testBit i = g.testBit j) → (∀ (i : ℕ), t < i → rev.testBit i = false) → (SylverCoinage.IsWeakAntisymEnder S t ↔ ∀ (i : ℕ), (g &&& rev).testBit i = true → 2 * i = t)",
+      "statement_sha256": "f04ba21aa87293939499176cf277fc519e862c4c3c0f430166495c21cd9016e8"
+    },
+    {
+      "name": "SylverCoinage.blokFamily_gcd_one_and_isP",
+      "statement": "∀ (a b : ℕ), 1 ≤ b → b < a → (4 * a + 1).gcd (4 * a + 3) = 1 ∧ SylverCoinage.IsP (SylverCoinage.blokFamilySet a b)",
+      "statement_sha256": "8f267d335fe71c631bf79839faa2e73954331a8211f1ea683a65e5b376932bc7"
+    },
+    {
+      "name": "SylverCoinage.boyers_family_kunz4_identity",
+      "statement": "∀ (s : ℕ), 1 ≤ s → ↑(AddSubmonoid.closure {4, 8 * s + 3, 8 * s + 5, 14}) = SylverCoinage.kunz4Set (2 * s + 1) 3 (2 * s)",
+      "statement_sha256": "5d9e0fd9ed0d2a00e8639642af363b6ca7f22932dc56cc9556f9b9ec872a642a",
+      "statement_typed": "∀ (s : ℕ), 1 ≤ s → (↑(AddSubmonoid.closure {4, 8 * s + 3, 8 * s + 5, 14}) : Set ℕ) = SylverCoinage.kunz4Set (2 * s + 1) 3 (2 * s)"
+    },
+    {
+      "name": "SylverCoinage.boyers_prop8_counterexample_x13",
+      "statement": "SylverCoinage.IsN ↑(AddSubmonoid.closure {4, 11, 13, 14}) ∧ SylverCoinage.playMove (↑(AddSubmonoid.closure {4, 11, 13, 14})) 5 = SylverCoinage.kunz4Set 1 2 2 ∧ SylverCoinage.playMove (↑(AddSubmonoid.closure {4, 11, 13, 14})) 7 = SylverCoinage.kunz4Set 3 3 1 ∧ ∀ (x : ℕ), 2 ≤ x ∧ x ∉ ↑(AddSubmonoid.closure {4, 11, 13, 14}) ∧ SylverCoinage.IsP (SylverCoinage.playMove (↑(AddSubmonoid.closure {4, 11, 13, 14})) x) ↔ x = 5 ∨ x = 7",
+      "statement_sha256": "56992f843779e6eae294fcc712d7166ce4ce0152c8bd3038562f18b2675d0bb3",
+      "statement_typed": "SylverCoinage.IsN (↑(AddSubmonoid.closure {4, 11, 13, 14}) : Set ℕ) ∧ SylverCoinage.playMove (↑(AddSubmonoid.closure {4, 11, 13, 14}) : Set ℕ) 5 = SylverCoinage.kunz4Set 1 2 2 ∧ SylverCoinage.playMove (↑(AddSubmonoid.closure {4, 11, 13, 14}) : Set ℕ) 7 = SylverCoinage.kunz4Set 3 3 1 ∧ ∀ (x : ℕ), 2 ≤ x ∧ x ∉ (↑(AddSubmonoid.closure {4, 11, 13, 14}) : Set ℕ) ∧ SylverCoinage.IsP (SylverCoinage.playMove (↑(AddSubmonoid.closure {4, 11, 13, 14}) : Set ℕ) x) ↔ x = 5 ∨ x = 7"
+    },
+    {
+      "name": "SylverCoinage.boyers_prop8_repaired_family",
+      "statement": "∀ (s : ℕ), 2 ≤ s → SylverCoinage.IsP ↑(AddSubmonoid.closure {4, 8 * s + 3, 8 * s + 5, 14})",
+      "statement_sha256": "043da7304232eb516f69ab7ed618d3c9e11652dae4f9e9296ce004a97a0a273e",
+      "statement_typed": "∀ (s : ℕ), 2 ≤ s → SylverCoinage.IsP (↑(AddSubmonoid.closure {4, 8 * s + 3, 8 * s + 5, 14}) : Set ℕ)"
+    },
+    {
+      "name": "SylverCoinage.conway_16_24_dyadic_mate_refuted",
+      "statement": "SylverCoinage.IsP ↑(AddSubmonoid.closure {10, 11, 14, 16, 24}) ∧ SylverCoinage.IsN ↑(AddSubmonoid.closure {10, 14, 16, 24})",
+      "statement_sha256": "a0463956bd1d4f8fc07a2d243308678c3343945d43286dafa5cb6864cfa248e9",
+      "statement_typed": "SylverCoinage.IsP (↑(AddSubmonoid.closure {10, 11, 14, 16, 24}) : Set ℕ) ∧ SylverCoinage.IsN (↑(AddSubmonoid.closure {10, 14, 16, 24}) : Set ℕ)"
+    },
+    {
+      "name": "SylverCoinage.isN_ordinary_H20_via_five",
+      "statement": "SylverCoinage.IsN (SylverCoinage.ordinarySet 10) ∧ SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.ordinarySet 10) 5)",
+      "statement_sha256": "5723f2a9f21f0483ddb7304c07a6db1047f9d4df0e63df3058011a52fdfa1ff1"
+    },
+    {
+      "name": "SylverCoinage.isN_ordinary_H22_via_seven",
+      "statement": "SylverCoinage.IsN (SylverCoinage.ordinarySet 11) ∧ SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.ordinarySet 11) 7)",
+      "statement_sha256": "c1b60dcdb7acb3ed0ee10e7a979bf3634f37ce209ea13b100da21f87b5f5662d"
+    },
+    {
+      "name": "SylverCoinage.isP_and_isN_disjoint",
+      "statement": "∀ (S : Set ℕ), ¬(SylverCoinage.IsP S ∧ SylverCoinage.IsN S)",
+      "statement_sha256": "25c2fc5bafa77353542b08a6afcb55508c6db5c36e70a0d20c1974995e66d507"
+    },
+    {
+      "name": "SylverCoinage.isP_of_pairing_involution_set",
+      "statement": "∀ (S₀ : Set ℕ), SylverCoinage.IsNumSemigroup S₀ → ∀ (ι : ℕ → ℕ), (∀ (x : ℕ), 2 ≤ x → 2 ≤ ι x) → (∀ (n : ℕ), 2 ≤ n → (n ∈ S₀ ↔ ι n ∈ S₀)) → (∀ (S : Set ℕ), SylverCoinage.IsNumSemigroup S → (∀ n ∈ S₀, n ∈ S) → (∀ (n : ℕ), 2 ≤ n → (n ∈ S ↔ ι n ∈ S)) → ∀ (x : ℕ), 2 ≤ x → x ∉ S → ι x ∉ SylverCoinage.playMove S x) → (∀ (S : Set ℕ), SylverCoinage.IsNumSemigroup S → (∀ n ∈ S₀, n ∈ S) → (∀ (n : ℕ), 2 ≤ n → (n ∈ S ↔ ι n ∈ S)) → ∀ (x : ℕ), 2 ≤ x → x ∉ S → ∀ (n : ℕ), 2 ≤ n → (n ∈ SylverCoinage.playMove (SylverCoinage.playMove S x) (ι x) ↔ ι n ∈ SylverCoinage.playMove (SylverCoinage.playMove S x) (ι x))) → SylverCoinage.IsP S₀",
+      "statement_sha256": "d934c92f5095cc12aa973a8abb960bb4d1fa823582711036e3fb71e1b8d1867e"
+    },
+    {
+      "name": "SylverCoinage.isP_or_isN_of_isNumSemigroup",
+      "statement": "∀ (S : Set ℕ), SylverCoinage.IsNumSemigroup S → SylverCoinage.IsP S ∨ SylverCoinage.IsN S",
+      "statement_sha256": "3d99f82e7a0fc041937732771058ee0adebdd3a9c60a65dc685eafc14dbe8585"
+    },
+    {
+      "name": "SylverCoinage.isP_ordinary_H12",
+      "statement": "SylverCoinage.IsP (SylverCoinage.ordinarySet 6)",
+      "statement_sha256": "433af78cecb378b40ba6b11720fdf623a05832d41e32d4830e0a833ed3f86353"
+    },
+    {
+      "name": "SylverCoinage.isP_ordinary_H16",
+      "statement": "SylverCoinage.IsP (SylverCoinage.ordinarySet 8)",
+      "statement_sha256": "285bd4946028638e24f99ac5539b0e83a9dff738a7634e2501cf9efdb7d0008d"
+    },
+    {
+      "name": "SylverCoinage.isP_ordinary_H18",
+      "statement": "SylverCoinage.IsP (SylverCoinage.ordinarySet 9)",
+      "statement_sha256": "1d49fdfec3627b168bec2a239b3945794bd7d90cc535e9f098dfb7c8c622f3b1"
+    },
+    {
+      "name": "SylverCoinage.isP_ordinary_H24",
+      "statement": "SylverCoinage.IsP (SylverCoinage.ordinarySet 12)",
+      "statement_sha256": "62705cb2cb77c2af747b2f40bf3f2b22d6960bfc182cfaa0f02b89206845ba80"
+    },
+    {
+      "name": "SylverCoinage.isP_ordinary_H28",
+      "statement": "SylverCoinage.IsP (SylverCoinage.ordinarySet 14)",
+      "statement_sha256": "5206b7f84930954b868b157a2914b673ee4526936a274d8b749a70bbb47ce267"
+    },
+    {
+      "name": "SylverCoinage.isP_ordinary_H30",
+      "statement": "SylverCoinage.IsP (SylverCoinage.ordinarySet 15)",
+      "statement_sha256": "b752d76f98d8fc2e738ff870f68215da16fc7db946889eec6e51e877e4d29b5c"
+    },
+    {
+      "name": "SylverCoinage.isP_ordinary_le_ten",
+      "statement": "∀ (k : ℕ), 1 ≤ k → k ≤ 5 → SylverCoinage.IsP (SylverCoinage.ordinarySet k)",
+      "statement_sha256": "85286fd2e1c9aadcad4125d60bd460944f2ec14d46acadfcfca36d68bd173cf1"
+    },
+    {
+      "name": "SylverCoinage.isP_terminal_two_three",
+      "statement": "SylverCoinage.IsP ↑(AddSubmonoid.closure {2, 3})",
+      "statement_sha256": "30f9b81d3b1cc6b1054c9da33a6398ab4ab5a5c54d786adce7a0f076f5664de0",
+      "statement_typed": "SylverCoinage.IsP (↑(AddSubmonoid.closure {2, 3}) : Set ℕ)"
+    },
+    {
+      "name": "SylverCoinage.kunz4_bijection",
+      "statement": "(∀ (k1 k2 k3 : ℕ), SylverCoinage.InKunz4 k1 k2 k3 → SylverCoinage.IsNumSemigroup (SylverCoinage.kunz4Set k1 k2 k3) ∧ 4 ∈ SylverCoinage.kunz4Set k1 k2 k3) ∧ ∀ (S : Set ℕ), SylverCoinage.IsNumSemigroup S → 4 ∈ S → ∃ (k1 : ℕ) (k2 : ℕ) (k3 : ℕ), SylverCoinage.InKunz4 k1 k2 k3 ∧ SylverCoinage.kunz4Set k1 k2 k3 = S ∧ ∀ (a1 a2 a3 : ℕ), SylverCoinage.InKunz4 a1 a2 a3 → SylverCoinage.kunz4Set a1 a2 a3 = S → a1 = k1 ∧ a2 = k2 ∧ a3 = k3",
+      "statement_sha256": "65af587f0a40f91783e77a366afe133382c99040f64fc903b52b1279636789a4"
+    },
+    {
+      "name": "SylverCoinage.kunz4_seven_slices_classification_set",
+      "statement": "∀ (c k1 k3 : ℕ), SylverCoinage.InKunz4 k1 c k3 → c ≤ 6 → (SylverCoinage.IsP (SylverCoinage.kunz4Set k1 c k3) ↔ SylverCoinage.KunzSliceP c k1 k3)",
+      "statement_sha256": "49bfb74c39faaa1e0c4193cb1d6c01cae5bf0188759fb221a288625beb4191f9"
+    },
+    {
+      "name": "SylverCoinage.kunz4_slice5_slice6_tail_bijections",
+      "statement": "(∀ (k1 : ℕ), 10 ≤ k1 → ∃ (k3 : ℕ), 10 ≤ k3 ∧ SylverCoinage.KunzSliceP 5 k1 k3 ∧ ∀ (k3' : ℕ), SylverCoinage.KunzSliceP 5 k1 k3' → k3' = k3) ∧ (∀ (k3 : ℕ), 10 ≤ k3 → ∃ (k1 : ℕ), 10 ≤ k1 ∧ SylverCoinage.KunzSliceP 5 k1 k3 ∧ ∀ (k1' : ℕ), SylverCoinage.KunzSliceP 5 k1' k3 → k1' = k1) ∧ (∀ (k1 : ℕ), 10 ≤ k1 → ∃ (k3 : ℕ), 10 ≤ k3 ∧ SylverCoinage.KunzSliceP 6 k1 k3 ∧ ∀ (k3' : ℕ), SylverCoinage.KunzSliceP 6 k1 k3' → k3' = k3) ∧ (∀ (k3 : ℕ), 10 ≤ k3 → ∃ (k1 : ℕ), 10 ≤ k1 ∧ SylverCoinage.KunzSliceP 6 k1 k3 ∧ ∀ (k1' : ℕ), SylverCoinage.KunzSliceP 6 k1' k3 → k1' = k1) ∧ ∀ (q : ℕ), 1 ≤ q → SylverCoinage.KunzSliceP 6 (6 * q + 4) (6 * q + 8) ∧ SylverCoinage.KunzSliceP 6 (6 * q + 8) (6 * q + 6) ∧ SylverCoinage.KunzSliceP 6 (6 * q + 6) (6 * q + 9) ∧ SylverCoinage.KunzSliceP 6 (6 * q + 9) (6 * q + 5) ∧ SylverCoinage.KunzSliceP 6 (6 * q + 5) (6 * q + 7) ∧ SylverCoinage.KunzSliceP 6 (6 * q + 7) (6 * q + 4)",
+      "statement_sha256": "8dc3abdf7dfbf017dee01ca6460c4bf1627c22652bd6f8f096b8858334be6328"
+    },
+    {
+      "name": "SylverCoinage.kunz4_slice7_shift_counterexample",
+      "statement": "SylverCoinage.IsP (SylverCoinage.kunz4Set 14 7 17) ∧ SylverCoinage.IsN (SylverCoinage.kunz4Set 20 7 23) ∧ 67 ∉ SylverCoinage.kunz4Set 20 7 23 ∧ SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.kunz4Set 20 7 23) 67)",
+      "statement_sha256": "c6e20a46a8234c63ed2ea0126776263bfca8117fd73f84f77f70ea1262f9aa58"
+    },
+    {
+      "name": "SylverCoinage.kunz4_tail_period_six_invariance",
+      "statement": "∀ (c k1 k3 : ℕ), SylverCoinage.InKunz4 k1 c k3 → c ≤ 6 → 10 ≤ k1 → (SylverCoinage.IsP (SylverCoinage.kunz4Set (k1 + 6) c (k3 + 6)) ↔ SylverCoinage.IsP (SylverCoinage.kunz4Set k1 c k3))",
+      "statement_sha256": "32b252d8b7951ee6403d37525160f65cf2615d9d59e32b63f8151932470c257e"
+    },
+    {
+      "name": "SylverCoinage.ordinary_H12_kunz_rescue",
+      "statement": "SylverCoinage.playMove (SylverCoinage.ordinarySet 6) 4 = SylverCoinage.kunz4Set 3 3 3 ∧ SylverCoinage.IsN (SylverCoinage.playMove (SylverCoinage.playMove (SylverCoinage.ordinarySet 6) 4) 5) ∧ (∀ (x : ℕ), 2 ≤ x ∧ x ∉ SylverCoinage.playMove (SylverCoinage.playMove (SylverCoinage.ordinarySet 6) 4) 5 ∧ SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.playMove (SylverCoinage.playMove (SylverCoinage.ordinarySet 6) 4) 5) x) ↔ x = 11) ∧ SylverCoinage.playMove (SylverCoinage.playMove (SylverCoinage.ordinarySet 6) 4) 6 = SylverCoinage.kunz4Set 3 1 3 ∧ SylverCoinage.playMove (SylverCoinage.playMove (SylverCoinage.ordinarySet 6) 4) 7 = SylverCoinage.kunz4Set 3 3 1 ∧ SylverCoinage.playMove (SylverCoinage.playMove (SylverCoinage.ordinarySet 6) 4) 9 = SylverCoinage.kunz4Set 2 3 3 ∧ ∀ (x : ℕ), 2 ≤ x ∧ x ∉ SylverCoinage.playMove (SylverCoinage.ordinarySet 6) 4 ∧ SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.playMove (SylverCoinage.ordinarySet 6) 4) x) ↔ x = 6 ∨ x = 7 ∨ x = 9",
+      "statement_sha256": "6c1928a19ddfe4a7da9342738a23de8e93b28e218eace139ba860c705d9b37b3"
+    },
+    {
+      "name": "SylverCoinage.ordinary_H14_crossover_unique_five",
+      "statement": "SylverCoinage.IsN (SylverCoinage.ordinarySet 7) ∧ SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.ordinarySet 7) 5) ∧ ∀ (x : ℕ), 2 ≤ x ∧ x ∉ SylverCoinage.ordinarySet 7 ∧ SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.ordinarySet 7) x) ↔ x = 5",
+      "statement_sha256": "521113b518273151dc38c159498d6a1617d9c1fef6d5da9de06cdb02cc07a659"
+    },
+    {
+      "name": "SylverCoinage.ordinary_H20_crossover_unique_five",
+      "statement": "SylverCoinage.IsN (SylverCoinage.ordinarySet 10) ∧ SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.ordinarySet 10) 5) ∧ ∀ (x : ℕ), 2 ≤ x ∧ x ∉ SylverCoinage.ordinarySet 10 ∧ SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.ordinarySet 10) x) ↔ x = 5",
+      "statement_sha256": "b8936623827d78beb10de5ca9bdb5a60efd4ea57c63c3c143e82f4c448536966"
+    },
+    {
+      "name": "SylverCoinage.ordinary_H22_crossover_unique_seven",
+      "statement": "SylverCoinage.IsN (SylverCoinage.ordinarySet 11) ∧ SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.ordinarySet 11) 7) ∧ ∀ (x : ℕ), 2 ≤ x ∧ x ∉ SylverCoinage.ordinarySet 11 ∧ SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.ordinarySet 11) x) ↔ x = 7",
+      "statement_sha256": "e322a2d628ee7e2e5092759b7504abead6ee605eedbc0a0b607c66ee07f1a865"
+    },
+    {
+      "name": "SylverCoinage.ordinary_H26_crossover_unique_twelve",
+      "statement": "SylverCoinage.IsN (SylverCoinage.ordinarySet 13) ∧ SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.ordinarySet 13) 12) ∧ ∀ (x : ℕ), 2 ≤ x ∧ x ∉ SylverCoinage.ordinarySet 13 ∧ SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.ordinarySet 13) x) ↔ x = 12",
+      "statement_sha256": "9a3d96b13c592d8692bde8fed077e95808f66806b9f8cec2d69de4c40d12a9d7"
+    },
+    {
+      "name": "SylverCoinage.poly_doubling_bitmask_transition",
+      "statement": "∀ (S : Set ℕ) (t g mv : ℕ), SylverCoinage.IsNumSemigroup S → SylverCoinage.HasFrobenius S t → SylverCoinage.HasGapMask S g → 2 ≤ mv → SylverCoinage.HasGapMask (SylverCoinage.playMove S mv) (SylverCoinage.stepGapsAt t g mv)",
+      "statement_sha256": "462316b44f35f112d527b8c27c57cf69ae319721f0dcd31d103dcdbbc14bd720"
+    },
+    {
+      "name": "SylverCoinage.quietEnderQ_all_m",
+      "statement": "∀ (m : ℕ), 3 ≤ m → (∀ (n : ℕ), n ∈ SylverCoinage.quietEnderQSet m ↔ n = 0 ∨ m ≤ n ∧ n + 1 ≠ 2 * m) ∧ (∀ (t : ℕ), t + 1 = 2 * m → SylverCoinage.IsQuietEnderSet (SylverCoinage.quietEnderQSet m) t) ∧ SylverCoinage.IsN (SylverCoinage.quietEnderQSet m)",
+      "statement_sha256": "cae5caed9c23329373efe5bd8f4e3ee2f95c1210b371f3330a9014af61ae5ccb"
+    },
+    {
+      "name": "SylverCoinage.twoQ8_refuted_by_five",
+      "statement": "SylverCoinage.IsN ↑(AddSubmonoid.closure {16, 18, 20, 22, 24, 26, 28}) ∧ SylverCoinage.IsP (SylverCoinage.playMove (↑(AddSubmonoid.closure {16, 18, 20, 22, 24, 26, 28})) 5)",
+      "statement_sha256": "7797e51c5b0c7ea8fe96aa06ce41ec73f53d5131607367f5f104d5828b352fd6",
+      "statement_typed": "SylverCoinage.IsN (↑(AddSubmonoid.closure {16, 18, 20, 22, 24, 26, 28}) : Set ℕ) ∧ SylverCoinage.IsP (SylverCoinage.playMove (↑(AddSubmonoid.closure {16, 18, 20, 22, 24, 26, 28}) : Set ℕ) 5)"
+    },
+    {
+      "name": "SylverCoinage.two_three_filter_exact_set",
+      "statement": "∀ (S : Set ℕ), SylverCoinage.IsNumSemigroup S → (2 ∈ S ∧ 3 ∈ S → SylverCoinage.IsP S) ∧ ((2 ∈ S ↔ 3 ∉ S) → SylverCoinage.IsN S) ∧ (2 ∉ S ∧ 3 ∉ S → SylverCoinage.IsN (SylverCoinage.playMove S 2) ∧ SylverCoinage.IsN (SylverCoinage.playMove S 3) ∧ (SylverCoinage.IsP S ↔ ∀ (x : ℕ), 4 ≤ x → x ∉ S → SylverCoinage.IsN (SylverCoinage.playMove S x)))",
+      "statement_sha256": "4bf24673e3c005ed7433b01f6ea947440c83200ac9c61b5d797cd233c73df856"
+    },
+    {
+      "name": "SylverCoinage.weak_antisymmetry_ender_sound_set",
+      "statement": "∀ (S : Set ℕ) (t : ℕ), SylverCoinage.IsNumSemigroup S → SylverCoinage.IsWeakAntisymEnder S t → SylverCoinage.IsN S",
+      "statement_sha256": "594d9bc374517c1dd39bf32156ec086fcb054b9683c866e128b0e3a01bfcb54e"
+    },
+    {
+      "name": "SylverCoinage.winning_moves_5_41",
+      "statement": "SylverCoinage.IsN ↑(AddSubmonoid.closure {5, 41}) ∧ ∀ (x : ℕ), 2 ≤ x ∧ x ∉ ↑(AddSubmonoid.closure {5, 41}) ∧ SylverCoinage.IsP (SylverCoinage.playMove (↑(AddSubmonoid.closure {5, 41})) x) ↔ x = 39 ∨ x = 42",
+      "statement_sha256": "8c237a440027c2a0dd69c5bc2810134be38ee60f697e3a93d34f3401fdd0aecb",
+      "statement_typed": "SylverCoinage.IsN (↑(AddSubmonoid.closure {5, 41}) : Set ℕ) ∧ ∀ (x : ℕ), 2 ≤ x ∧ x ∉ (↑(AddSubmonoid.closure {5, 41}) : Set ℕ) ∧ SylverCoinage.IsP (SylverCoinage.playMove (↑(AddSubmonoid.closure {5, 41}) : Set ℕ) x) ↔ x = 39 ∨ x = 42"
+    },
+    {
+      "name": "SylverCoinage.winning_moves_5_42",
+      "statement": "SylverCoinage.IsN ↑(AddSubmonoid.closure {5, 42}) ∧ ∀ (x : ℕ), 2 ≤ x ∧ x ∉ ↑(AddSubmonoid.closure {5, 42}) ∧ SylverCoinage.IsP (SylverCoinage.playMove (↑(AddSubmonoid.closure {5, 42})) x) ↔ x = 41 ∨ x = 43",
+      "statement_sha256": "65acf7fde380ebd639b0fd80147057ebcbc23bc0e5186cfac18a22d7e9e18a2b",
+      "statement_typed": "SylverCoinage.IsN (↑(AddSubmonoid.closure {5, 42}) : Set ℕ) ∧ ∀ (x : ℕ), 2 ≤ x ∧ x ∉ (↑(AddSubmonoid.closure {5, 42}) : Set ℕ) ∧ SylverCoinage.IsP (SylverCoinage.playMove (↑(AddSubmonoid.closure {5, 42}) : Set ℕ) x) ↔ x = 41 ∨ x = 43"
+    }
+  ]
+}

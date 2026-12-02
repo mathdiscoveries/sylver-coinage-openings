@@ -1,0 +1,177 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sylver Coinage: Closed-Form Mod-4 Kunz Slices k_2 in {0..6}, Boyers Prop. 8(5) Repair, and Non-Monotone H_{12}..H_{30} Crossover"
+  description: "In Conway's Sylver Coinage game (1976), players alternately name positive integers outside the additive submonoid of prior moves, and naming 1 loses. Across 36 compared pure-kernel theorems, we prove: (1) an exact P-position classification across mod-4 Kunz slices c in {0..6} via (+6, 0, +6) shift invariance and period-6 bijections on c in {5, 6}, plus the slice-7 counterexample (14, 7, 17) in P vs (20, 7, 23) in N via 67; (2) a repair to Boyers et al. (2024) Prop. 8(5) (<4, 11, 13, 14> in N with replies {5, 7}; <4, 8s+3, 8s+5, 14> in P for s >= 2); (3) the crossover H_2..H_12, H_16..H_18, H_24, H_28..H_30 in P and H_14 (5), H_20 (5), H_22 (7), H_26 (12) in N with unique winning moves, quiet enders Q_m in N, 2 Q_8 in N, Blok completions M_{a,b} in P, <10, 11, 14, 16, 24> in P, W(5, 41) = {39, 42}, and W(5, 42) = {41, 43}; and (4) exact {2, 3}-filtering, weak-antisymmetry ender soundness, and polynomial-doubling closure. https://mathdiscoveries.org/results/sylver-coinage-openings"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["91A46", "20M14"]
+
+sources:
+  - title: "Sylver Coinage: Closed-Form Mod-4 Kunz Slices k_2 in {0..6}, Boyers Prop. 8(5) Repair, and Non-Monotone H_{12}..H_{30} Crossover"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/sylver-coinage-openings"
+    type: paper
+    location: "https://mathdiscoveries.org/results/sylver-coinage-openings"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion result record stating and documenting the compared theorems formalized in this package. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Twenty Questions Concerning Conway's Sylver Coinage"
+    authors:
+      - "Richard K. Guy"
+    id: "doi:10.1080/00029890.1976.11994197"
+    type: paper
+    location: "https://doi.org/10.1080/00029890.1976.11994197"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Foundational problem paper introducing Conway's 1976 Sylver Coinage game."
+  - title: "Numerical Semigroups and the Game of Sylver Coinage"
+    authors:
+      - "Rachel Eaton"
+      - "Kurt Herzinger"
+      - "Ian Pierce"
+      - "Jeremy Thompson"
+    id: "doi:10.1080/00029890.2020.1785254"
+    type: paper
+    location: "https://doi.org/10.1080/00029890.2020.1785254"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Amer. Math. Monthly 127(8) (2020), 706-715. Numerical-semigroup formulation of Sylver Coinage and algebraic proof of the Quiet End Theorem."
+  - title: "A Further Investigation of Positions in Sylver Coinage for Which Four Has Been Chosen"
+    authors:
+      - "Rachel Eaton"
+      - "Kurt Herzinger"
+    id: "doi:10.5281/zenodo.7859047"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.7859047"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Integers 23 (2023), Article #G2. Introduced shifted mod-4 Kunz coordinates, proved slices k_2 in {1, 2} (Propositions 10-11), stated slice k_2 = 3 with its (3, 3, 2) -> 7 exception on p. 16 without proof, and left higher slices open."
+  - title: "On Winning Strategies in Sylver Coinage When 4 Has Been Chosen"
+    authors:
+      - "Boyers"
+      - "Burton"
+      - "Rushall"
+      - "Warner"
+      - "Zurick"
+    id: "doi:10.5281/zenodo.13909213"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.13909213"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Integers 24 (2024), Article #G2. Restated Eaton and Herzinger (2023) Propositions 10-11 on slices c <= 3 in Proposition 8(1)-(4) without new proofs and stated Proposition 8(5) omitting the x = 13 ((3, 3, 2)) exception repaired here."
+
+related_formalizations: []
+
+status:
+  scope: "Pure-kernel Lean 4 formalization using Mathlib (zero sorry, zero native_decide, standard axioms only)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine and cloud build worker"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "All 36 compared theorems formalize the algebraic Kunz-4 seven-slice classification, slice-7 period-6 shift counterexample ((14, 7, 17) in P vs (20, 7, 23) in N via 67), Boyers Prop. 8(5) repair, full H_2..H_30 crossover including exact winning-move uniqueness W(H_14) = {5}, W(H_20) = {5}, W(H_22) = {7}, W(H_26) = {12} and P-positions H_24, H_28, H_30, quiet ender family Q_m, 2 Q_8 -> 5 refutation, two-parameter Blok family M_{a,b}, explicit reply 11 on <10, 14, 16, 24>, exact winning-move sets W(5, 41) = {39, 42} and W(5, 42) = {41, 43}, and exact {2, 3}-filter / weak-antisymmetry ender / polynomial-doubling bitmask machinery. Three barrier groups remain outside Lean 4: short gcd = 2 quiet-end P-position reductions (2 Q_6, 2 Q_7, E, F, {10, 14, 16, 18}, K; external_literature_not_in_mathlib via the unformalized Quiet End Theorem of Eaton-Herzinger-Pierce-Thompson 2020 and Sicherman/Blok gcd = 2 P-positions) and two external_compute_scale tables (remaining coprime {p, q} rows beyond {5, 41}/{5, 42} and opening-16 multi-million-state subgames), all certified separately in exact integer Python; weak-antisymmetry ender soundness formalizes the exact sound direction and bit-reversal equivalence (omitting an unsound prose converse)."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated review)"
+  notes: "Checked via SylverCoinage/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent kernel verification is recorded in Palomar's mechanical verification report. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "SylverCoinage"
+  theorems:
+    - name: "isP_and_isN_disjoint"
+      informal: "Mutual exclusion of P-positions and N-positions for every set `S : Set ℕ`."
+    - name: "isP_or_isN_of_isNumSemigroup"
+      informal: "Determinacy: every finite-complement numerical semigroup avoiding `1` is either a P-position or an N-position."
+    - name: "isP_terminal_two_three"
+      informal: "The terminal numerical semigroup `⟨2, 3⟩` is a P-position."
+    - name: "isP_of_pairing_involution_set"
+      informal: "General Pairing-Involution Criterion: a finite-complement numerical semigroup admitting a mate-surviving, pair-preserving pairing map (in particular, an involution) on `ℕ≥2` is a P-position."
+    - name: "kunz4_bijection"
+      informal: "Exact bijection between the mod-4 Kunz cone `K_4` and finite-complement numerical semigroups containing `4`."
+    - name: "kunz4_seven_slices_classification_set"
+      informal: "Seven-slice mod-4 Kunz classification: unconditional exact P-position classification across all seven mod-4 Kunz slices `c ∈ {0..6}` for all `(k1, c, k3) ∈ K_4`."
+    - name: "kunz4_tail_period_six_invariance"
+      informal: "Unified `(+6, 0, +6)` shift-invariance across slices `c ≤ 6` for all `(k1, c, k3) ∈ K_4` with `k1 ≥ 10`."
+    - name: "kunz4_slice5_slice6_tail_bijections"
+      informal: "Slices `c = 5` and `c = 6` define period-6 bijections on `ℕ≥10`, and slice `c = 6` acts as a single 6-cycle on every block `[6q + 4, 6q + 9]` (`q ≥ 1`)."
+    - name: "boyers_family_kunz4_identity"
+      informal: "Exact generator-closure identity `⟨4, 8s + 3, 8s + 5, 14⟩ = kunz4Set (2s + 1) 3 (2s)` for every `s ≥ 1`."
+    - name: "boyers_prop8_counterexample_x13"
+      informal: "Boyers et al. 2024 Prop. 8(5) counterexample (`s = 1`, `x = 13`): `⟨4, 11, 13, 14⟩ ∈ N` with exact winning reply set `{5, 7}` sending `5 ↦ (1, 2, 2)` and `7 ↦ (3, 3, 1)`."
+    - name: "boyers_prop8_repaired_family"
+      informal: "Repaired Boyers et al. 2024 Prop. 8(5) family: `⟨4, 8s + 3, 8s + 5, 14⟩ ∈ P` for every `s ≥ 2`."
+    - name: "kunz4_slice7_shift_counterexample"
+      informal: "Slice-7 period-6 shift counterexample (`Q2`): `kunz4Set 14 7 17 ∈ P`, while its `(+6, 0, +6)` shift `kunz4Set 20 7 23 ∈ N` is answered by the legal winning reply `67` (`67 ∉ kunz4Set 20 7 23` and `playMove (kunz4Set 20 7 23) 67 ∈ P`)."
+    - name: "isP_ordinary_le_ten"
+      informal: "Adjacent-pairing regime: `H_{2k} ∈ P` for every `1 ≤ k ≤ 5` (`H_2, H_4, H_6, H_8, H_{10}`)."
+    - name: "isP_ordinary_H12"
+      informal: "Ordinary semigroup `H_{12} = {0} ∪ ℕ≥12` is a P-position."
+    - name: "ordinary_H12_kunz_rescue"
+      informal: "Exact Kunz rescue at `H_{12}`: `playMove H_{12} 4 = (3, 3, 3)`, `4 → 5` loses uniquely to `11`, and the exact legal winning rescue set after `4` is `{6, 7, 9}`."
+    - name: "ordinary_H14_crossover_unique_five"
+      informal: "First crossover flip: `H_{14}` is an N-position whose exact unique winning move is `5`."
+    - name: "isP_ordinary_H16"
+      informal: "Re-stabilization after `H_{14}`: `H_{16} = {0} ∪ ℕ≥16` is a P-position."
+    - name: "isP_ordinary_H18"
+      informal: "Ordinary semigroup `H_{18} = {0} ∪ ℕ≥18` is a P-position."
+    - name: "isN_ordinary_H20_via_five"
+      informal: "Second entry into N: `H_{20} = {0} ∪ ℕ≥20` is an N-position with winning move `5`."
+    - name: "ordinary_H20_crossover_unique_five"
+      informal: "Exact winning-move uniqueness at `H_{20}`: `H_{20} = {0} ∪ ℕ≥20` is an N-position whose exact unique legal winning move is `5` (`W(H_{20}) = {5}`)."
+    - name: "isN_ordinary_H22_via_seven"
+      informal: "Ordinary semigroup `H_{22} = {0} ∪ ℕ≥22` is an N-position with winning move `7`."
+    - name: "ordinary_H22_crossover_unique_seven"
+      informal: "Exact winning-move uniqueness at `H_{22}`: `H_{22} = {0} ∪ ℕ≥22` is an N-position whose exact unique legal winning move is `7` (`W(H_{22}) = {7}`)."
+    - name: "isP_ordinary_H24"
+      informal: "Re-stabilization after `H_{20}, H_{22}`: `H_{24} = {0} ∪ ℕ≥24` is a P-position."
+    - name: "ordinary_H26_crossover_unique_twelve"
+      informal: "Exact winning-move uniqueness at `H_{26}`: `H_{26} = {0} ∪ ℕ≥26` is an N-position whose exact unique legal winning move is `12` (`W(H_{26}) = {12}`)."
+    - name: "isP_ordinary_H28"
+      informal: "Re-stabilization after `H_{26}`: `H_{28} = {0} ∪ ℕ≥28` is a P-position."
+    - name: "isP_ordinary_H30"
+      informal: "Ordinary semigroup `H_{30} = {0} ∪ ℕ≥30` is a P-position."
+    - name: "quietEnderQ_all_m"
+      informal: "All-`m` quiet ender family (`m ≥ 3`): `Q_m = ⟨m, ..., 2m - 2⟩` has membership `{0} ∪ {n ≥ m | n ≠ 2m - 1}`, Frobenius `2m - 1`, is a quiet ender, and is an N-position."
+    - name: "twoQ8_refuted_by_five"
+      informal: "Odd refutation of `2 Q_8`: `⟨16, 18, 20, 22, 24, 26, 28⟩ ∈ N` via winning move `5`."
+    - name: "blokFamily_gcd_one_and_isP"
+      informal: "All-`(a, b)` two-parameter `gcd = 1` Blok family (`1 ≤ b < a`): `M_{a, b} = ⟨8, 12, 4a + 1, 4a + 3, 8b + 2, 8b + 6⟩ ∈ P`."
+    - name: "conway_16_24_dyadic_mate_refuted"
+      informal: "Explicit reply `11` on `⟨10, 14, 16, 24⟩`: `⟨10, 11, 14, 16, 24⟩ ∈ P` and `⟨10, 14, 16, 24⟩ ∈ N` (noting `⟨10, 16, 24⟩ ∈ P` refutes Conway's `{16, 24}` conjecture while `⟨10, 11, 14, 16, 24⟩ ∈ P` verifies reply `11` on `⟨10, 14, 16, 24⟩`)."
+    - name: "winning_moves_5_41"
+      informal: "Exact winning-move set of `⟨5, 41⟩`: `⟨5, 41⟩ ∈ N` with exact legal winning moves `{39, 42}` (`W(5, 41) = {39, 42}`)."
+    - name: "winning_moves_5_42"
+      informal: "Exact winning-move set of `⟨5, 42⟩`: `⟨5, 42⟩ ∈ N` with exact legal winning moves `{41, 43}` (`W(5, 42) = {41, 43}`)."
+    - name: "two_three_filter_exact_set"
+      informal: "Complete exact `{2, 3}`-filter classification for every finite-complement numerical semigroup."
+    - name: "weak_antisymmetry_ender_sound_set"
+      informal: "Weak-Antisymmetry Ender soundness (`IsWeakAntisymEnder S t → IsN S`)."
+    - name: "bit_reversal_ender_iff"
+      informal: "Exact bit-reversal equivalence with weak antisymmetry on gap bitmasks."
+    - name: "poly_doubling_bitmask_transition"
+      informal: "Exact polynomial-doubling bitmask monoid closure `HasGapMask (playMove S mv) (stepGapsAt t g mv)`."

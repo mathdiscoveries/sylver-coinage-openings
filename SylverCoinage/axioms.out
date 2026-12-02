@@ -1,0 +1,2031 @@
+SylverCoinage.IsNumSemigroup : Set ℕ → Prop
+SylverCoinage.playMove : Set ℕ → ℕ → Set ℕ
+SylverCoinage.Outcome : Bool → Set ℕ → Prop
+SylverCoinage.IsP : Set ℕ → Prop
+SylverCoinage.IsN : Set ℕ → Prop
+SylverCoinage.InKunz4 : ℕ → ℕ → ℕ → Prop
+SylverCoinage.kunz4Set : ℕ → ℕ → ℕ → Set ℕ
+SylverCoinage.KunzSliceP : ℕ → ℕ → ℕ → Prop
+SylverCoinage.HasFrobenius : Set ℕ → ℕ → Prop
+SylverCoinage.IsWeakAntisymEnder : Set ℕ → ℕ → Prop
+SylverCoinage.IsQuietEnderSet : Set ℕ → ℕ → Prop
+SylverCoinage.HasGapMask : Set ℕ → ℕ → Prop
+SylverCoinage.lowMask : ℕ → ℕ
+SylverCoinage.polyDoubleFuel : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+SylverCoinage.stepGapsAt : ℕ → ℕ → ℕ → ℕ
+SylverCoinage.ordinarySet : ℕ → Set ℕ
+SylverCoinage.quietEnderQSet : ℕ → Set ℕ
+SylverCoinage.blokFamilySet : ℕ → ℕ → Set ℕ
+SylverCoinage.NumSemigroup : Type
+SylverCoinage.instSetLikeNumSemigroupNat : SetLike SylverCoinage.NumSemigroup ℕ
+@SylverCoinage.NumSemigroup.ext : ∀ {S T : SylverCoinage.NumSemigroup}, (∀ (x : ℕ), x ∈ S ↔ x ∈ T) → S = T
+SylverCoinage.NumSemigroup.zero_mem : ∀ (S : SylverCoinage.NumSemigroup), 0 ∈ S
+SylverCoinage.NumSemigroup.add_mem : ∀ (S : SylverCoinage.NumSemigroup) {a b : ℕ}, a ∈ S → b ∈ S → a + b ∈ S
+SylverCoinage.NumSemigroup.one_not_mem : ∀ (S : SylverCoinage.NumSemigroup), 1 ∉ S
+SylverCoinage.NumSemigroup.mul_mem : ∀ (S : SylverCoinage.NumSemigroup) {x : ℕ}, x ∈ S → ∀ (k : ℕ), k * x ∈ S
+SylverCoinage.NumSemigroup.gaps_finite : ∀ (S : SylverCoinage.NumSemigroup), {x | x ∉ S}.Finite
+SylverCoinage.NumSemigroup.gaps : SylverCoinage.NumSemigroup → Finset ℕ
+SylverCoinage.NumSemigroup.mem_gaps : ∀ (S : SylverCoinage.NumSemigroup) (x : ℕ), x ∈ S.gaps ↔ x ∉ S
+SylverCoinage.NumSemigroup.zero_not_mem_gaps : ∀ (S : SylverCoinage.NumSemigroup), 0 ∉ S.gaps
+SylverCoinage.NumSemigroup.one_mem_gaps : ∀ (S : SylverCoinage.NumSemigroup), 1 ∈ S.gaps
+SylverCoinage.NumSemigroup.gaps_nonempty : ∀ (S : SylverCoinage.NumSemigroup), S.gaps.Nonempty
+SylverCoinage.NumSemigroup.genus : SylverCoinage.NumSemigroup → ℕ
+SylverCoinage.NumSemigroup.one_le_genus : ∀ (S : SylverCoinage.NumSemigroup), 1 ≤ S.genus
+SylverCoinage.NumSemigroup.frobenius : SylverCoinage.NumSemigroup → ℕ
+SylverCoinage.NumSemigroup.frobenius_mem_gaps : ∀ (S : SylverCoinage.NumSemigroup), S.frobenius ∈ S.gaps
+SylverCoinage.NumSemigroup.frobenius_not_mem : ∀ (S : SylverCoinage.NumSemigroup), S.frobenius ∉ S
+SylverCoinage.NumSemigroup.le_frobenius_of_not_mem : ∀ (S : SylverCoinage.NumSemigroup) {x : ℕ}, x ∉ S → x ≤ S.frobenius
+SylverCoinage.NumSemigroup.mem_of_frobenius_lt : ∀ (S : SylverCoinage.NumSemigroup) {x : ℕ}, S.frobenius < x → x ∈ S
+SylverCoinage.NumSemigroup.one_le_frobenius : ∀ (S : SylverCoinage.NumSemigroup), 1 ≤ S.frobenius
+SylverCoinage.NumSemigroup.frobenius_eq_iff : ∀ (S : SylverCoinage.NumSemigroup) (t : ℕ),
+  S.frobenius = t ↔ t ∉ S ∧ ∀ (x : ℕ), t < x → x ∈ S
+SylverCoinage.LegalMove : SylverCoinage.NumSemigroup → ℕ → Prop
+SylverCoinage.legalMove_iff_mem_gaps_ne_one : ∀ (S : SylverCoinage.NumSemigroup) (x : ℕ),
+  SylverCoinage.LegalMove S x ↔ x ∈ S.gaps ∧ x ≠ 1
+SylverCoinage.addMove : SylverCoinage.NumSemigroup → ℕ → SylverCoinage.NumSemigroup
+SylverCoinage.mem_addMove_iff : ∀ (S : SylverCoinage.NumSemigroup) {x : ℕ},
+  2 ≤ x → ∀ (y : ℕ), y ∈ SylverCoinage.addMove S x ↔ ∃ s k, s ∈ S ∧ y = s + k * x
+SylverCoinage.subset_addMove : ∀ (S : SylverCoinage.NumSemigroup) (x : ℕ) {y : ℕ}, y ∈ S → y ∈ SylverCoinage.addMove S x
+SylverCoinage.self_mem_addMove : ∀ (S : SylverCoinage.NumSemigroup) {x : ℕ}, 2 ≤ x → x ∈ SylverCoinage.addMove S x
+SylverCoinage.addMove_minimal : ∀ (S T : SylverCoinage.NumSemigroup) {x : ℕ},
+  2 ≤ x → (∀ {y : ℕ}, y ∈ S → y ∈ T) → x ∈ T → ∀ {y : ℕ}, y ∈ SylverCoinage.addMove S x → y ∈ T
+SylverCoinage.addMove_eq_closure : ∀ (S : SylverCoinage.NumSemigroup) {x : ℕ},
+  2 ≤ x → (SylverCoinage.addMove S x).carrier = ↑(AddSubmonoid.closure (insert x S.carrier))
+SylverCoinage.addMove_eq_self_of_mem : ∀ (S : SylverCoinage.NumSemigroup) {x : ℕ}, x ∈ S → SylverCoinage.addMove S x = S
+SylverCoinage.addMove_comm : ∀ (S : SylverCoinage.NumSemigroup) (x y : ℕ),
+  SylverCoinage.addMove (SylverCoinage.addMove S x) y = SylverCoinage.addMove (SylverCoinage.addMove S y) x
+SylverCoinage.gaps_addMove_subset : ∀ (S : SylverCoinage.NumSemigroup) (x : ℕ),
+  (SylverCoinage.addMove S x).gaps ⊆ S.gaps
+SylverCoinage.gaps_addMove_ssubset : ∀ (S : SylverCoinage.NumSemigroup) {x : ℕ},
+  SylverCoinage.LegalMove S x → (SylverCoinage.addMove S x).gaps ⊂ S.gaps
+SylverCoinage.genus_addMove_lt : ∀ (S : SylverCoinage.NumSemigroup) {x : ℕ},
+  SylverCoinage.LegalMove S x → (SylverCoinage.addMove S x).genus < S.genus
+SylverCoinage.IsPPosition : SylverCoinage.NumSemigroup → Prop
+SylverCoinage.IsNPosition : SylverCoinage.NumSemigroup → Prop
+SylverCoinage.isPPosition_iff : ∀ (S : SylverCoinage.NumSemigroup),
+  SylverCoinage.IsPPosition S ↔
+    ∀ (x : ℕ), SylverCoinage.LegalMove S x → ¬SylverCoinage.IsPPosition (SylverCoinage.addMove S x)
+SylverCoinage.not_isPPosition_iff_isNPosition : ∀ (S : SylverCoinage.NumSemigroup),
+  ¬SylverCoinage.IsPPosition S ↔ SylverCoinage.IsNPosition S
+SylverCoinage.isP_iff_forall_move_isN : ∀ (S : SylverCoinage.NumSemigroup),
+  SylverCoinage.IsPPosition S ↔
+    ∀ (x : ℕ), SylverCoinage.LegalMove S x → SylverCoinage.IsNPosition (SylverCoinage.addMove S x)
+SylverCoinage.isN_iff_exists_move_isP : ∀ (S : SylverCoinage.NumSemigroup),
+  SylverCoinage.IsNPosition S ↔ ∃ x, SylverCoinage.LegalMove S x ∧ SylverCoinage.IsPPosition (SylverCoinage.addMove S x)
+SylverCoinage.not_isP_and_isN : ∀ (S : SylverCoinage.NumSemigroup),
+  ¬(SylverCoinage.IsPPosition S ∧ SylverCoinage.IsNPosition S)
+SylverCoinage.isP_or_isN : ∀ (S : SylverCoinage.NumSemigroup), SylverCoinage.IsPPosition S ∨ SylverCoinage.IsNPosition S
+SylverCoinage.semigroup23 : SylverCoinage.NumSemigroup
+SylverCoinage.mem_semigroup23 : ∀ (n : ℕ), n ∈ SylverCoinage.semigroup23 ↔ n ≠ 1
+SylverCoinage.semigroup23_eq_closure : SylverCoinage.semigroup23.carrier = ↑(AddSubmonoid.closure {2, 3})
+SylverCoinage.isP_semigroup23 : SylverCoinage.IsPPosition SylverCoinage.semigroup23
+SylverCoinage.isP_of_reply_invariant : ∀ (Inv : SylverCoinage.NumSemigroup → Prop)
+  (reply : SylverCoinage.NumSemigroup → ℕ → ℕ),
+  (∀ (S : SylverCoinage.NumSemigroup),
+      Inv S →
+        ∀ (x : ℕ),
+          SylverCoinage.LegalMove S x →
+            SylverCoinage.LegalMove (SylverCoinage.addMove S x) (reply S x) ∧
+              Inv (SylverCoinage.addMove (SylverCoinage.addMove S x) (reply S x))) →
+    ∀ (S : SylverCoinage.NumSemigroup), Inv S → SylverCoinage.IsPPosition S
+SylverCoinage.PairClosed : SylverCoinage.NumSemigroup → (ℕ → ℕ) → SylverCoinage.NumSemigroup → Prop
+SylverCoinage.isP_of_pairing_involution : ∀ (S₀ : SylverCoinage.NumSemigroup) (ι : ℕ → ℕ),
+  (∀ (x : ℕ), 2 ≤ x → 2 ≤ ι x) →
+    (∀ (n : ℕ), 2 ≤ n → (n ∈ S₀ ↔ ι n ∈ S₀)) →
+      (∀ (S : SylverCoinage.NumSemigroup),
+          SylverCoinage.PairClosed S₀ ι S → ∀ (x : ℕ), SylverCoinage.LegalMove S x → ι x ∉ SylverCoinage.addMove S x) →
+        (∀ (S : SylverCoinage.NumSemigroup),
+            SylverCoinage.PairClosed S₀ ι S →
+              ∀ (x : ℕ),
+                SylverCoinage.LegalMove S x →
+                  ∀ (n : ℕ),
+                    2 ≤ n →
+                      (n ∈ SylverCoinage.addMove (SylverCoinage.addMove S x) (ι x) ↔
+                        ι n ∈ SylverCoinage.addMove (SylverCoinage.addMove S x) (ι x))) →
+          SylverCoinage.IsPPosition S₀
+SylverCoinage.instDecidableInKunz4 : (k1 k2 k3 : ℕ) → Decidable (SylverCoinage.InKunz4 k1 k2 k3)
+SylverCoinage.kunz4Thresh : ℕ → ℕ → ℕ → ℕ → ℕ
+SylverCoinage.semigroupOfKunz4 : (k1 k2 k3 : ℕ) → SylverCoinage.InKunz4 k1 k2 k3 → SylverCoinage.NumSemigroup
+@SylverCoinage.mem_semigroupOfKunz4_iff : ∀ {k1 k2 k3 : ℕ} (h : SylverCoinage.InKunz4 k1 k2 k3) (n : ℕ),
+  n ∈ SylverCoinage.semigroupOfKunz4 k1 k2 k3 h ↔ SylverCoinage.kunz4Thresh k1 k2 k3 (n % 4) ≤ n / 4
+@SylverCoinage.four_mem_semigroupOfKunz4 : ∀ {k1 k2 k3 : ℕ} (h : SylverCoinage.InKunz4 k1 k2 k3),
+  4 ∈ SylverCoinage.semigroupOfKunz4 k1 k2 k3 h
+@SylverCoinage.four_mul_mem_semigroupOfKunz4 : ∀ {k1 k2 k3 : ℕ} (h : SylverCoinage.InKunz4 k1 k2 k3) (q : ℕ),
+  4 * q ∈ SylverCoinage.semigroupOfKunz4 k1 k2 k3 h
+@SylverCoinage.four_mul_add_one_mem_kunz4 : ∀ {k1 k2 k3 : ℕ} (h : SylverCoinage.InKunz4 k1 k2 k3) (q : ℕ),
+  4 * q + 1 ∈ SylverCoinage.semigroupOfKunz4 k1 k2 k3 h ↔ k1 ≤ q
+@SylverCoinage.four_mul_add_two_mem_kunz4 : ∀ {k1 k2 k3 : ℕ} (h : SylverCoinage.InKunz4 k1 k2 k3) (q : ℕ),
+  4 * q + 2 ∈ SylverCoinage.semigroupOfKunz4 k1 k2 k3 h ↔ k2 ≤ q
+@SylverCoinage.four_mul_add_three_mem_kunz4 : ∀ {k1 k2 k3 : ℕ} (h : SylverCoinage.InKunz4 k1 k2 k3) (q : ℕ),
+  4 * q + 3 ∈ SylverCoinage.semigroupOfKunz4 k1 k2 k3 h ↔ k3 ≤ q
+SylverCoinage.exists_four_mul_add_mem : ∀ (S : SylverCoinage.NumSemigroup) (r : ℕ), ∃ q, 4 * q + r ∈ S
+SylverCoinage.kunz4Coord : SylverCoinage.NumSemigroup → ℕ → ℕ
+SylverCoinage.kunz4Coord_spec : ∀ (S : SylverCoinage.NumSemigroup) (r : ℕ), 4 * SylverCoinage.kunz4Coord S r + r ∈ S
+SylverCoinage.kunz4Coord_min : ∀ (S : SylverCoinage.NumSemigroup) (r q : ℕ),
+  4 * q + r ∈ S → SylverCoinage.kunz4Coord S r ≤ q
+SylverCoinage.four_mul_add_mem_iff_kunz4Coord_le : ∀ (S : SylverCoinage.NumSemigroup),
+  4 ∈ S → ∀ (r q : ℕ), 4 * q + r ∈ S ↔ SylverCoinage.kunz4Coord S r ≤ q
+SylverCoinage.kunz4Coord_inKunz4 : ∀ (S : SylverCoinage.NumSemigroup),
+  SylverCoinage.InKunz4 (SylverCoinage.kunz4Coord S 1) (SylverCoinage.kunz4Coord S 2) (SylverCoinage.kunz4Coord S 3)
+SylverCoinage.semigroupOfKunz4_kunz4Coord : ∀ (S : SylverCoinage.NumSemigroup),
+  4 ∈ S →
+    SylverCoinage.semigroupOfKunz4 (SylverCoinage.kunz4Coord S 1) (SylverCoinage.kunz4Coord S 2)
+        (SylverCoinage.kunz4Coord S 3) ⋯ =
+      S
+@SylverCoinage.kunz4Coord_semigroupOfKunz4 : ∀ {k1 k2 k3 : ℕ} (h : SylverCoinage.InKunz4 k1 k2 k3),
+  SylverCoinage.kunz4Coord (SylverCoinage.semigroupOfKunz4 k1 k2 k3 h) 1 = k1 ∧
+    SylverCoinage.kunz4Coord (SylverCoinage.semigroupOfKunz4 k1 k2 k3 h) 2 = k2 ∧
+      SylverCoinage.kunz4Coord (SylverCoinage.semigroupOfKunz4 k1 k2 k3 h) 3 = k3
+SylverCoinage.kunz4Equiv : { t // SylverCoinage.InKunz4 t.1 t.2.1 t.2.2 } ≃ { S // 4 ∈ S }
+@SylverCoinage.genus_semigroupOfKunz4 : ∀ {k1 k2 k3 : ℕ} (h : SylverCoinage.InKunz4 k1 k2 k3),
+  (SylverCoinage.semigroupOfKunz4 k1 k2 k3 h).genus = k1 + k2 + k3
+SylverCoinage.kunzStep1 : ℕ → ℕ → ℕ → ℕ → ℕ × ℕ × ℕ
+SylverCoinage.kunzStep2 : ℕ → ℕ → ℕ → ℕ → ℕ × ℕ × ℕ
+SylverCoinage.kunzStep3 : ℕ → ℕ → ℕ → ℕ → ℕ × ℕ × ℕ
+@SylverCoinage.inKunz4_step1 : ∀ {k1 k2 k3 j : ℕ},
+  SylverCoinage.InKunz4 k1 k2 k3 →
+    1 ≤ j →
+      j < k1 →
+        SylverCoinage.InKunz4 (SylverCoinage.kunzStep1 k1 k2 k3 j).1 (SylverCoinage.kunzStep1 k1 k2 k3 j).2.1
+          (SylverCoinage.kunzStep1 k1 k2 k3 j).2.2
+@SylverCoinage.inKunz4_step2 : ∀ {k1 k2 k3 j : ℕ},
+  SylverCoinage.InKunz4 k1 k2 k3 →
+    j < k2 →
+      SylverCoinage.InKunz4 (SylverCoinage.kunzStep2 k1 k2 k3 j).1 (SylverCoinage.kunzStep2 k1 k2 k3 j).2.1
+        (SylverCoinage.kunzStep2 k1 k2 k3 j).2.2
+@SylverCoinage.inKunz4_step3 : ∀ {k1 k2 k3 j : ℕ},
+  SylverCoinage.InKunz4 k1 k2 k3 →
+    j < k3 →
+      SylverCoinage.InKunz4 (SylverCoinage.kunzStep3 k1 k2 k3 j).1 (SylverCoinage.kunzStep3 k1 k2 k3 j).2.1
+        (SylverCoinage.kunzStep3 k1 k2 k3 j).2.2
+@SylverCoinage.addMove_semigroupOfKunz4_mod1 : ∀ {k1 k2 k3 j : ℕ} (h : SylverCoinage.InKunz4 k1 k2 k3) (hj1 : 1 ≤ j)
+  (hjk : j < k1),
+  SylverCoinage.addMove (SylverCoinage.semigroupOfKunz4 k1 k2 k3 h) (4 * j + 1) =
+    SylverCoinage.semigroupOfKunz4 (SylverCoinage.kunzStep1 k1 k2 k3 j).1 (SylverCoinage.kunzStep1 k1 k2 k3 j).2.1
+      (SylverCoinage.kunzStep1 k1 k2 k3 j).2.2 ⋯
+@SylverCoinage.addMove_semigroupOfKunz4_mod2 : ∀ {k1 k2 k3 j : ℕ} (h : SylverCoinage.InKunz4 k1 k2 k3) (hjk : j < k2),
+  SylverCoinage.addMove (SylverCoinage.semigroupOfKunz4 k1 k2 k3 h) (4 * j + 2) =
+    SylverCoinage.semigroupOfKunz4 (SylverCoinage.kunzStep2 k1 k2 k3 j).1 (SylverCoinage.kunzStep2 k1 k2 k3 j).2.1
+      (SylverCoinage.kunzStep2 k1 k2 k3 j).2.2 ⋯
+@SylverCoinage.addMove_semigroupOfKunz4_mod3 : ∀ {k1 k2 k3 j : ℕ} (h : SylverCoinage.InKunz4 k1 k2 k3) (hjk : j < k3),
+  SylverCoinage.addMove (SylverCoinage.semigroupOfKunz4 k1 k2 k3 h) (4 * j + 3) =
+    SylverCoinage.semigroupOfKunz4 (SylverCoinage.kunzStep3 k1 k2 k3 j).1 (SylverCoinage.kunzStep3 k1 k2 k3 j).2.1
+      (SylverCoinage.kunzStep3 k1 k2 k3 j).2.2 ⋯
+@SylverCoinage.legalMove_semigroupOfKunz4_iff : ∀ {k1 k2 k3 : ℕ} (h : SylverCoinage.InKunz4 k1 k2 k3) (x : ℕ),
+  SylverCoinage.LegalMove (SylverCoinage.semigroupOfKunz4 k1 k2 k3 h) x ↔
+    (∃ j, 1 ≤ j ∧ j < k1 ∧ x = 4 * j + 1) ∨ (∃ j < k2, x = 4 * j + 2) ∨ ∃ j < k3, x = 4 * j + 3
+@SylverCoinage.isP_semigroupOfKunz4_iff : ∀ {k1 k2 k3 : ℕ} (h : SylverCoinage.InKunz4 k1 k2 k3),
+  SylverCoinage.IsPPosition (SylverCoinage.semigroupOfKunz4 k1 k2 k3 h) ↔
+    (∀ (j : ℕ) (h1 : 1 ≤ j) (h2 : j < k1),
+        ¬SylverCoinage.IsPPosition
+            (SylverCoinage.semigroupOfKunz4 (SylverCoinage.kunzStep1 k1 k2 k3 j).1
+              (SylverCoinage.kunzStep1 k1 k2 k3 j).2.1 (SylverCoinage.kunzStep1 k1 k2 k3 j).2.2 ⋯)) ∧
+      (∀ (j : ℕ) (h2 : j < k2),
+          ¬SylverCoinage.IsPPosition
+              (SylverCoinage.semigroupOfKunz4 (SylverCoinage.kunzStep2 k1 k2 k3 j).1
+                (SylverCoinage.kunzStep2 k1 k2 k3 j).2.1 (SylverCoinage.kunzStep2 k1 k2 k3 j).2.2 ⋯)) ∧
+        ∀ (j : ℕ) (h2 : j < k3),
+          ¬SylverCoinage.IsPPosition
+              (SylverCoinage.semigroupOfKunz4 (SylverCoinage.kunzStep3 k1 k2 k3 j).1
+                (SylverCoinage.kunzStep3 k1 k2 k3 j).2.1 (SylverCoinage.kunzStep3 k1 k2 k3 j).2.2 ⋯)
+SylverCoinage.delta5Offset : ℕ → ℤ
+SylverCoinage.delta6Offset : ℕ → ℤ
+SylverCoinage.delta5Map : ℕ → ℕ
+SylverCoinage.delta6Map : ℕ → ℕ
+SylverCoinage.delta5Map_eq_int : ∀ (k : ℕ), 10 ≤ k → ↑(SylverCoinage.delta5Map k) = ↑k + SylverCoinage.delta5Offset k
+SylverCoinage.delta6Map_eq_int : ∀ (k : ℕ), 10 ≤ k → ↑(SylverCoinage.delta6Map k) = ↑k + SylverCoinage.delta6Offset k
+SylverCoinage.delta5Map_ge_ten : ∀ (k : ℕ), 10 ≤ k → 10 ≤ SylverCoinage.delta5Map k
+SylverCoinage.delta6Map_ge_ten : ∀ (k : ℕ), 10 ≤ k → 10 ≤ SylverCoinage.delta6Map k
+SylverCoinage.delta5Map_add_six : ∀ (k : ℕ), 10 ≤ k → SylverCoinage.delta5Map (k + 6) = SylverCoinage.delta5Map k + 6
+SylverCoinage.delta6Map_add_six : ∀ (k : ℕ), 10 ≤ k → SylverCoinage.delta6Map (k + 6) = SylverCoinage.delta6Map k + 6
+SylverCoinage.delta5Inv : ℕ → ℕ
+SylverCoinage.delta6Inv : ℕ → ℕ
+SylverCoinage.delta5Map_bijection_ge_ten : Function.Bijective fun x => ⟨SylverCoinage.delta5Map ↑x, ⋯⟩
+SylverCoinage.delta6Map_bijection_ge_ten : Function.Bijective fun x => ⟨SylverCoinage.delta6Map ↑x, ⋯⟩
+SylverCoinage.delta6Map_six_cycle_on_block : ∀ (q : ℕ),
+  1 ≤ q →
+    SylverCoinage.delta6Map (6 * q + 4) = 6 * q + 8 ∧
+      SylverCoinage.delta6Map (6 * q + 8) = 6 * q + 6 ∧
+        SylverCoinage.delta6Map (6 * q + 6) = 6 * q + 9 ∧
+          SylverCoinage.delta6Map (6 * q + 9) = 6 * q + 5 ∧
+            SylverCoinage.delta6Map (6 * q + 5) = 6 * q + 7 ∧
+              SylverCoinage.delta6Map (6 * q + 7) = 6 * q + 4 ∧
+                ∀ (x : ℕ),
+                  6 * q + 4 ≤ x →
+                    x ≤ 6 * q + 9 →
+                      SylverCoinage.delta6Map^[6] x = x ∧ ∀ (m : ℕ), 1 ≤ m → m < 6 → SylverCoinage.delta6Map^[m] x ≠ x
+SylverCoinage.inPC : ℕ → ℕ → ℕ → Bool
+@SylverCoinage.inPC_offset_bounds : ∀ {c a b : ℕ},
+  1 ≤ c → c ≤ 6 → 3 ≤ a → 3 ≤ b → SylverCoinage.inPC c a b = true → b + 1 ≤ a + c ∧ a ≤ b + c
+@SylverCoinage.inPC_clipped_false : ∀ {c j : ℕ},
+  1 ≤ c → c ≤ 6 → 3 ≤ j → SylverCoinage.inPC c j (j + c) = false ∧ SylverCoinage.inPC c (j + c + 1) j = false
+@SylverCoinage.inPC_shift_six : ∀ {c a b : ℕ},
+  c ≤ 6 → 10 ≤ a → SylverCoinage.inPC c (a + 6) (b + 6) = SylverCoinage.inPC c a b
+@SylverCoinage.kunz4_slice0_classification : ∀ {k1 k3 : ℕ} (h : SylverCoinage.InKunz4 k1 0 k3),
+  SylverCoinage.IsPPosition (SylverCoinage.semigroupOfKunz4 k1 0 k3 h) ↔ SylverCoinage.inPC 0 k1 k3 = true
+SylverCoinage.allBelow : ℕ → (ℕ → Bool) → Bool
+SylverCoinage.anyBelow : ℕ → (ℕ → Bool) → Bool
+SylverCoinage.checkKunzState : ℕ → ℕ → ℕ → Bool
+SylverCoinage.checkBaseSlice : ℕ → Bool
+SylverCoinage.kunz4_base_box_classification : ∀ (c k1 k3 : ℕ) (h : SylverCoinage.InKunz4 k1 c k3),
+  c ≤ 6 →
+    k1 ≤ 30 → (SylverCoinage.IsPPosition (SylverCoinage.semigroupOfKunz4 k1 c k3 h) ↔ SylverCoinage.inPC c k1 k3 = true)
+SylverCoinage.kunz4_seven_slices_classification : ∀ (c k1 k3 : ℕ) (h : SylverCoinage.InKunz4 k1 c k3),
+  c ≤ 6 → (SylverCoinage.IsPPosition (SylverCoinage.semigroupOfKunz4 k1 c k3 h) ↔ SylverCoinage.inPC c k1 k3 = true)
+SylverCoinage.boyers_family_eq_closure : ∀ (s : ℕ) (hs : 1 ≤ s),
+  (SylverCoinage.semigroupOfKunz4 (2 * s + 1) 3 (2 * s) ⋯).carrier =
+    ↑(AddSubmonoid.closure {4, 8 * s + 3, 8 * s + 5, 14})
+SylverCoinage.boyers_prop8_counterexample_332 : have h332 := SylverCoinage.boyers_prop8_counterexample_332._proof_2;
+have S := SylverCoinage.semigroupOfKunz4 3 3 2 h332;
+SylverCoinage.IsNPosition S ∧
+  SylverCoinage.addMove S 5 =
+      SylverCoinage.semigroupOfKunz4 1 2 2 SylverCoinage.boyers_prop8_counterexample_332._proof_4 ∧
+    SylverCoinage.addMove S 7 =
+        SylverCoinage.semigroupOfKunz4 3 3 1 SylverCoinage.boyers_prop8_counterexample_332._proof_6 ∧
+      ∀ (x : ℕ), SylverCoinage.LegalMove S x ∧ SylverCoinage.IsPPosition (SylverCoinage.addMove S x) ↔ x = 5 ∨ x = 7
+SylverCoinage.boyers_prop8_repaired_ge_two : ∀ (s : ℕ) (hs : 2 ≤ s),
+  SylverCoinage.IsPPosition (SylverCoinage.semigroupOfKunz4 (2 * s + 1) 3 (2 * s) ⋯)
+SylverCoinage.inP7 : ℕ → ℕ → Bool
+SylverCoinage.inP7OrBelow : ℕ → ℕ → ℕ → Bool
+SylverCoinage.checkSlice7State : ℕ → ℕ → Bool
+SylverCoinage.checkSlice7Box : Bool
+SylverCoinage.kunz4_slice7_box_classification : ∀ (k1 k3 : ℕ) (h : SylverCoinage.InKunz4 k1 7 k3),
+  k1 ≤ 20 → (SylverCoinage.IsPPosition (SylverCoinage.semigroupOfKunz4 k1 7 k3 h) ↔ SylverCoinage.inP7 k1 k3 = true)
+SylverCoinage.isP_kunz4_14_7_17 : SylverCoinage.IsPPosition
+  (SylverCoinage.semigroupOfKunz4 14 7 17 SylverCoinage.isP_kunz4_14_7_17._proof_2)
+SylverCoinage.isP_kunz4_20_7_16 : SylverCoinage.IsPPosition
+  (SylverCoinage.semigroupOfKunz4 20 7 16 SylverCoinage.isP_kunz4_20_7_16._proof_2)
+SylverCoinage.isP_kunz4_20_7_23_add67 : SylverCoinage.IsPPosition
+  (SylverCoinage.addMove (SylverCoinage.semigroupOfKunz4 20 7 23 SylverCoinage.isP_kunz4_20_7_23_add67._proof_2) 67)
+SylverCoinage.eq_semigroup23_of_two_three_mem : ∀ (S : SylverCoinage.NumSemigroup),
+  2 ∈ S → 3 ∈ S → S = SylverCoinage.semigroup23
+SylverCoinage.isP_of_two_three_mem : ∀ (S : SylverCoinage.NumSemigroup), 2 ∈ S → 3 ∈ S → SylverCoinage.IsPPosition S
+SylverCoinage.isN_of_two_mem_three_not_mem : ∀ (S : SylverCoinage.NumSemigroup),
+  2 ∈ S → 3 ∉ S → SylverCoinage.IsNPosition S
+SylverCoinage.isN_of_two_not_mem_three_mem : ∀ (S : SylverCoinage.NumSemigroup),
+  2 ∉ S → 3 ∈ S → SylverCoinage.IsNPosition S
+SylverCoinage.isN_of_two_iff_not_three : ∀ (S : SylverCoinage.NumSemigroup),
+  (2 ∈ S ↔ 3 ∉ S) → SylverCoinage.IsNPosition S
+SylverCoinage.isN_addMove_two_of_three_not_mem : ∀ (S : SylverCoinage.NumSemigroup),
+  3 ∉ S → SylverCoinage.IsNPosition (SylverCoinage.addMove S 2)
+SylverCoinage.isN_addMove_three_of_two_not_mem : ∀ (S : SylverCoinage.NumSemigroup),
+  2 ∉ S → SylverCoinage.IsNPosition (SylverCoinage.addMove S 3)
+SylverCoinage.two_three_filter_exact : ∀ (S : SylverCoinage.NumSemigroup),
+  (2 ∈ S ∧ 3 ∈ S → SylverCoinage.IsPPosition S) ∧
+    ((2 ∈ S ↔ 3 ∉ S) → SylverCoinage.IsNPosition S) ∧
+      (2 ∉ S ∧ 3 ∉ S →
+        SylverCoinage.IsNPosition (SylverCoinage.addMove S 2) ∧
+          SylverCoinage.IsNPosition (SylverCoinage.addMove S 3) ∧
+            (SylverCoinage.IsPPosition S ↔
+              ∀ (x : ℕ), 4 ≤ x → x ∉ S → SylverCoinage.IsNPosition (SylverCoinage.addMove S x)))
+SylverCoinage.IsEnder : SylverCoinage.NumSemigroup → Prop
+SylverCoinage.IsQuietEnder : SylverCoinage.NumSemigroup → Prop
+SylverCoinage.isEnder_of_isQuietEnder : ∀ (S : SylverCoinage.NumSemigroup),
+  2 ≤ S.frobenius → SylverCoinage.IsQuietEnder S → SylverCoinage.IsEnder S
+SylverCoinage.mem_addMove_frobenius_iff : ∀ (S : SylverCoinage.NumSemigroup),
+  2 ≤ S.frobenius → ∀ (y : ℕ), y ∈ SylverCoinage.addMove S S.frobenius ↔ y ∈ S ∨ y = S.frobenius
+SylverCoinage.weak_antisymmetry_ender_sound : ∀ (S : SylverCoinage.NumSemigroup),
+  SylverCoinage.IsEnder S → SylverCoinage.IsNPosition S
+SylverCoinage.quiet_ender_isNPosition : ∀ (S : SylverCoinage.NumSemigroup),
+  2 ≤ S.frobenius → SylverCoinage.IsQuietEnder S → SylverCoinage.IsNPosition S
+SylverCoinage.gapMask : SylverCoinage.NumSemigroup → ℕ
+SylverCoinage.testBit_gapMask_iff : ∀ (S : SylverCoinage.NumSemigroup) (n : ℕ),
+  (SylverCoinage.gapMask S).testBit n = true ↔ n ∉ S
+SylverCoinage.testBit_gapMask_false_iff : ∀ (S : SylverCoinage.NumSemigroup) (n : ℕ),
+  (SylverCoinage.gapMask S).testBit n = false ↔ n ∈ S
+@SylverCoinage.gapMask_injective : ∀ {S T : SylverCoinage.NumSemigroup},
+  SylverCoinage.gapMask S = SylverCoinage.gapMask T → S = T
+SylverCoinage.gapMask_ge_two : ∀ (S : SylverCoinage.NumSemigroup), 2 ≤ SylverCoinage.gapMask S
+SylverCoinage.gapMask_bounds : ∀ (S : SylverCoinage.NumSemigroup),
+  2 ^ S.frobenius ≤ SylverCoinage.gapMask S ∧ SylverCoinage.gapMask S < 2 ^ (S.frobenius + 1)
+SylverCoinage.log2_gapMask : ∀ (S : SylverCoinage.NumSemigroup), (SylverCoinage.gapMask S).log2 = S.frobenius
+SylverCoinage.reverseBitsLoop : ℕ → ℕ → ℕ → ℕ
+SylverCoinage.reverseBits : ℕ → ℕ → ℕ
+SylverCoinage.testBit_reverseBits : ∀ (val top i : ℕ),
+  (SylverCoinage.reverseBits val top).testBit i = (decide (i ≤ top) && val.testBit (top - i))
+SylverCoinage.isEnderMask : ℕ → Bool
+SylverCoinage.isEnderMask_gapMask_iff : ∀ (S : SylverCoinage.NumSemigroup),
+  SylverCoinage.isEnderMask (SylverCoinage.gapMask S) = true ↔ SylverCoinage.IsEnder S
+SylverCoinage.isN_of_isEnderMask : ∀ (S : SylverCoinage.NumSemigroup),
+  SylverCoinage.isEnderMask (SylverCoinage.gapMask S) = true → SylverCoinage.IsNPosition S
+SylverCoinage.stepGaps : ℕ → ℕ → ℕ
+SylverCoinage.stepGaps_gapMask_eq : ∀ (S : SylverCoinage.NumSemigroup) {mv : ℕ},
+  2 ≤ mv → SylverCoinage.stepGaps (SylverCoinage.gapMask S) mv = SylverCoinage.gapMask (SylverCoinage.addMove S mv)
+SylverCoinage.checkBitmaskCertEntry : List (ℕ × List (ℕ × ℕ)) → ℕ × List (ℕ × ℕ) → Bool
+SylverCoinage.checkBitmaskCert : List (ℕ × List (ℕ × ℕ)) → Bool
+SylverCoinage.certReply : List (ℕ × List (ℕ × ℕ)) → SylverCoinage.NumSemigroup → ℕ → ℕ
+SylverCoinage.isP_of_bitmaskCert : ∀ (cert : List (ℕ × List (ℕ × ℕ))),
+  SylverCoinage.checkBitmaskCert cert = true →
+    ∀ (S : SylverCoinage.NumSemigroup),
+      (cert.any fun e => e.1 == SylverCoinage.gapMask S) = true → SylverCoinage.IsPPosition S
+SylverCoinage.testBit_eq_false_of_lt_two_pow : ∀ (k m n : ℕ), m < 2 ^ k → k ≤ n → m.testBit n = false
+SylverCoinage.fastTestBit : ℕ → ℕ → Bool
+SylverCoinage.fastTestBit_eq_testBit : ∀ (g i : ℕ), SylverCoinage.fastTestBit g i = g.testBit i
+SylverCoinage.allRangeLinear : (ℕ → Bool) → ℕ → ℕ → Bool
+SylverCoinage.allRangeBin : (ℕ → Bool) → ℕ → ℕ → ℕ → Bool
+SylverCoinage.allRange : (ℕ → Bool) → ℕ → ℕ → Bool
+SylverCoinage.allRange_spec : ∀ (p : ℕ → Bool) (n lo x : ℕ),
+  SylverCoinage.allRange p lo n = true → lo ≤ x → x < lo + n → p x = true
+SylverCoinage.allRange_add : ∀ (p : ℕ → Bool) (lo a b : ℕ),
+  SylverCoinage.allRange p lo a = true →
+    SylverCoinage.allRange p (lo + a) b = true → SylverCoinage.allRange p lo (a + b) = true
+@SylverCoinage.all_append_of_all : ∀ {α : Type} (p : α → Bool) (l1 l2 : List α),
+  l1.all p = true → l2.all p = true → (l1 ++ l2).all p = true
+@SylverCoinage.all_cons_of_all : ∀ {α : Type} (p : α → Bool) (a : α) (l : List α),
+  p a = true → l.all p = true → (a :: l).all p = true
+SylverCoinage.MaskTree : Type
+SylverCoinage.MaskTree.mem : SylverCoinage.MaskTree → ℕ → Bool
+SylverCoinage.MaskTree.toList : SylverCoinage.MaskTree → List ℕ
+SylverCoinage.MaskTree.mem_toList_of_mem : ∀ (t : SylverCoinage.MaskTree) (x : ℕ), t.mem x = true → x ∈ t.toList
+SylverCoinage.MaskTree.toList_node_eq : ∀ (k : ℕ) (l r : SylverCoinage.MaskTree) (ql qr : List ℕ),
+  l.toList ++ [k] = ql → r.toList = qr → (SylverCoinage.MaskTree.node k l r).toList = ql ++ qr
+SylverCoinage.MaskTree.toList_node_eq_piv : ∀ (k : ℕ) (l r : SylverCoinage.MaskTree) (p : ℕ) (ql qr : List ℕ),
+  l.toList ++ [k] = ql → r.toList ++ [p] = qr → (SylverCoinage.MaskTree.node k l r).toList ++ [p] = ql ++ qr
+SylverCoinage.notMemAddMove : ℕ → ℕ → ℕ → Bool
+SylverCoinage.not_mem_addMove_of_notMemAddMove : ∀ (S : SylverCoinage.NumSemigroup) {x y : ℕ},
+  2 ≤ x → SylverCoinage.notMemAddMove (SylverCoinage.gapMask S) x y = true → y ∉ SylverCoinage.addMove S x
+SylverCoinage.isStep1Of : ℕ → ℕ → ℕ → ℕ → Bool
+SylverCoinage.gapMask_addMove_eq_of_isStep1Of : ∀ (S : SylverCoinage.NumSemigroup) {g1 t x : ℕ},
+  S.frobenius ≤ t →
+    2 ≤ x →
+      SylverCoinage.isStep1Of (SylverCoinage.gapMask S) g1 t x = true →
+        SylverCoinage.gapMask (SylverCoinage.addMove S x) = g1
+SylverCoinage.isStep2Of : ℕ → ℕ → ℕ → ℕ → ℕ → Bool
+SylverCoinage.gapMask_addMove2_eq_of_isStep2Of : ∀ (S : SylverCoinage.NumSemigroup) {g2 t x y : ℕ},
+  S.frobenius ≤ t →
+    2 ≤ x →
+      2 ≤ y →
+        SylverCoinage.isStep2Of (SylverCoinage.gapMask S) g2 t x y = true →
+          SylverCoinage.gapMask (SylverCoinage.addMove (SylverCoinage.addMove S x) y) = g2
+SylverCoinage.fastIsEnder : ℕ → ℕ → Bool
+SylverCoinage.isN_of_fastIsEnder : ∀ (S : SylverCoinage.NumSemigroup) {t : ℕ},
+  SylverCoinage.fastIsEnder (SylverCoinage.gapMask S) t = true → SylverCoinage.IsNPosition S
+SylverCoinage.checkTreeMove : SylverCoinage.MaskTree → ℕ → ℕ → List (ℕ × ℕ × ℕ) → Bool → ℕ → Bool
+SylverCoinage.checkTreeEntryRange : SylverCoinage.MaskTree → ℕ × ℕ × List (ℕ × ℕ × ℕ) → ℕ → ℕ → Bool
+SylverCoinage.checkTreeEntryRange_add : ∀ (tree : SylverCoinage.MaskTree) (entry : ℕ × ℕ × List (ℕ × ℕ × ℕ))
+  (lo a b : ℕ),
+  SylverCoinage.checkTreeEntryRange tree entry lo a = true →
+    SylverCoinage.checkTreeEntryRange tree entry (lo + a) b = true →
+      SylverCoinage.checkTreeEntryRange tree entry lo (a + b) = true
+SylverCoinage.checkTreeEntry : SylverCoinage.MaskTree → ℕ × ℕ × List (ℕ × ℕ × ℕ) → Bool
+SylverCoinage.checkTreeEntry_of_entry : ∀ (tree : SylverCoinage.MaskTree) (entry : ℕ × ℕ × List (ℕ × ℕ × ℕ)) (n : ℕ),
+  n = entry.2.1 + 1 →
+    decide (entry.1 < 2 ^ (entry.2.1 + 1)) = true →
+      SylverCoinage.checkTreeEntryRange tree entry 0 n = true → SylverCoinage.checkTreeEntry tree entry = true
+SylverCoinage.isP_of_maskTreeCert : ∀ (tree : SylverCoinage.MaskTree) (cert : List (ℕ × ℕ × List (ℕ × ℕ × ℕ))),
+  tree.toList = List.map Prod.fst cert →
+    cert.all (SylverCoinage.checkTreeEntry tree) = true →
+      ∀ (S : SylverCoinage.NumSemigroup), tree.mem (SylverCoinage.gapMask S) = true → SylverCoinage.IsPPosition S
+SylverCoinage.isN_addMove_of_isP_addMove_of_mem : ∀ (S : SylverCoinage.NumSemigroup) {w x : ℕ},
+  SylverCoinage.LegalMove S w →
+    SylverCoinage.LegalMove S x →
+      w < x →
+        x ∈ SylverCoinage.addMove S w →
+          SylverCoinage.IsPPosition (SylverCoinage.addMove S w) → SylverCoinage.IsNPosition (SylverCoinage.addMove S x)
+SylverCoinage.checkTreeMoveBase : SylverCoinage.MaskTree →
+  SylverCoinage.MaskTree → ℕ → ℕ → ℕ → List (ℕ × ℕ × ℕ) → Bool → ℕ → Bool
+SylverCoinage.checkTreeEntryRangeBase : SylverCoinage.MaskTree →
+  SylverCoinage.MaskTree → ℕ → ℕ × ℕ × List (ℕ × ℕ × ℕ) → ℕ → ℕ → Bool
+SylverCoinage.checkTreeEntryRangeBase_add : ∀ (base tree : SylverCoinage.MaskTree) (bound : ℕ)
+  (entry : ℕ × ℕ × List (ℕ × ℕ × ℕ)) (lo a b : ℕ),
+  SylverCoinage.checkTreeEntryRangeBase base tree bound entry lo a = true →
+    SylverCoinage.checkTreeEntryRangeBase base tree bound entry (lo + a) b = true →
+      SylverCoinage.checkTreeEntryRangeBase base tree bound entry lo (a + b) = true
+SylverCoinage.checkTreeEntryBase : SylverCoinage.MaskTree → SylverCoinage.MaskTree → ℕ → ℕ × ℕ × List (ℕ × ℕ × ℕ) → Bool
+SylverCoinage.checkTreeEntryBase_of_entry : ∀ (base tree : SylverCoinage.MaskTree) (bound : ℕ)
+  (entry : ℕ × ℕ × List (ℕ × ℕ × ℕ)) (n : ℕ),
+  n = entry.2.1 + 1 →
+    decide (entry.1 < 2 ^ (entry.2.1 + 1)) = true →
+      SylverCoinage.checkTreeEntryRangeBase base tree bound entry 0 n = true →
+        SylverCoinage.checkTreeEntryBase base tree bound entry = true
+SylverCoinage.isP_of_maskTreeCertBase : ∀ (base tree : SylverCoinage.MaskTree) (bound : ℕ),
+  (∀ (S : SylverCoinage.NumSemigroup), base.mem (SylverCoinage.gapMask S) = true → SylverCoinage.IsPPosition S) →
+    ∀ (cert : List (ℕ × ℕ × List (ℕ × ℕ × ℕ))),
+      tree.toList = List.map Prod.fst cert →
+        cert.all (SylverCoinage.checkTreeEntryBase base tree bound) = true →
+          ∀ (S : SylverCoinage.NumSemigroup), tree.mem (SylverCoinage.gapMask S) = true → SylverCoinage.IsPPosition S
+SylverCoinage.ordinarySemigroup : (k : ℕ) → 1 ≤ k → SylverCoinage.NumSemigroup
+SylverCoinage.mem_ordinarySemigroup_iff : ∀ (k : ℕ) (hk : 1 ≤ k) (n : ℕ),
+  n ∈ SylverCoinage.ordinarySemigroup k hk ↔ n = 0 ∨ 2 * k ≤ n
+SylverCoinage.gaps_ordinarySemigroup : ∀ (k : ℕ) (hk : 1 ≤ k),
+  (SylverCoinage.ordinarySemigroup k hk).gaps = Finset.Ico 1 (2 * k)
+SylverCoinage.genus_ordinarySemigroup : ∀ (k : ℕ) (hk : 1 ≤ k), (SylverCoinage.ordinarySemigroup k hk).genus = 2 * k - 1
+SylverCoinage.frobenius_ordinarySemigroup : ∀ (k : ℕ) (hk : 1 ≤ k),
+  (SylverCoinage.ordinarySemigroup k hk).frobenius = 2 * k - 1
+SylverCoinage.gapMask_ordinarySemigroup : ∀ (k : ℕ) (hk : 1 ≤ k),
+  SylverCoinage.gapMask (SylverCoinage.ordinarySemigroup k hk) = 2 ^ (2 * k) - 2
+SylverCoinage.adjInv : ℕ → ℕ
+SylverCoinage.adjInv_ge_two : ∀ (n : ℕ), 2 ≤ n → 2 ≤ SylverCoinage.adjInv n
+SylverCoinage.adjInv_invol : ∀ (n : ℕ), 2 ≤ n → SylverCoinage.adjInv (SylverCoinage.adjInv n) = n
+SylverCoinage.isP_ordinary_le_five : ∀ (k : ℕ) (hk1 : 1 ≤ k),
+  k ≤ 5 → SylverCoinage.IsPPosition (SylverCoinage.ordinarySemigroup k hk1)
+SylverCoinage.isP_H2 : SylverCoinage.IsPPosition (SylverCoinage.ordinarySemigroup 1 SylverCoinage.isP_H2._proof_2)
+SylverCoinage.isP_H4 : SylverCoinage.IsPPosition (SylverCoinage.ordinarySemigroup 2 SylverCoinage.isP_H4._proof_2)
+SylverCoinage.isP_H6 : SylverCoinage.IsPPosition (SylverCoinage.ordinarySemigroup 3 SylverCoinage.isP_H6._proof_2)
+SylverCoinage.isP_H8 : SylverCoinage.IsPPosition (SylverCoinage.ordinarySemigroup 4 SylverCoinage.isP_H8._proof_2)
+SylverCoinage.isP_H10 : SylverCoinage.IsPPosition (SylverCoinage.ordinarySemigroup 5 SylverCoinage.isP_H10._proof_2)
+SylverCoinage.certH12 : List (ℕ × List (ℕ × ℕ))
+SylverCoinage.isP_H12 : SylverCoinage.IsPPosition (SylverCoinage.ordinarySemigroup 6 SylverCoinage.isP_H12._proof_2)
+SylverCoinage.h12_add4_eq_kunz333 : SylverCoinage.addMove
+    (SylverCoinage.ordinarySemigroup 6 SylverCoinage.isP_H12._proof_2) 4 =
+  SylverCoinage.semigroupOfKunz4 3 3 3 SylverCoinage.h12_add4_eq_kunz333._proof_2
+SylverCoinage.h12_kunz_rescue_analysis : have H12 := SylverCoinage.ordinarySemigroup 6 SylverCoinage.isP_H12._proof_2;
+have S4 := SylverCoinage.addMove H12 4;
+have S45 := SylverCoinage.addMove S4 5;
+SylverCoinage.IsNPosition S45 ∧
+  (∀ (x : ℕ), SylverCoinage.LegalMove S45 x ∧ SylverCoinage.IsPPosition (SylverCoinage.addMove S45 x) ↔ x = 11) ∧
+    SylverCoinage.addMove S4 6 = SylverCoinage.semigroupOfKunz4 3 1 3 SylverCoinage.h12_kunz_rescue_analysis._proof_2 ∧
+      SylverCoinage.addMove S4 7 =
+          SylverCoinage.semigroupOfKunz4 3 3 1 SylverCoinage.h12_kunz_rescue_analysis._proof_4 ∧
+        SylverCoinage.addMove S4 9 =
+            SylverCoinage.semigroupOfKunz4 2 3 3 SylverCoinage.h12_kunz_rescue_analysis._proof_6 ∧
+          ∀ (x : ℕ),
+            SylverCoinage.LegalMove S4 x ∧ SylverCoinage.IsPPosition (SylverCoinage.addMove S4 x) ↔
+              x = 6 ∨ x = 7 ∨ x = 9
+SylverCoinage.certH14Add5 : List (ℕ × List (ℕ × ℕ))
+SylverCoinage.isP_H14_add5 : SylverCoinage.IsPPosition
+  (SylverCoinage.addMove (SylverCoinage.ordinarySemigroup 7 SylverCoinage.isP_H14_add5._proof_2) 5)
+SylverCoinage.isN_H14 : SylverCoinage.IsNPosition
+  (SylverCoinage.ordinarySemigroup 7 SylverCoinage.isP_H14_add5._proof_2)
+SylverCoinage.quietEnderQ : (m : ℕ) → 3 ≤ m → SylverCoinage.NumSemigroup
+SylverCoinage.mem_quietEnderQ_iff : ∀ (m : ℕ) (hm : 3 ≤ m) (n : ℕ),
+  n ∈ SylverCoinage.quietEnderQ m hm ↔ n = 0 ∨ m ≤ n ∧ n ≠ 2 * m - 1
+SylverCoinage.quietEnderQ_eq_closure : ∀ (m : ℕ) (hm : 3 ≤ m),
+  (SylverCoinage.quietEnderQ m hm).carrier = ↑(AddSubmonoid.closure {x | m ≤ x ∧ x ≤ 2 * m - 2})
+SylverCoinage.gaps_quietEnderQ : ∀ (m : ℕ) (hm : 3 ≤ m),
+  (SylverCoinage.quietEnderQ m hm).gaps = insert (2 * m - 1) (Finset.Ico 1 m)
+SylverCoinage.genus_quietEnderQ : ∀ (m : ℕ) (hm : 3 ≤ m), (SylverCoinage.quietEnderQ m hm).genus = m
+SylverCoinage.frobenius_quietEnderQ : ∀ (m : ℕ) (hm : 3 ≤ m), (SylverCoinage.quietEnderQ m hm).frobenius = 2 * m - 1
+SylverCoinage.isQuietEnder_quietEnderQ : ∀ (m : ℕ) (hm : 3 ≤ m),
+  SylverCoinage.IsQuietEnder (SylverCoinage.quietEnderQ m hm)
+SylverCoinage.isN_quietEnderQ : ∀ (m : ℕ) (hm : 3 ≤ m), SylverCoinage.IsNPosition (SylverCoinage.quietEnderQ m hm)
+SylverCoinage.blokInv : ℕ → ℕ
+SylverCoinage.blokInv_ge_two : ∀ (n : ℕ), 2 ≤ n → 2 ≤ SylverCoinage.blokInv n
+SylverCoinage.blokInv_invol : ∀ (n : ℕ), 2 ≤ n → SylverCoinage.blokInv (SylverCoinage.blokInv n) = n
+SylverCoinage.blokInv_closure_pair_closed : ∀ (G : Set ℕ),
+  8 ∈ G →
+    12 ∈ G →
+      (∀ g ∈ G, g = 0 ∨ 2 ≤ g) →
+        (∀ g ∈ G, 2 ≤ g → SylverCoinage.blokInv g ∈ G) →
+          ∀ z ∈ AddSubmonoid.closure G, 2 ≤ z → SylverCoinage.blokInv z ∈ AddSubmonoid.closure G
+SylverCoinage.blok_mate_survival : ∀ (S : SylverCoinage.NumSemigroup),
+  8 ∈ S →
+    12 ∈ S →
+      (∀ (n : ℕ), 2 ≤ n → (n ∈ S ↔ SylverCoinage.blokInv n ∈ S)) →
+        ∀ {x : ℕ}, SylverCoinage.LegalMove S x → SylverCoinage.blokInv x ∉ SylverCoinage.addMove S x
+SylverCoinage.isP_of_blok_pair_closed : ∀ (S₀ : SylverCoinage.NumSemigroup),
+  8 ∈ S₀ → 12 ∈ S₀ → (∀ (n : ℕ), 2 ≤ n → (n ∈ S₀ ↔ SylverCoinage.blokInv n ∈ S₀)) → SylverCoinage.IsPPosition S₀
+SylverCoinage.blokGens : ℕ → ℕ → Set ℕ
+SylverCoinage.blokFamily_gcd_one : ∀ (a b : ℕ),
+  (4 * a + 1).gcd (4 * a + 3) = 1 ∧
+    ((((Nat.gcd 8 12).gcd (4 * a + 1)).gcd (4 * a + 3)).gcd (8 * b + 2)).gcd (8 * b + 6) = 1
+SylverCoinage.blokFamily : (a b : ℕ) → 1 ≤ a → 1 ≤ b → SylverCoinage.NumSemigroup
+SylverCoinage.isP_blokFamily : ∀ (a b : ℕ) (hb : 1 ≤ b) (hba : b < a),
+  SylverCoinage.IsPPosition (SylverCoinage.blokFamily a b ⋯ hb)
+SylverCoinage.testBit_eq_false_of_lt_pow : ∀ (k m n : ℕ), m < 2 ^ k → k ≤ n → m.testBit n = false
+SylverCoinage.h14_unique_winning_move : ∀ (x : ℕ),
+  SylverCoinage.LegalMove (SylverCoinage.ordinarySemigroup 7 SylverCoinage.h14_unique_winning_move._proof_2) x ∧
+      SylverCoinage.IsPPosition
+        (SylverCoinage.addMove (SylverCoinage.ordinarySemigroup 7 SylverCoinage.h14_unique_winning_move._proof_2) x) ↔
+    x = 5
+SylverCoinage.isP_H16 : SylverCoinage.IsPPosition (SylverCoinage.ordinarySemigroup 8 SylverCoinage.isP_H16._proof_2)
+SylverCoinage.isP_H18 : SylverCoinage.IsPPosition (SylverCoinage.ordinarySemigroup 9 SylverCoinage.isP_H18._proof_2)
+SylverCoinage.isP_H20_add5 : SylverCoinage.IsPPosition
+  (SylverCoinage.addMove (SylverCoinage.ordinarySemigroup 10 SylverCoinage.isP_H20_add5._proof_2) 5)
+SylverCoinage.isN_H20 : SylverCoinage.IsNPosition
+  (SylverCoinage.ordinarySemigroup 10 SylverCoinage.isP_H20_add5._proof_2)
+SylverCoinage.isP_H22_add7 : SylverCoinage.IsPPosition
+  (SylverCoinage.addMove (SylverCoinage.ordinarySemigroup 11 SylverCoinage.isP_H22_add7._proof_2) 7)
+SylverCoinage.isN_H22 : SylverCoinage.IsNPosition
+  (SylverCoinage.ordinarySemigroup 11 SylverCoinage.isP_H22_add7._proof_2)
+SylverCoinage.twoQ8Add5 : SylverCoinage.NumSemigroup
+SylverCoinage.mem_twoQ8Add5_iff : ∀ (n : ℕ),
+  n ∈ SylverCoinage.twoQ8Add5 ↔ n = 0 ∨ n = 5 ∨ n = 10 ∨ n = 15 ∨ n = 16 ∨ n = 18 ∨ 20 ≤ n
+SylverCoinage.twoQ8Add5_eq_closure : SylverCoinage.twoQ8Add5.carrier =
+  ↑(AddSubmonoid.closure {5, 16, 18, 20, 22, 24, 26, 28})
+SylverCoinage.gapMask_twoQ8Add5 : SylverCoinage.gapMask SylverCoinage.twoQ8Add5 = 687070
+SylverCoinage.isP_twoQ8Add5 : SylverCoinage.IsPPosition SylverCoinage.twoQ8Add5
+SylverCoinage.conwayRefute : SylverCoinage.NumSemigroup
+SylverCoinage.mem_conwayRefute_iff : ∀ (n : ℕ),
+  n ∈ SylverCoinage.conwayRefute ↔ n = 0 ∨ n = 10 ∨ n = 11 ∨ n = 14 ∨ n = 16 ∨ 20 ≤ n ∧ n ≠ 23 ∧ n ≠ 29
+SylverCoinage.conwayRefute_eq_closure : SylverCoinage.conwayRefute.carrier =
+  ↑(AddSubmonoid.closure {10, 11, 14, 16, 24})
+SylverCoinage.gapMask_conwayRefute : SylverCoinage.gapMask SylverCoinage.conwayRefute = 546223102
+SylverCoinage.isP_conwayRefute : SylverCoinage.IsPPosition SylverCoinage.conwayRefute
+SylverCoinage.h20_unique_winning_move : ∀ (x : ℕ),
+  SylverCoinage.LegalMove (SylverCoinage.ordinarySemigroup 10 SylverCoinage.h20_unique_winning_move._proof_2) x ∧
+      SylverCoinage.IsPPosition
+        (SylverCoinage.addMove (SylverCoinage.ordinarySemigroup 10 SylverCoinage.h20_unique_winning_move._proof_2) x) ↔
+    x = 5
+SylverCoinage.h22_losing_moves_partA : ∀ (x : ℕ),
+  x = 4 ∨ x = 6 ∨ x = 8 ∨ x = 9 ∨ x = 10 ∨ x = 11 ∨ x = 13 ∨ x = 15 ∨ x = 17 ∨ x = 20 →
+    SylverCoinage.IsNPosition
+      (SylverCoinage.addMove (SylverCoinage.ordinarySemigroup 11 SylverCoinage.h22_losing_moves_partA._proof_2) x)
+SylverCoinage.h22_losing_moves_partB : ∀ (x : ℕ),
+  x = 12 ∨ x = 19 →
+    SylverCoinage.IsNPosition
+      (SylverCoinage.addMove (SylverCoinage.ordinarySemigroup 11 SylverCoinage.h22_losing_moves_partB._proof_2) x)
+SylverCoinage.h22_losing_move_16 : SylverCoinage.IsNPosition
+  (SylverCoinage.addMove (SylverCoinage.ordinarySemigroup 11 SylverCoinage.h22_losing_move_16._proof_2) 16)
+SylverCoinage.h22_losing_move_18 : SylverCoinage.IsNPosition
+  (SylverCoinage.addMove (SylverCoinage.ordinarySemigroup 11 SylverCoinage.h22_losing_move_18._proof_2) 18)
+SylverCoinage.h22_unique_winning_move : ∀ (x : ℕ),
+  SylverCoinage.LegalMove (SylverCoinage.ordinarySemigroup 11 SylverCoinage.h22_unique_winning_move._proof_1) x ∧
+      SylverCoinage.IsPPosition
+        (SylverCoinage.addMove (SylverCoinage.ordinarySemigroup 11 SylverCoinage.h22_unique_winning_move._proof_1) x) ↔
+    x = 7
+SylverCoinage.h24Sub_0 : SylverCoinage.MaskTree
+SylverCoinage.h24Sub_1 : SylverCoinage.MaskTree
+SylverCoinage.h24Sub_2 : SylverCoinage.MaskTree
+SylverCoinage.h24Sub_3 : SylverCoinage.MaskTree
+SylverCoinage.h24Sub_4 : SylverCoinage.MaskTree
+SylverCoinage.h24Sub_5 : SylverCoinage.MaskTree
+SylverCoinage.h24Sub_6 : SylverCoinage.MaskTree
+SylverCoinage.h24Sub_7 : SylverCoinage.MaskTree
+SylverCoinage.h24Sub_8 : SylverCoinage.MaskTree
+SylverCoinage.h24Sub_9 : SylverCoinage.MaskTree
+SylverCoinage.h24Sub_10 : SylverCoinage.MaskTree
+SylverCoinage.h24Sub_11 : SylverCoinage.MaskTree
+SylverCoinage.h24Sub_12 : SylverCoinage.MaskTree
+SylverCoinage.h24Sub_13 : SylverCoinage.MaskTree
+SylverCoinage.h24Sub_14 : SylverCoinage.MaskTree
+SylverCoinage.h24Sub_15 : SylverCoinage.MaskTree
+SylverCoinage.h24Sub_16 : SylverCoinage.MaskTree
+SylverCoinage.h24Sub_17 : SylverCoinage.MaskTree
+SylverCoinage.h24Sub_18 : SylverCoinage.MaskTree
+SylverCoinage.h24Sub_19 : SylverCoinage.MaskTree
+SylverCoinage.h24Sub_20 : SylverCoinage.MaskTree
+SylverCoinage.h24Sub_21 : SylverCoinage.MaskTree
+SylverCoinage.h24Sub_22 : SylverCoinage.MaskTree
+SylverCoinage.h24Tree : SylverCoinage.MaskTree
+SylverCoinage.h24Keys_0_0 : List ℕ
+SylverCoinage.h24Keys_0_1 : List ℕ
+SylverCoinage.h24Keys_0_2 : List ℕ
+SylverCoinage.h24Keys_0_3 : List ℕ
+SylverCoinage.h24Keys_0_4 : List ℕ
+SylverCoinage.h24Keys_0 : List ℕ
+SylverCoinage.h24Keys_1_0 : List ℕ
+SylverCoinage.h24Keys_1_1 : List ℕ
+SylverCoinage.h24Keys_1_2 : List ℕ
+SylverCoinage.h24Keys_1 : List ℕ
+SylverCoinage.h24Keys_2_0 : List ℕ
+SylverCoinage.h24Keys_2_1 : List ℕ
+SylverCoinage.h24Keys_2_2 : List ℕ
+SylverCoinage.h24Keys_2 : List ℕ
+SylverCoinage.h24Keys_3_0 : List ℕ
+SylverCoinage.h24Keys_3_1 : List ℕ
+SylverCoinage.h24Keys_3_2 : List ℕ
+SylverCoinage.h24Keys_3 : List ℕ
+SylverCoinage.h24Keys_4_0 : List ℕ
+SylverCoinage.h24Keys_4_1 : List ℕ
+SylverCoinage.h24Keys_4_2 : List ℕ
+SylverCoinage.h24Keys_4 : List ℕ
+SylverCoinage.h24Keys_5_0 : List ℕ
+SylverCoinage.h24Keys_5_1 : List ℕ
+SylverCoinage.h24Keys_5 : List ℕ
+SylverCoinage.h24Keys_6_0 : List ℕ
+SylverCoinage.h24Keys_6_1 : List ℕ
+SylverCoinage.h24Keys_6 : List ℕ
+SylverCoinage.h24Keys_7_0 : List ℕ
+SylverCoinage.h24Keys_7_1 : List ℕ
+SylverCoinage.h24Keys_7 : List ℕ
+SylverCoinage.h24Tree_toList_eq : SylverCoinage.h24Tree.toList =
+  SylverCoinage.h24Keys_0 ++ SylverCoinage.h24Keys_1 ++ (SylverCoinage.h24Keys_2 ++ SylverCoinage.h24Keys_3) ++
+    (SylverCoinage.h24Keys_4 ++ SylverCoinage.h24Keys_5 ++ (SylverCoinage.h24Keys_6 ++ SylverCoinage.h24Keys_7))
+SylverCoinage.h24Shard_0_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.h24Keys_0 ∧
+    cert.all (SylverCoinage.checkTreeEntry SylverCoinage.h24Tree) = true
+SylverCoinage.h24Shard_1_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.h24Keys_1 ∧
+    cert.all (SylverCoinage.checkTreeEntry SylverCoinage.h24Tree) = true
+SylverCoinage.h24Shard_2_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.h24Keys_2 ∧
+    cert.all (SylverCoinage.checkTreeEntry SylverCoinage.h24Tree) = true
+SylverCoinage.h24Shard_3_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.h24Keys_3 ∧
+    cert.all (SylverCoinage.checkTreeEntry SylverCoinage.h24Tree) = true
+SylverCoinage.h24Shard_4_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.h24Keys_4 ∧
+    cert.all (SylverCoinage.checkTreeEntry SylverCoinage.h24Tree) = true
+SylverCoinage.h24Shard_5_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.h24Keys_5 ∧
+    cert.all (SylverCoinage.checkTreeEntry SylverCoinage.h24Tree) = true
+SylverCoinage.h24Shard_6_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.h24Keys_6 ∧
+    cert.all (SylverCoinage.checkTreeEntry SylverCoinage.h24Tree) = true
+SylverCoinage.h24Shard_7_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.h24Keys_7 ∧
+    cert.all (SylverCoinage.checkTreeEntry SylverCoinage.h24Tree) = true
+SylverCoinage.isP_of_h24Tree : ∀ (S : SylverCoinage.NumSemigroup),
+  SylverCoinage.h24Tree.mem (SylverCoinage.gapMask S) = true → SylverCoinage.IsPPosition S
+SylverCoinage.isP_H24 : SylverCoinage.IsPPosition (SylverCoinage.ordinarySemigroup 12 SylverCoinage.isP_H24._proof_2)
+SylverCoinage.ord2630Sub_0 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_1 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_2 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_3 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_4 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_5 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_6 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_7 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_8 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_9 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_10 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_11 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_12 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_13 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_14 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_15 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_16 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_17 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_18 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_19 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_20 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_21 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_22 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_23 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_24 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_25 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_26 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_27 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_28 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_29 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_30 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_31 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_32 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_33 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_34 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_35 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_36 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_37 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_38 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_39 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_40 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_41 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_42 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_43 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_44 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_45 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_46 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_47 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_48 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_49 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_50 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_51 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_52 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_53 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_54 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_55 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_56 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_57 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_58 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_59 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_60 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_61 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_62 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_63 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_64 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_65 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_66 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_67 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_68 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_69 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_70 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_71 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_72 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_73 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_74 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_75 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_76 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_77 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_78 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Sub_79 : SylverCoinage.MaskTree
+SylverCoinage.ord2630ShardTree_0 : SylverCoinage.MaskTree
+SylverCoinage.ord2630ShardTree_1 : SylverCoinage.MaskTree
+SylverCoinage.ord2630ShardTree_2 : SylverCoinage.MaskTree
+SylverCoinage.ord2630ShardTree_3 : SylverCoinage.MaskTree
+SylverCoinage.ord2630ShardTree_4 : SylverCoinage.MaskTree
+SylverCoinage.ord2630ShardTree_5 : SylverCoinage.MaskTree
+SylverCoinage.ord2630ShardTree_6 : SylverCoinage.MaskTree
+SylverCoinage.ord2630ShardTree_7 : SylverCoinage.MaskTree
+SylverCoinage.ord2630ShardTree_8 : SylverCoinage.MaskTree
+SylverCoinage.ord2630ShardTree_9 : SylverCoinage.MaskTree
+SylverCoinage.ord2630ShardTree_10 : SylverCoinage.MaskTree
+SylverCoinage.ord2630ShardTree_11 : SylverCoinage.MaskTree
+SylverCoinage.ord2630ShardTree_12 : SylverCoinage.MaskTree
+SylverCoinage.ord2630ShardTree_13 : SylverCoinage.MaskTree
+SylverCoinage.ord2630ShardTree_14 : SylverCoinage.MaskTree
+SylverCoinage.ord2630ShardTree_15 : SylverCoinage.MaskTree
+SylverCoinage.ord2630Tree : SylverCoinage.MaskTree
+SylverCoinage.ord2630Keys_0_0 : List ℕ
+SylverCoinage.ord2630Keys_0_1 : List ℕ
+SylverCoinage.ord2630Keys_0_2 : List ℕ
+SylverCoinage.ord2630Keys_0_3 : List ℕ
+SylverCoinage.ord2630Keys_0_4 : List ℕ
+SylverCoinage.ord2630Keys_0_5 : List ℕ
+SylverCoinage.ord2630Keys_0_6 : List ℕ
+SylverCoinage.ord2630Keys_0_7 : List ℕ
+SylverCoinage.ord2630Keys_0 : List ℕ
+SylverCoinage.ord2630Keys_1_0 : List ℕ
+SylverCoinage.ord2630Keys_1_1 : List ℕ
+SylverCoinage.ord2630Keys_1_2 : List ℕ
+SylverCoinage.ord2630Keys_1_3 : List ℕ
+SylverCoinage.ord2630Keys_1_4 : List ℕ
+SylverCoinage.ord2630Keys_1_5 : List ℕ
+SylverCoinage.ord2630Keys_1 : List ℕ
+SylverCoinage.ord2630Keys_2_0 : List ℕ
+SylverCoinage.ord2630Keys_2_1 : List ℕ
+SylverCoinage.ord2630Keys_2_2 : List ℕ
+SylverCoinage.ord2630Keys_2_3 : List ℕ
+SylverCoinage.ord2630Keys_2_4 : List ℕ
+SylverCoinage.ord2630Keys_2_5 : List ℕ
+SylverCoinage.ord2630Keys_2 : List ℕ
+SylverCoinage.ord2630Keys_3_0 : List ℕ
+SylverCoinage.ord2630Keys_3_1 : List ℕ
+SylverCoinage.ord2630Keys_3_2 : List ℕ
+SylverCoinage.ord2630Keys_3_3 : List ℕ
+SylverCoinage.ord2630Keys_3_4 : List ℕ
+SylverCoinage.ord2630Keys_3_5 : List ℕ
+SylverCoinage.ord2630Keys_3 : List ℕ
+SylverCoinage.ord2630Keys_4_0 : List ℕ
+SylverCoinage.ord2630Keys_4_1 : List ℕ
+SylverCoinage.ord2630Keys_4_2 : List ℕ
+SylverCoinage.ord2630Keys_4_3 : List ℕ
+SylverCoinage.ord2630Keys_4_4 : List ℕ
+SylverCoinage.ord2630Keys_4 : List ℕ
+SylverCoinage.ord2630Keys_5_0 : List ℕ
+SylverCoinage.ord2630Keys_5_1 : List ℕ
+SylverCoinage.ord2630Keys_5_2 : List ℕ
+SylverCoinage.ord2630Keys_5_3 : List ℕ
+SylverCoinage.ord2630Keys_5_4 : List ℕ
+SylverCoinage.ord2630Keys_5 : List ℕ
+SylverCoinage.ord2630Keys_6_0 : List ℕ
+SylverCoinage.ord2630Keys_6_1 : List ℕ
+SylverCoinage.ord2630Keys_6_2 : List ℕ
+SylverCoinage.ord2630Keys_6_3 : List ℕ
+SylverCoinage.ord2630Keys_6_4 : List ℕ
+SylverCoinage.ord2630Keys_6 : List ℕ
+SylverCoinage.ord2630Keys_7_0 : List ℕ
+SylverCoinage.ord2630Keys_7_1 : List ℕ
+SylverCoinage.ord2630Keys_7_2 : List ℕ
+SylverCoinage.ord2630Keys_7_3 : List ℕ
+SylverCoinage.ord2630Keys_7_4 : List ℕ
+SylverCoinage.ord2630Keys_7 : List ℕ
+SylverCoinage.ord2630Keys_8_0 : List ℕ
+SylverCoinage.ord2630Keys_8_1 : List ℕ
+SylverCoinage.ord2630Keys_8_2 : List ℕ
+SylverCoinage.ord2630Keys_8_3 : List ℕ
+SylverCoinage.ord2630Keys_8_4 : List ℕ
+SylverCoinage.ord2630Keys_8 : List ℕ
+SylverCoinage.ord2630Keys_9_0 : List ℕ
+SylverCoinage.ord2630Keys_9_1 : List ℕ
+SylverCoinage.ord2630Keys_9_2 : List ℕ
+SylverCoinage.ord2630Keys_9_3 : List ℕ
+SylverCoinage.ord2630Keys_9_4 : List ℕ
+SylverCoinage.ord2630Keys_9 : List ℕ
+SylverCoinage.ord2630Keys_10_0 : List ℕ
+SylverCoinage.ord2630Keys_10_1 : List ℕ
+SylverCoinage.ord2630Keys_10_2 : List ℕ
+SylverCoinage.ord2630Keys_10_3 : List ℕ
+SylverCoinage.ord2630Keys_10 : List ℕ
+SylverCoinage.ord2630Keys_11_0 : List ℕ
+SylverCoinage.ord2630Keys_11_1 : List ℕ
+SylverCoinage.ord2630Keys_11_2 : List ℕ
+SylverCoinage.ord2630Keys_11_3 : List ℕ
+SylverCoinage.ord2630Keys_11 : List ℕ
+SylverCoinage.ord2630Keys_12_0 : List ℕ
+SylverCoinage.ord2630Keys_12_1 : List ℕ
+SylverCoinage.ord2630Keys_12_2 : List ℕ
+SylverCoinage.ord2630Keys_12_3 : List ℕ
+SylverCoinage.ord2630Keys_12 : List ℕ
+SylverCoinage.ord2630Keys_13_0 : List ℕ
+SylverCoinage.ord2630Keys_13_1 : List ℕ
+SylverCoinage.ord2630Keys_13_2 : List ℕ
+SylverCoinage.ord2630Keys_13_3 : List ℕ
+SylverCoinage.ord2630Keys_13 : List ℕ
+SylverCoinage.ord2630Keys_14_0 : List ℕ
+SylverCoinage.ord2630Keys_14_1 : List ℕ
+SylverCoinage.ord2630Keys_14_2 : List ℕ
+SylverCoinage.ord2630Keys_14_3 : List ℕ
+SylverCoinage.ord2630Keys_14 : List ℕ
+SylverCoinage.ord2630Keys_15_0 : List ℕ
+SylverCoinage.ord2630Keys_15_1 : List ℕ
+SylverCoinage.ord2630Keys_15_2 : List ℕ
+SylverCoinage.ord2630Keys_15_3 : List ℕ
+SylverCoinage.ord2630Keys_15 : List ℕ
+SylverCoinage.ord2630Tree_toList_eq : SylverCoinage.ord2630Tree.toList =
+  SylverCoinage.ord2630Keys_0 ++ SylverCoinage.ord2630Keys_1 ++
+        (SylverCoinage.ord2630Keys_2 ++ SylverCoinage.ord2630Keys_3) ++
+      (SylverCoinage.ord2630Keys_4 ++ SylverCoinage.ord2630Keys_5 ++
+        (SylverCoinage.ord2630Keys_6 ++ SylverCoinage.ord2630Keys_7)) ++
+    (SylverCoinage.ord2630Keys_8 ++ SylverCoinage.ord2630Keys_9 ++
+        (SylverCoinage.ord2630Keys_10 ++ SylverCoinage.ord2630Keys_11) ++
+      (SylverCoinage.ord2630Keys_12 ++ SylverCoinage.ord2630Keys_13 ++
+        (SylverCoinage.ord2630Keys_14 ++ SylverCoinage.ord2630Keys_15)))
+SylverCoinage.ord2630Shard_0_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.ord2630Keys_0 ∧
+    cert.all (SylverCoinage.checkTreeEntryBase SylverCoinage.h24Tree SylverCoinage.ord2630Tree 16777216) = true
+SylverCoinage.ord2630Shard_1_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.ord2630Keys_1 ∧
+    cert.all (SylverCoinage.checkTreeEntryBase SylverCoinage.h24Tree SylverCoinage.ord2630Tree 16777216) = true
+SylverCoinage.ord2630Shard_2_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.ord2630Keys_2 ∧
+    cert.all (SylverCoinage.checkTreeEntryBase SylverCoinage.h24Tree SylverCoinage.ord2630Tree 16777216) = true
+SylverCoinage.ord2630Shard_3_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.ord2630Keys_3 ∧
+    cert.all (SylverCoinage.checkTreeEntryBase SylverCoinage.h24Tree SylverCoinage.ord2630Tree 16777216) = true
+SylverCoinage.ord2630Shard_4_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.ord2630Keys_4 ∧
+    cert.all (SylverCoinage.checkTreeEntryBase SylverCoinage.h24Tree SylverCoinage.ord2630Tree 16777216) = true
+SylverCoinage.ord2630Shard_5_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.ord2630Keys_5 ∧
+    cert.all (SylverCoinage.checkTreeEntryBase SylverCoinage.h24Tree SylverCoinage.ord2630Tree 16777216) = true
+SylverCoinage.ord2630Shard_6_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.ord2630Keys_6 ∧
+    cert.all (SylverCoinage.checkTreeEntryBase SylverCoinage.h24Tree SylverCoinage.ord2630Tree 16777216) = true
+SylverCoinage.ord2630Shard_7_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.ord2630Keys_7 ∧
+    cert.all (SylverCoinage.checkTreeEntryBase SylverCoinage.h24Tree SylverCoinage.ord2630Tree 16777216) = true
+SylverCoinage.ord2630Shard_8_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.ord2630Keys_8 ∧
+    cert.all (SylverCoinage.checkTreeEntryBase SylverCoinage.h24Tree SylverCoinage.ord2630Tree 16777216) = true
+SylverCoinage.ord2630Shard_9_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.ord2630Keys_9 ∧
+    cert.all (SylverCoinage.checkTreeEntryBase SylverCoinage.h24Tree SylverCoinage.ord2630Tree 16777216) = true
+SylverCoinage.ord2630Shard_10_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.ord2630Keys_10 ∧
+    cert.all (SylverCoinage.checkTreeEntryBase SylverCoinage.h24Tree SylverCoinage.ord2630Tree 16777216) = true
+SylverCoinage.ord2630Shard_11_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.ord2630Keys_11 ∧
+    cert.all (SylverCoinage.checkTreeEntryBase SylverCoinage.h24Tree SylverCoinage.ord2630Tree 16777216) = true
+SylverCoinage.ord2630Shard_12_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.ord2630Keys_12 ∧
+    cert.all (SylverCoinage.checkTreeEntryBase SylverCoinage.h24Tree SylverCoinage.ord2630Tree 16777216) = true
+SylverCoinage.ord2630Shard_13_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.ord2630Keys_13 ∧
+    cert.all (SylverCoinage.checkTreeEntryBase SylverCoinage.h24Tree SylverCoinage.ord2630Tree 16777216) = true
+SylverCoinage.ord2630Shard_14_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.ord2630Keys_14 ∧
+    cert.all (SylverCoinage.checkTreeEntryBase SylverCoinage.h24Tree SylverCoinage.ord2630Tree 16777216) = true
+SylverCoinage.ord2630Shard_15_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.ord2630Keys_15 ∧
+    cert.all (SylverCoinage.checkTreeEntryBase SylverCoinage.h24Tree SylverCoinage.ord2630Tree 16777216) = true
+SylverCoinage.isP_of_ord2630Tree : ∀ (S : SylverCoinage.NumSemigroup),
+  SylverCoinage.ord2630Tree.mem (SylverCoinage.gapMask S) = true → SylverCoinage.IsPPosition S
+SylverCoinage.isP_of_h24_or_ord2630 : ∀ (S : SylverCoinage.NumSemigroup),
+  (decide (SylverCoinage.gapMask S < 16777216) && SylverCoinage.h24Tree.mem (SylverCoinage.gapMask S) ||
+        SylverCoinage.ord2630Tree.mem (SylverCoinage.gapMask S)) =
+      true →
+    SylverCoinage.IsPPosition S
+SylverCoinage.isP_H26_add12 : SylverCoinage.IsPPosition
+  (SylverCoinage.addMove (SylverCoinage.ordinarySemigroup 13 SylverCoinage.isP_H26_add12._proof_1) 12)
+SylverCoinage.isN_H26 : SylverCoinage.IsNPosition
+  (SylverCoinage.ordinarySemigroup 13 SylverCoinage.isP_H26_add12._proof_1)
+SylverCoinage.h26_unique_winning_move : ∀ (x : ℕ),
+  SylverCoinage.LegalMove (SylverCoinage.ordinarySemigroup 13 SylverCoinage.isP_H26_add12._proof_1) x ∧
+      SylverCoinage.IsPPosition
+        (SylverCoinage.addMove (SylverCoinage.ordinarySemigroup 13 SylverCoinage.isP_H26_add12._proof_1) x) ↔
+    x = 12
+SylverCoinage.isP_H28 : SylverCoinage.IsPPosition (SylverCoinage.ordinarySemigroup 14 SylverCoinage.isP_H28._proof_2)
+SylverCoinage.isP_H30 : SylverCoinage.IsPPosition (SylverCoinage.ordinarySemigroup 15 SylverCoinage.isP_H30._proof_2)
+SylverCoinage.pair5Sub_0 : SylverCoinage.MaskTree
+SylverCoinage.pair5Sub_1 : SylverCoinage.MaskTree
+SylverCoinage.pair5Sub_2 : SylverCoinage.MaskTree
+SylverCoinage.pair5Sub_3 : SylverCoinage.MaskTree
+SylverCoinage.pair5Sub_4 : SylverCoinage.MaskTree
+SylverCoinage.pair5Sub_5 : SylverCoinage.MaskTree
+SylverCoinage.pair5Sub_6 : SylverCoinage.MaskTree
+SylverCoinage.pair5Sub_7 : SylverCoinage.MaskTree
+SylverCoinage.pair5Sub_8 : SylverCoinage.MaskTree
+SylverCoinage.pair5Sub_9 : SylverCoinage.MaskTree
+SylverCoinage.pair5Sub_10 : SylverCoinage.MaskTree
+SylverCoinage.pair5Sub_11 : SylverCoinage.MaskTree
+SylverCoinage.pair5Sub_12 : SylverCoinage.MaskTree
+SylverCoinage.pair5Sub_13 : SylverCoinage.MaskTree
+SylverCoinage.pair5Sub_14 : SylverCoinage.MaskTree
+SylverCoinage.pair5Sub_15 : SylverCoinage.MaskTree
+SylverCoinage.pair5Sub_16 : SylverCoinage.MaskTree
+SylverCoinage.pair5Tree : SylverCoinage.MaskTree
+SylverCoinage.pair5Keys_0_0 : List ℕ
+SylverCoinage.pair5Keys_0_1 : List ℕ
+SylverCoinage.pair5Keys_0_2 : List ℕ
+SylverCoinage.pair5Keys_0_3 : List ℕ
+SylverCoinage.pair5Keys_0 : List ℕ
+SylverCoinage.pair5Keys_1_0 : List ℕ
+SylverCoinage.pair5Keys_1_1 : List ℕ
+SylverCoinage.pair5Keys_1 : List ℕ
+SylverCoinage.pair5Keys_2_0 : List ℕ
+SylverCoinage.pair5Keys_2_1 : List ℕ
+SylverCoinage.pair5Keys_2 : List ℕ
+SylverCoinage.pair5Keys_3_0 : List ℕ
+SylverCoinage.pair5Keys_3 : List ℕ
+SylverCoinage.pair5Keys_4_0 : List ℕ
+SylverCoinage.pair5Keys_4 : List ℕ
+SylverCoinage.pair5Keys_5_0 : List ℕ
+SylverCoinage.pair5Keys_5 : List ℕ
+SylverCoinage.pair5Keys_6_0 : List ℕ
+SylverCoinage.pair5Keys_6 : List ℕ
+SylverCoinage.pair5Keys_7_0 : List ℕ
+SylverCoinage.pair5Keys_7 : List ℕ
+SylverCoinage.pair5Keys_8_0 : List ℕ
+SylverCoinage.pair5Keys_8 : List ℕ
+SylverCoinage.pair5Keys_9_0 : List ℕ
+SylverCoinage.pair5Keys_9 : List ℕ
+SylverCoinage.pair5Keys_10_0 : List ℕ
+SylverCoinage.pair5Keys_10 : List ℕ
+SylverCoinage.pair5Keys_11_0 : List ℕ
+SylverCoinage.pair5Keys_11 : List ℕ
+SylverCoinage.pair5Tree_toList_eq : SylverCoinage.pair5Tree.toList =
+  SylverCoinage.pair5Keys_0 ++ (SylverCoinage.pair5Keys_1 ++ SylverCoinage.pair5Keys_2) ++
+      (SylverCoinage.pair5Keys_3 ++ (SylverCoinage.pair5Keys_4 ++ SylverCoinage.pair5Keys_5)) ++
+    (SylverCoinage.pair5Keys_6 ++ (SylverCoinage.pair5Keys_7 ++ SylverCoinage.pair5Keys_8) ++
+      (SylverCoinage.pair5Keys_9 ++ (SylverCoinage.pair5Keys_10 ++ SylverCoinage.pair5Keys_11)))
+SylverCoinage.pair5Shard_0_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.pair5Keys_0 ∧
+    cert.all (SylverCoinage.checkTreeEntry SylverCoinage.pair5Tree) = true
+SylverCoinage.pair5Shard_1_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.pair5Keys_1 ∧
+    cert.all (SylverCoinage.checkTreeEntry SylverCoinage.pair5Tree) = true
+SylverCoinage.pair5Shard_2_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.pair5Keys_2 ∧
+    cert.all (SylverCoinage.checkTreeEntry SylverCoinage.pair5Tree) = true
+SylverCoinage.pair5Shard_3_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.pair5Keys_3 ∧
+    cert.all (SylverCoinage.checkTreeEntry SylverCoinage.pair5Tree) = true
+SylverCoinage.pair5Shard_4_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.pair5Keys_4 ∧
+    cert.all (SylverCoinage.checkTreeEntry SylverCoinage.pair5Tree) = true
+SylverCoinage.pair5Shard_5_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.pair5Keys_5 ∧
+    cert.all (SylverCoinage.checkTreeEntry SylverCoinage.pair5Tree) = true
+SylverCoinage.pair5Shard_6_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.pair5Keys_6 ∧
+    cert.all (SylverCoinage.checkTreeEntry SylverCoinage.pair5Tree) = true
+SylverCoinage.pair5Shard_7_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.pair5Keys_7 ∧
+    cert.all (SylverCoinage.checkTreeEntry SylverCoinage.pair5Tree) = true
+SylverCoinage.pair5Shard_8_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.pair5Keys_8 ∧
+    cert.all (SylverCoinage.checkTreeEntry SylverCoinage.pair5Tree) = true
+SylverCoinage.pair5Shard_9_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.pair5Keys_9 ∧
+    cert.all (SylverCoinage.checkTreeEntry SylverCoinage.pair5Tree) = true
+SylverCoinage.pair5Shard_10_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.pair5Keys_10 ∧
+    cert.all (SylverCoinage.checkTreeEntry SylverCoinage.pair5Tree) = true
+SylverCoinage.pair5Shard_11_exists : ∃ cert,
+  List.map Prod.fst cert = SylverCoinage.pair5Keys_11 ∧
+    cert.all (SylverCoinage.checkTreeEntry SylverCoinage.pair5Tree) = true
+SylverCoinage.isP_of_pair5Tree : ∀ (S : SylverCoinage.NumSemigroup),
+  SylverCoinage.pair5Tree.mem (SylverCoinage.gapMask S) = true → SylverCoinage.IsPPosition S
+SylverCoinage.semigroup5_41 : SylverCoinage.NumSemigroup
+SylverCoinage.mem_semigroup5_41_iff : ∀ (n : ℕ),
+  n ∈ SylverCoinage.semigroup5_41 ↔
+    n % 5 = 0 ∨ n % 5 = 1 ∧ 41 ≤ n ∨ n % 5 = 2 ∧ 82 ≤ n ∨ n % 5 = 3 ∧ 123 ≤ n ∨ n % 5 = 4 ∧ 164 ≤ n
+SylverCoinage.semigroup5_41_eq_closure : SylverCoinage.semigroup5_41.carrier = ↑(AddSubmonoid.closure {5, 41})
+SylverCoinage.isP_5_41_39 : SylverCoinage.IsPPosition (SylverCoinage.addMove SylverCoinage.semigroup5_41 39)
+SylverCoinage.isP_5_41_42 : SylverCoinage.IsPPosition (SylverCoinage.addMove SylverCoinage.semigroup5_41 42)
+SylverCoinage.w5_41_exact : SylverCoinage.IsNPosition SylverCoinage.semigroup5_41 ∧
+  ∀ (x : ℕ),
+    SylverCoinage.LegalMove SylverCoinage.semigroup5_41 x ∧
+        SylverCoinage.IsPPosition (SylverCoinage.addMove SylverCoinage.semigroup5_41 x) ↔
+      x = 39 ∨ x = 42
+SylverCoinage.semigroup5_42 : SylverCoinage.NumSemigroup
+SylverCoinage.mem_semigroup5_42_iff : ∀ (n : ℕ),
+  n ∈ SylverCoinage.semigroup5_42 ↔
+    n % 5 = 0 ∨ n % 5 = 1 ∧ 126 ≤ n ∨ n % 5 = 2 ∧ 42 ≤ n ∨ n % 5 = 3 ∧ 168 ≤ n ∨ n % 5 = 4 ∧ 84 ≤ n
+SylverCoinage.semigroup5_42_eq_closure : SylverCoinage.semigroup5_42.carrier = ↑(AddSubmonoid.closure {5, 42})
+SylverCoinage.isP_5_42_41 : SylverCoinage.IsPPosition (SylverCoinage.addMove SylverCoinage.semigroup5_42 41)
+SylverCoinage.isP_5_42_43 : SylverCoinage.IsPPosition (SylverCoinage.addMove SylverCoinage.semigroup5_42 43)
+SylverCoinage.w5_42_exact : SylverCoinage.IsNPosition SylverCoinage.semigroup5_42 ∧
+  ∀ (x : ℕ),
+    SylverCoinage.LegalMove SylverCoinage.semigroup5_42 x ∧
+        SylverCoinage.IsPPosition (SylverCoinage.addMove SylverCoinage.semigroup5_42 x) ↔
+      x = 41 ∨ x = 43
+SylverCoinage.isP_carrier_iff_isPPosition : ∀ (S : SylverCoinage.NumSemigroup),
+  SylverCoinage.IsP S.carrier ↔ SylverCoinage.IsPPosition S
+SylverCoinage.isN_carrier_iff_isNPosition : ∀ (S : SylverCoinage.NumSemigroup),
+  SylverCoinage.IsN S.carrier ↔ SylverCoinage.IsNPosition S
+@SylverCoinage.kunz4Set_eq_carrier : ∀ {k1 k2 k3 : ℕ} (h : SylverCoinage.InKunz4 k1 k2 k3),
+  SylverCoinage.kunz4Set k1 k2 k3 = (SylverCoinage.semigroupOfKunz4 k1 k2 k3 h).carrier
+@SylverCoinage.kunzSliceP_iff_inPC : ∀ {c k1 k3 : ℕ},
+  c ≤ 6 → (SylverCoinage.KunzSliceP c k1 k3 ↔ SylverCoinage.inPC c k1 k3 = true)
+SylverCoinage.isP_and_isN_disjoint : ∀ (S : Set ℕ), ¬(SylverCoinage.IsP S ∧ SylverCoinage.IsN S)
+SylverCoinage.isP_or_isN_of_isNumSemigroup : ∀ (S : Set ℕ),
+  SylverCoinage.IsNumSemigroup S → SylverCoinage.IsP S ∨ SylverCoinage.IsN S
+SylverCoinage.isP_terminal_two_three : SylverCoinage.IsP ↑(AddSubmonoid.closure {2, 3})
+SylverCoinage.isP_of_pairing_involution_set : ∀ (S₀ : Set ℕ),
+  SylverCoinage.IsNumSemigroup S₀ →
+    ∀ (ι : ℕ → ℕ),
+      (∀ (x : ℕ), 2 ≤ x → 2 ≤ ι x) →
+        (∀ (n : ℕ), 2 ≤ n → (n ∈ S₀ ↔ ι n ∈ S₀)) →
+          (∀ (S : Set ℕ),
+              SylverCoinage.IsNumSemigroup S →
+                (∀ n ∈ S₀, n ∈ S) →
+                  (∀ (n : ℕ), 2 ≤ n → (n ∈ S ↔ ι n ∈ S)) →
+                    ∀ (x : ℕ), 2 ≤ x → x ∉ S → ι x ∉ SylverCoinage.playMove S x) →
+            (∀ (S : Set ℕ),
+                SylverCoinage.IsNumSemigroup S →
+                  (∀ n ∈ S₀, n ∈ S) →
+                    (∀ (n : ℕ), 2 ≤ n → (n ∈ S ↔ ι n ∈ S)) →
+                      ∀ (x : ℕ),
+                        2 ≤ x →
+                          x ∉ S →
+                            ∀ (n : ℕ),
+                              2 ≤ n →
+                                (n ∈ SylverCoinage.playMove (SylverCoinage.playMove S x) (ι x) ↔
+                                  ι n ∈ SylverCoinage.playMove (SylverCoinage.playMove S x) (ι x))) →
+              SylverCoinage.IsP S₀
+SylverCoinage.kunz4_bijection : (∀ (k1 k2 k3 : ℕ),
+    SylverCoinage.InKunz4 k1 k2 k3 →
+      SylverCoinage.IsNumSemigroup (SylverCoinage.kunz4Set k1 k2 k3) ∧ 4 ∈ SylverCoinage.kunz4Set k1 k2 k3) ∧
+  ∀ (S : Set ℕ),
+    SylverCoinage.IsNumSemigroup S →
+      4 ∈ S →
+        ∃ k1 k2 k3,
+          SylverCoinage.InKunz4 k1 k2 k3 ∧
+            SylverCoinage.kunz4Set k1 k2 k3 = S ∧
+              ∀ (a1 a2 a3 : ℕ),
+                SylverCoinage.InKunz4 a1 a2 a3 → SylverCoinage.kunz4Set a1 a2 a3 = S → a1 = k1 ∧ a2 = k2 ∧ a3 = k3
+SylverCoinage.kunz4_seven_slices_classification_set : ∀ (c k1 k3 : ℕ),
+  SylverCoinage.InKunz4 k1 c k3 →
+    c ≤ 6 → (SylverCoinage.IsP (SylverCoinage.kunz4Set k1 c k3) ↔ SylverCoinage.KunzSliceP c k1 k3)
+SylverCoinage.kunz4_tail_period_six_invariance : ∀ (c k1 k3 : ℕ),
+  SylverCoinage.InKunz4 k1 c k3 →
+    c ≤ 6 →
+      10 ≤ k1 →
+        (SylverCoinage.IsP (SylverCoinage.kunz4Set (k1 + 6) c (k3 + 6)) ↔
+          SylverCoinage.IsP (SylverCoinage.kunz4Set k1 c k3))
+SylverCoinage.kunz4_slice5_slice6_tail_bijections : (∀ (k1 : ℕ),
+    10 ≤ k1 →
+      ∃ k3, 10 ≤ k3 ∧ SylverCoinage.KunzSliceP 5 k1 k3 ∧ ∀ (k3' : ℕ), SylverCoinage.KunzSliceP 5 k1 k3' → k3' = k3) ∧
+  (∀ (k3 : ℕ),
+      10 ≤ k3 →
+        ∃ k1, 10 ≤ k1 ∧ SylverCoinage.KunzSliceP 5 k1 k3 ∧ ∀ (k1' : ℕ), SylverCoinage.KunzSliceP 5 k1' k3 → k1' = k1) ∧
+    (∀ (k1 : ℕ),
+        10 ≤ k1 →
+          ∃ k3,
+            10 ≤ k3 ∧ SylverCoinage.KunzSliceP 6 k1 k3 ∧ ∀ (k3' : ℕ), SylverCoinage.KunzSliceP 6 k1 k3' → k3' = k3) ∧
+      (∀ (k3 : ℕ),
+          10 ≤ k3 →
+            ∃ k1,
+              10 ≤ k1 ∧ SylverCoinage.KunzSliceP 6 k1 k3 ∧ ∀ (k1' : ℕ), SylverCoinage.KunzSliceP 6 k1' k3 → k1' = k1) ∧
+        ∀ (q : ℕ),
+          1 ≤ q →
+            SylverCoinage.KunzSliceP 6 (6 * q + 4) (6 * q + 8) ∧
+              SylverCoinage.KunzSliceP 6 (6 * q + 8) (6 * q + 6) ∧
+                SylverCoinage.KunzSliceP 6 (6 * q + 6) (6 * q + 9) ∧
+                  SylverCoinage.KunzSliceP 6 (6 * q + 9) (6 * q + 5) ∧
+                    SylverCoinage.KunzSliceP 6 (6 * q + 5) (6 * q + 7) ∧
+                      SylverCoinage.KunzSliceP 6 (6 * q + 7) (6 * q + 4)
+SylverCoinage.boyers_family_kunz4_identity : ∀ (s : ℕ),
+  1 ≤ s → ↑(AddSubmonoid.closure {4, 8 * s + 3, 8 * s + 5, 14}) = SylverCoinage.kunz4Set (2 * s + 1) 3 (2 * s)
+SylverCoinage.boyers_prop8_counterexample_x13 : SylverCoinage.IsN ↑(AddSubmonoid.closure {4, 11, 13, 14}) ∧
+  SylverCoinage.playMove (↑(AddSubmonoid.closure {4, 11, 13, 14})) 5 = SylverCoinage.kunz4Set 1 2 2 ∧
+    SylverCoinage.playMove (↑(AddSubmonoid.closure {4, 11, 13, 14})) 7 = SylverCoinage.kunz4Set 3 3 1 ∧
+      ∀ (x : ℕ),
+        2 ≤ x ∧
+            x ∉ ↑(AddSubmonoid.closure {4, 11, 13, 14}) ∧
+              SylverCoinage.IsP (SylverCoinage.playMove (↑(AddSubmonoid.closure {4, 11, 13, 14})) x) ↔
+          x = 5 ∨ x = 7
+SylverCoinage.boyers_prop8_repaired_family : ∀ (s : ℕ),
+  2 ≤ s → SylverCoinage.IsP ↑(AddSubmonoid.closure {4, 8 * s + 3, 8 * s + 5, 14})
+SylverCoinage.kunz4_slice7_shift_counterexample : SylverCoinage.IsP (SylverCoinage.kunz4Set 14 7 17) ∧
+  SylverCoinage.IsN (SylverCoinage.kunz4Set 20 7 23) ∧
+    67 ∉ SylverCoinage.kunz4Set 20 7 23 ∧ SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.kunz4Set 20 7 23) 67)
+SylverCoinage.isP_ordinary_le_ten : ∀ (k : ℕ), 1 ≤ k → k ≤ 5 → SylverCoinage.IsP (SylverCoinage.ordinarySet k)
+SylverCoinage.isP_ordinary_H12 : SylverCoinage.IsP (SylverCoinage.ordinarySet 6)
+SylverCoinage.ordinary_H12_kunz_rescue : SylverCoinage.playMove (SylverCoinage.ordinarySet 6) 4 =
+    SylverCoinage.kunz4Set 3 3 3 ∧
+  SylverCoinage.IsN (SylverCoinage.playMove (SylverCoinage.playMove (SylverCoinage.ordinarySet 6) 4) 5) ∧
+    (∀ (x : ℕ),
+        2 ≤ x ∧
+            x ∉ SylverCoinage.playMove (SylverCoinage.playMove (SylverCoinage.ordinarySet 6) 4) 5 ∧
+              SylverCoinage.IsP
+                (SylverCoinage.playMove
+                  (SylverCoinage.playMove (SylverCoinage.playMove (SylverCoinage.ordinarySet 6) 4) 5) x) ↔
+          x = 11) ∧
+      SylverCoinage.playMove (SylverCoinage.playMove (SylverCoinage.ordinarySet 6) 4) 6 = SylverCoinage.kunz4Set 3 1 3 ∧
+        SylverCoinage.playMove (SylverCoinage.playMove (SylverCoinage.ordinarySet 6) 4) 7 =
+            SylverCoinage.kunz4Set 3 3 1 ∧
+          SylverCoinage.playMove (SylverCoinage.playMove (SylverCoinage.ordinarySet 6) 4) 9 =
+              SylverCoinage.kunz4Set 2 3 3 ∧
+            ∀ (x : ℕ),
+              2 ≤ x ∧
+                  x ∉ SylverCoinage.playMove (SylverCoinage.ordinarySet 6) 4 ∧
+                    SylverCoinage.IsP
+                      (SylverCoinage.playMove (SylverCoinage.playMove (SylverCoinage.ordinarySet 6) 4) x) ↔
+                x = 6 ∨ x = 7 ∨ x = 9
+SylverCoinage.ordinary_H14_crossover_unique_five : SylverCoinage.IsN (SylverCoinage.ordinarySet 7) ∧
+  SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.ordinarySet 7) 5) ∧
+    ∀ (x : ℕ),
+      2 ≤ x ∧
+          x ∉ SylverCoinage.ordinarySet 7 ∧ SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.ordinarySet 7) x) ↔
+        x = 5
+SylverCoinage.isP_ordinary_H16 : SylverCoinage.IsP (SylverCoinage.ordinarySet 8)
+SylverCoinage.isP_ordinary_H18 : SylverCoinage.IsP (SylverCoinage.ordinarySet 9)
+SylverCoinage.isN_ordinary_H20_via_five : SylverCoinage.IsN (SylverCoinage.ordinarySet 10) ∧
+  SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.ordinarySet 10) 5)
+SylverCoinage.ordinary_H20_crossover_unique_five : SylverCoinage.IsN (SylverCoinage.ordinarySet 10) ∧
+  SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.ordinarySet 10) 5) ∧
+    ∀ (x : ℕ),
+      2 ≤ x ∧
+          x ∉ SylverCoinage.ordinarySet 10 ∧
+            SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.ordinarySet 10) x) ↔
+        x = 5
+SylverCoinage.isN_ordinary_H22_via_seven : SylverCoinage.IsN (SylverCoinage.ordinarySet 11) ∧
+  SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.ordinarySet 11) 7)
+SylverCoinage.ordinary_H22_crossover_unique_seven : SylverCoinage.IsN (SylverCoinage.ordinarySet 11) ∧
+  SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.ordinarySet 11) 7) ∧
+    ∀ (x : ℕ),
+      2 ≤ x ∧
+          x ∉ SylverCoinage.ordinarySet 11 ∧
+            SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.ordinarySet 11) x) ↔
+        x = 7
+SylverCoinage.isP_ordinary_H24 : SylverCoinage.IsP (SylverCoinage.ordinarySet 12)
+SylverCoinage.ordinary_H26_crossover_unique_twelve : SylverCoinage.IsN (SylverCoinage.ordinarySet 13) ∧
+  SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.ordinarySet 13) 12) ∧
+    ∀ (x : ℕ),
+      2 ≤ x ∧
+          x ∉ SylverCoinage.ordinarySet 13 ∧
+            SylverCoinage.IsP (SylverCoinage.playMove (SylverCoinage.ordinarySet 13) x) ↔
+        x = 12
+SylverCoinage.isP_ordinary_H28 : SylverCoinage.IsP (SylverCoinage.ordinarySet 14)
+SylverCoinage.isP_ordinary_H30 : SylverCoinage.IsP (SylverCoinage.ordinarySet 15)
+SylverCoinage.quietEnderQ_all_m : ∀ (m : ℕ),
+  3 ≤ m →
+    (∀ (n : ℕ), n ∈ SylverCoinage.quietEnderQSet m ↔ n = 0 ∨ m ≤ n ∧ n + 1 ≠ 2 * m) ∧
+      (∀ (t : ℕ), t + 1 = 2 * m → SylverCoinage.IsQuietEnderSet (SylverCoinage.quietEnderQSet m) t) ∧
+        SylverCoinage.IsN (SylverCoinage.quietEnderQSet m)
+SylverCoinage.twoQ8_refuted_by_five : SylverCoinage.IsN ↑(AddSubmonoid.closure {16, 18, 20, 22, 24, 26, 28}) ∧
+  SylverCoinage.IsP (SylverCoinage.playMove (↑(AddSubmonoid.closure {16, 18, 20, 22, 24, 26, 28})) 5)
+SylverCoinage.blokFamily_gcd_one_and_isP : ∀ (a b : ℕ),
+  1 ≤ b → b < a → (4 * a + 1).gcd (4 * a + 3) = 1 ∧ SylverCoinage.IsP (SylverCoinage.blokFamilySet a b)
+SylverCoinage.conway_16_24_dyadic_mate_refuted : SylverCoinage.IsP ↑(AddSubmonoid.closure {10, 11, 14, 16, 24}) ∧
+  SylverCoinage.IsN ↑(AddSubmonoid.closure {10, 14, 16, 24})
+SylverCoinage.winning_moves_5_41 : SylverCoinage.IsN ↑(AddSubmonoid.closure {5, 41}) ∧
+  ∀ (x : ℕ),
+    2 ≤ x ∧
+        x ∉ ↑(AddSubmonoid.closure {5, 41}) ∧
+          SylverCoinage.IsP (SylverCoinage.playMove (↑(AddSubmonoid.closure {5, 41})) x) ↔
+      x = 39 ∨ x = 42
+SylverCoinage.winning_moves_5_42 : SylverCoinage.IsN ↑(AddSubmonoid.closure {5, 42}) ∧
+  ∀ (x : ℕ),
+    2 ≤ x ∧
+        x ∉ ↑(AddSubmonoid.closure {5, 42}) ∧
+          SylverCoinage.IsP (SylverCoinage.playMove (↑(AddSubmonoid.closure {5, 42})) x) ↔
+      x = 41 ∨ x = 43
+SylverCoinage.two_three_filter_exact_set : ∀ (S : Set ℕ),
+  SylverCoinage.IsNumSemigroup S →
+    (2 ∈ S ∧ 3 ∈ S → SylverCoinage.IsP S) ∧
+      ((2 ∈ S ↔ 3 ∉ S) → SylverCoinage.IsN S) ∧
+        (2 ∉ S ∧ 3 ∉ S →
+          SylverCoinage.IsN (SylverCoinage.playMove S 2) ∧
+            SylverCoinage.IsN (SylverCoinage.playMove S 3) ∧
+              (SylverCoinage.IsP S ↔ ∀ (x : ℕ), 4 ≤ x → x ∉ S → SylverCoinage.IsN (SylverCoinage.playMove S x)))
+SylverCoinage.weak_antisymmetry_ender_sound_set : ∀ (S : Set ℕ) (t : ℕ),
+  SylverCoinage.IsNumSemigroup S → SylverCoinage.IsWeakAntisymEnder S t → SylverCoinage.IsN S
+SylverCoinage.bit_reversal_ender_iff : ∀ (S : Set ℕ) (t g rev : ℕ),
+  SylverCoinage.IsNumSemigroup S →
+    2 ≤ t →
+      SylverCoinage.HasFrobenius S t →
+        SylverCoinage.HasGapMask S g →
+          (∀ (i j : ℕ), i + j = t → rev.testBit i = g.testBit j) →
+            (∀ (i : ℕ), t < i → rev.testBit i = false) →
+              (SylverCoinage.IsWeakAntisymEnder S t ↔ ∀ (i : ℕ), (g &&& rev).testBit i = true → 2 * i = t)
+SylverCoinage.poly_doubling_bitmask_transition : ∀ (S : Set ℕ) (t g mv : ℕ),
+  SylverCoinage.IsNumSemigroup S →
+    SylverCoinage.HasFrobenius S t →
+      SylverCoinage.HasGapMask S g →
+        2 ≤ mv → SylverCoinage.HasGapMask (SylverCoinage.playMove S mv) (SylverCoinage.stepGapsAt t g mv)
+SylverCoinage.Sanity.isP_and_isN_disjoint_nonvacuous : ∃ x, True
+SylverCoinage.Sanity.isP_or_isN_of_isNumSemigroup_nonvacuous : ∃ S, ∃ (_ : SylverCoinage.IsNumSemigroup S), True
+SylverCoinage.Sanity.isP_of_pairing_involution_set_nonvacuous : ∃ S₀,
+  ∃ (_ : SylverCoinage.IsNumSemigroup S₀),
+    ∃ ι,
+      ∃ (_ : ∀ (x : ℕ), 2 ≤ x → 2 ≤ ι x) (_ : ∀ (n : ℕ), 2 ≤ n → (n ∈ S₀ ↔ ι n ∈ S₀)) (_ :
+        ∀ (S : Set ℕ),
+          SylverCoinage.IsNumSemigroup S →
+            (∀ n ∈ S₀, n ∈ S) →
+              (∀ (n : ℕ), 2 ≤ n → (n ∈ S ↔ ι n ∈ S)) → ∀ (x : ℕ), 2 ≤ x → x ∉ S → ι x ∉ SylverCoinage.playMove S x)
+        (_ :
+        ∀ (S : Set ℕ),
+          SylverCoinage.IsNumSemigroup S →
+            (∀ n ∈ S₀, n ∈ S) →
+              (∀ (n : ℕ), 2 ≤ n → (n ∈ S ↔ ι n ∈ S)) →
+                ∀ (x : ℕ),
+                  2 ≤ x →
+                    x ∉ S →
+                      ∀ (n : ℕ),
+                        2 ≤ n →
+                          (n ∈ SylverCoinage.playMove (SylverCoinage.playMove S x) (ι x) ↔
+                            ι n ∈ SylverCoinage.playMove (SylverCoinage.playMove S x) (ι x))),
+        True
+SylverCoinage.Sanity.kunz4_seven_slices_classification_set_nonvacuous : ∃ c k1 k3,
+  ∃ (_ : SylverCoinage.InKunz4 k1 c k3) (_ : c ≤ 6), True
+SylverCoinage.Sanity.kunz4_tail_period_six_invariance_nonvacuous : ∃ c k1 k3,
+  ∃ (_ : SylverCoinage.InKunz4 k1 c k3) (_ : c ≤ 6) (_ : 10 ≤ k1), True
+SylverCoinage.Sanity.boyers_family_kunz4_identity_nonvacuous : ∃ s, ∃ (_ : 1 ≤ s), True
+SylverCoinage.Sanity.boyers_prop8_repaired_family_nonvacuous : ∃ s, ∃ (_ : 2 ≤ s), True
+SylverCoinage.Sanity.isP_ordinary_le_ten_nonvacuous : ∃ k, ∃ (_ : 1 ≤ k) (_ : k ≤ 5), True
+SylverCoinage.Sanity.quietEnderQ_all_m_nonvacuous : ∃ m, ∃ (_ : 3 ≤ m), True
+SylverCoinage.Sanity.blokFamily_gcd_one_and_isP_nonvacuous : ∃ a b, ∃ (_ : 1 ≤ b) (_ : b < a), True
+SylverCoinage.Sanity.two_three_filter_exact_set_nonvacuous : ∃ S, ∃ (_ : SylverCoinage.IsNumSemigroup S), True
+SylverCoinage.Sanity.weak_antisymmetry_ender_sound_set_nonvacuous : ∃ S t,
+  ∃ (_ : SylverCoinage.IsNumSemigroup S) (_ : SylverCoinage.IsWeakAntisymEnder S t), True
+SylverCoinage.Sanity.bit_reversal_ender_iff_nonvacuous : ∃ S t g rev,
+  ∃ (_ : SylverCoinage.IsNumSemigroup S) (_ : 2 ≤ t) (_ : SylverCoinage.HasFrobenius S t) (_ :
+    SylverCoinage.HasGapMask S g) (_ : ∀ (i j : ℕ), i + j = t → rev.testBit i = g.testBit j) (_ :
+    ∀ (i : ℕ), t < i → rev.testBit i = false), True
+SylverCoinage.Sanity.poly_doubling_bitmask_transition_nonvacuous : ∃ S t g mv,
+  ∃ (_ : SylverCoinage.IsNumSemigroup S) (_ : SylverCoinage.HasFrobenius S t) (_ : SylverCoinage.HasGapMask S g) (_ :
+    2 ≤ mv), ∃ x, True
+SylverCoinage.Sanity.sanity_isNumSemigroup_aff : SylverCoinage.IsNumSemigroup {n | n ≠ 1}
+SylverCoinage.Sanity.sanity_isNumSemigroup_neg : ¬SylverCoinage.IsNumSemigroup Set.univ
+SylverCoinage.Sanity.sanity_playMove_aff : 4 ∈ SylverCoinage.playMove {n | n = 0} 2
+SylverCoinage.Sanity.sanity_playMove_neg : 3 ∉ SylverCoinage.playMove {n | n = 0} 2
+SylverCoinage.Sanity.sanity_outcome_aff : SylverCoinage.Outcome true {n | n ≠ 1}
+SylverCoinage.Sanity.sanity_outcome_neg : ¬SylverCoinage.Outcome false {n | n ≠ 1}
+SylverCoinage.Sanity.sanity_isP_aff : SylverCoinage.IsP {n | n ≠ 1}
+SylverCoinage.Sanity.sanity_isP_neg : ¬SylverCoinage.IsP (SylverCoinage.kunz4Set 3 3 2)
+SylverCoinage.Sanity.sanity_isN_aff : SylverCoinage.IsN (SylverCoinage.kunz4Set 3 3 2)
+SylverCoinage.Sanity.sanity_isN_neg : ¬SylverCoinage.IsN {n | n ≠ 1}
+SylverCoinage.Sanity.sanity_inKunz4_aff : SylverCoinage.InKunz4 3 3 2
+SylverCoinage.Sanity.sanity_inKunz4_neg : ¬SylverCoinage.InKunz4 0 0 0
+SylverCoinage.Sanity.sanity_kunz4Set_aff : 14 ∈ SylverCoinage.kunz4Set 3 3 2
+SylverCoinage.Sanity.sanity_kunz4Set_neg : 10 ∉ SylverCoinage.kunz4Set 3 3 2
+SylverCoinage.Sanity.sanity_kunzSliceP_aff : SylverCoinage.KunzSliceP 5 10 13
+SylverCoinage.Sanity.sanity_kunzSliceP_neg : ¬SylverCoinage.KunzSliceP 3 3 2
+SylverCoinage.Sanity.sanity_kunzSliceP_mutant_delta5 : ¬SylverCoinage.KunzSliceP 5 10 9
+SylverCoinage.Sanity.sanity_kunzSliceP_mutant_delta6 : ¬SylverCoinage.KunzSliceP 6 10 12
+SylverCoinage.Sanity.sanity_hasFrobenius_aff : SylverCoinage.HasFrobenius {n | n = 0 ∨ n = 2 ∨ 4 ≤ n} 3
+SylverCoinage.Sanity.sanity_hasFrobenius_neg : ¬SylverCoinage.HasFrobenius {n | n = 0 ∨ n = 2 ∨ 4 ≤ n} 2
+SylverCoinage.Sanity.sanity_isWeakAntisymEnder_aff : SylverCoinage.IsWeakAntisymEnder {n | n = 0 ∨ n = 2 ∨ 4 ≤ n} 3
+SylverCoinage.Sanity.sanity_isWeakAntisymEnder_neg : ¬SylverCoinage.IsWeakAntisymEnder (SylverCoinage.ordinarySet 4) 7
+SylverCoinage.Sanity.sanity_isQuietEnderSet_aff : SylverCoinage.IsQuietEnderSet {n | n = 0 ∨ n = 2 ∨ 4 ≤ n} 3
+SylverCoinage.Sanity.sanity_isQuietEnderSet_neg : ¬SylverCoinage.IsQuietEnderSet {n | n = 0 ∨ n = 4 ∨ n = 5 ∨ 7 ≤ n} 6
+SylverCoinage.Sanity.sanity_hasGapMask_aff : SylverCoinage.HasGapMask {n | n = 0 ∨ n = 2 ∨ 4 ≤ n} 10
+SylverCoinage.Sanity.sanity_hasGapMask_neg : ¬SylverCoinage.HasGapMask {n | n = 0 ∨ n = 2 ∨ 4 ≤ n} 2
+SylverCoinage.Sanity.sanity_lowMask_aff : SylverCoinage.lowMask 3 = 15
+SylverCoinage.Sanity.sanity_lowMask_neg : SylverCoinage.lowMask 3 ≠ 14
+SylverCoinage.Sanity.sanity_polyDoubleFuel_aff : SylverCoinage.polyDoubleFuel 1 15 3 2 4 = 5
+SylverCoinage.Sanity.sanity_polyDoubleFuel_neg : SylverCoinage.polyDoubleFuel 1 15 3 2 4 ≠ 1
+SylverCoinage.Sanity.sanity_stepGapsAt_aff : SylverCoinage.stepGapsAt 3 10 3 = 2
+SylverCoinage.Sanity.sanity_stepGapsAt_neg : SylverCoinage.stepGapsAt 3 10 3 ≠ 10
+SylverCoinage.Sanity.sanity_ordinarySet_aff : 12 ∈ SylverCoinage.ordinarySet 6
+SylverCoinage.Sanity.sanity_ordinarySet_neg : 11 ∉ SylverCoinage.ordinarySet 6
+SylverCoinage.Sanity.sanity_quietEnderQSet_aff : 3 ∈ SylverCoinage.quietEnderQSet 3
+SylverCoinage.Sanity.sanity_quietEnderQSet_neg : 5 ∉ SylverCoinage.quietEnderQSet 3
+SylverCoinage.Sanity.sanity_blokFamilySet_aff : 8 ∈ SylverCoinage.blokFamilySet 2 1
+SylverCoinage.Sanity.sanity_blokFamilySet_neg : 1 ∉ SylverCoinage.blokFamilySet 2 1
+SylverCoinage.Sanity.sanity_not_isP_H14 : ¬SylverCoinage.IsP (SylverCoinage.ordinarySet 7)
+SylverCoinage.Sanity.sanity_not_isN_H12 : ¬SylverCoinage.IsN (SylverCoinage.ordinarySet 6)
+SylverCoinage.Sanity.sanity_not_isP_Q5 : ¬SylverCoinage.IsP (SylverCoinage.quietEnderQSet 5)
+SylverCoinage.Sanity.sanity_not_isN_blok31 : ¬SylverCoinage.IsN (SylverCoinage.blokFamilySet 3 1)
+SylverCoinage.Sanity.sanity_not_isP_H20_add7 : ¬SylverCoinage.IsP
+    (SylverCoinage.playMove (SylverCoinage.ordinarySet 10) 7)
+SylverCoinage.Sanity.sanity_not_isP_H22_add5 : ¬SylverCoinage.IsP
+    (SylverCoinage.playMove (SylverCoinage.ordinarySet 11) 5)
+SylverCoinage.Sanity.sanity_not_isN_H24 : ¬SylverCoinage.IsN (SylverCoinage.ordinarySet 12)
+SylverCoinage.Sanity.sanity_not_isP_kunz4_20_7_23 : ¬SylverCoinage.IsP (SylverCoinage.kunz4Set 20 7 23)
+SylverCoinage.Sanity.sanity_not_isN_kunz4_14_7_17 : ¬SylverCoinage.IsN (SylverCoinage.kunz4Set 14 7 17)
+SylverCoinage.Sanity.sanity_not_isP_H26_add5 : ¬SylverCoinage.IsP
+    (SylverCoinage.playMove (SylverCoinage.ordinarySet 13) 5)
+SylverCoinage.Sanity.sanity_not_isN_H28 : ¬SylverCoinage.IsN (SylverCoinage.ordinarySet 14)
+SylverCoinage.Sanity.sanity_not_isN_H30 : ¬SylverCoinage.IsN (SylverCoinage.ordinarySet 15)
+SylverCoinage.Sanity.sanity_not_isP_5_41_add43 : ¬SylverCoinage.IsP
+    (SylverCoinage.playMove (↑(AddSubmonoid.closure {5, 41})) 43)
+SylverCoinage.Sanity.sanity_not_isP_5_42_add44 : ¬SylverCoinage.IsP
+    (SylverCoinage.playMove (↑(AddSubmonoid.closure {5, 42})) 44)
+'SylverCoinage.IsNumSemigroup' does not depend on any axioms
+'SylverCoinage.playMove' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Outcome' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.IsP' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.IsN' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.InKunz4' does not depend on any axioms
+'SylverCoinage.kunz4Set' does not depend on any axioms
+'SylverCoinage.KunzSliceP' does not depend on any axioms
+'SylverCoinage.HasFrobenius' does not depend on any axioms
+'SylverCoinage.IsWeakAntisymEnder' does not depend on any axioms
+'SylverCoinage.IsQuietEnderSet' does not depend on any axioms
+'SylverCoinage.HasGapMask' depends on axioms: [propext]
+'SylverCoinage.lowMask' does not depend on any axioms
+'SylverCoinage.polyDoubleFuel' depends on axioms: [propext]
+'SylverCoinage.stepGapsAt' depends on axioms: [propext]
+'SylverCoinage.ordinarySet' does not depend on any axioms
+'SylverCoinage.quietEnderQSet' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.blokFamilySet' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.NumSemigroup' does not depend on any axioms
+'SylverCoinage.instSetLikeNumSemigroupNat' does not depend on any axioms
+'SylverCoinage.NumSemigroup.ext' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.NumSemigroup.zero_mem' does not depend on any axioms
+'SylverCoinage.NumSemigroup.add_mem' does not depend on any axioms
+'SylverCoinage.NumSemigroup.one_not_mem' does not depend on any axioms
+'SylverCoinage.NumSemigroup.mul_mem' depends on axioms: [propext]
+'SylverCoinage.NumSemigroup.gaps_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.NumSemigroup.gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.NumSemigroup.mem_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.NumSemigroup.zero_not_mem_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.NumSemigroup.one_mem_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.NumSemigroup.gaps_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.NumSemigroup.genus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.NumSemigroup.one_le_genus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.NumSemigroup.frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.NumSemigroup.frobenius_mem_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.NumSemigroup.frobenius_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.NumSemigroup.le_frobenius_of_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.NumSemigroup.mem_of_frobenius_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.NumSemigroup.one_le_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.NumSemigroup.frobenius_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.LegalMove' does not depend on any axioms
+'SylverCoinage.legalMove_iff_mem_gaps_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.addMove' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.mem_addMove_iff' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.subset_addMove' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.self_mem_addMove' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.addMove_minimal' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.addMove_eq_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.addMove_eq_self_of_mem' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.addMove_comm' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.gaps_addMove_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.gaps_addMove_ssubset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.genus_addMove_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.IsPPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.IsNPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isPPosition_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.not_isPPosition_iff_isNPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_iff_forall_move_isN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isN_iff_exists_move_isP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.not_isP_and_isN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_or_isN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.semigroup23' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.mem_semigroup23' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.semigroup23_eq_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_semigroup23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_of_reply_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.PairClosed' does not depend on any axioms
+'SylverCoinage.isP_of_pairing_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.instDecidableInKunz4' does not depend on any axioms
+'SylverCoinage.kunz4Thresh' does not depend on any axioms
+'SylverCoinage.semigroupOfKunz4' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.mem_semigroupOfKunz4_iff' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.four_mem_semigroupOfKunz4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.four_mul_mem_semigroupOfKunz4' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.four_mul_add_one_mem_kunz4' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.four_mul_add_two_mem_kunz4' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.four_mul_add_three_mem_kunz4' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.exists_four_mul_add_mem' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.kunz4Coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.kunz4Coord_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.kunz4Coord_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.four_mul_add_mem_iff_kunz4Coord_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.kunz4Coord_inKunz4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.semigroupOfKunz4_kunz4Coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.kunz4Coord_semigroupOfKunz4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.kunz4Equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.genus_semigroupOfKunz4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.kunzStep1' does not depend on any axioms
+'SylverCoinage.kunzStep2' does not depend on any axioms
+'SylverCoinage.kunzStep3' does not depend on any axioms
+'SylverCoinage.inKunz4_step1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.inKunz4_step2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.inKunz4_step3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.addMove_semigroupOfKunz4_mod1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.addMove_semigroupOfKunz4_mod2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.addMove_semigroupOfKunz4_mod3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.legalMove_semigroupOfKunz4_iff' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.isP_semigroupOfKunz4_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.delta5Offset' does not depend on any axioms
+'SylverCoinage.delta6Offset' does not depend on any axioms
+'SylverCoinage.delta5Map' does not depend on any axioms
+'SylverCoinage.delta6Map' does not depend on any axioms
+'SylverCoinage.delta5Map_eq_int' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.delta6Map_eq_int' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.delta5Map_ge_ten' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.delta6Map_ge_ten' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.delta5Map_add_six' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.delta6Map_add_six' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.delta5Inv' does not depend on any axioms
+'SylverCoinage.delta6Inv' does not depend on any axioms
+'SylverCoinage.delta5Map_bijection_ge_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.delta6Map_bijection_ge_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.delta6Map_six_cycle_on_block' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.inPC' does not depend on any axioms
+'SylverCoinage.inPC_offset_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.inPC_clipped_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.inPC_shift_six' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.kunz4_slice0_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.allBelow' does not depend on any axioms
+'SylverCoinage.anyBelow' does not depend on any axioms
+'SylverCoinage.checkKunzState' does not depend on any axioms
+'SylverCoinage.checkBaseSlice' does not depend on any axioms
+'SylverCoinage.kunz4_base_box_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.kunz4_seven_slices_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.boyers_family_eq_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.boyers_prop8_counterexample_332' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.boyers_prop8_repaired_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.inP7' does not depend on any axioms
+'SylverCoinage.inP7OrBelow' does not depend on any axioms
+'SylverCoinage.checkSlice7State' does not depend on any axioms
+'SylverCoinage.checkSlice7Box' does not depend on any axioms
+'SylverCoinage.kunz4_slice7_box_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_kunz4_14_7_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_kunz4_20_7_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_kunz4_20_7_23_add67' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.eq_semigroup23_of_two_three_mem' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.isP_of_two_three_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isN_of_two_mem_three_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isN_of_two_not_mem_three_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isN_of_two_iff_not_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isN_addMove_two_of_three_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isN_addMove_three_of_two_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.two_three_filter_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.IsEnder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.IsQuietEnder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isEnder_of_isQuietEnder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.mem_addMove_frobenius_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.weak_antisymmetry_ender_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.quiet_ender_isNPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.gapMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.testBit_gapMask_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.testBit_gapMask_false_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.gapMask_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.gapMask_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.gapMask_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.log2_gapMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.reverseBitsLoop' depends on axioms: [propext]
+'SylverCoinage.reverseBits' depends on axioms: [propext]
+'SylverCoinage.testBit_reverseBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isEnderMask' depends on axioms: [propext]
+'SylverCoinage.isEnderMask_gapMask_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isN_of_isEnderMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.stepGaps' depends on axioms: [propext]
+'SylverCoinage.stepGaps_gapMask_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.checkBitmaskCertEntry' depends on axioms: [propext]
+'SylverCoinage.checkBitmaskCert' depends on axioms: [propext]
+'SylverCoinage.certReply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_of_bitmaskCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.testBit_eq_false_of_lt_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.fastTestBit' depends on axioms: [propext]
+'SylverCoinage.fastTestBit_eq_testBit' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.allRangeLinear' does not depend on any axioms
+'SylverCoinage.allRangeBin' does not depend on any axioms
+'SylverCoinage.allRange' does not depend on any axioms
+'SylverCoinage.allRange_spec' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.allRange_add' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.all_append_of_all' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.all_cons_of_all' does not depend on any axioms
+'SylverCoinage.MaskTree' does not depend on any axioms
+'SylverCoinage.MaskTree.mem' does not depend on any axioms
+'SylverCoinage.MaskTree.toList' does not depend on any axioms
+'SylverCoinage.MaskTree.mem_toList_of_mem' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.MaskTree.toList_node_eq' depends on axioms: [propext]
+'SylverCoinage.MaskTree.toList_node_eq_piv' depends on axioms: [propext]
+'SylverCoinage.notMemAddMove' depends on axioms: [propext]
+'SylverCoinage.not_mem_addMove_of_notMemAddMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isStep1Of' depends on axioms: [propext]
+'SylverCoinage.gapMask_addMove_eq_of_isStep1Of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isStep2Of' depends on axioms: [propext]
+'SylverCoinage.gapMask_addMove2_eq_of_isStep2Of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.fastIsEnder' depends on axioms: [propext]
+'SylverCoinage.isN_of_fastIsEnder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.checkTreeMove' depends on axioms: [propext]
+'SylverCoinage.checkTreeEntryRange' depends on axioms: [propext]
+'SylverCoinage.checkTreeEntryRange_add' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.checkTreeEntry' depends on axioms: [propext]
+'SylverCoinage.checkTreeEntry_of_entry' depends on axioms: [propext]
+'SylverCoinage.isP_of_maskTreeCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isN_addMove_of_isP_addMove_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.checkTreeMoveBase' depends on axioms: [propext]
+'SylverCoinage.checkTreeEntryRangeBase' depends on axioms: [propext]
+'SylverCoinage.checkTreeEntryRangeBase_add' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.checkTreeEntryBase' depends on axioms: [propext]
+'SylverCoinage.checkTreeEntryBase_of_entry' depends on axioms: [propext]
+'SylverCoinage.isP_of_maskTreeCertBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.ordinarySemigroup' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.mem_ordinarySemigroup_iff' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.gaps_ordinarySemigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.genus_ordinarySemigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.frobenius_ordinarySemigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.gapMask_ordinarySemigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.adjInv' does not depend on any axioms
+'SylverCoinage.adjInv_ge_two' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.adjInv_invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_ordinary_le_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_H4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_H6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_H8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_H10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.certH12' does not depend on any axioms
+'SylverCoinage.isP_H12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.h12_add4_eq_kunz333' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.h12_kunz_rescue_analysis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.certH14Add5' does not depend on any axioms
+'SylverCoinage.isP_H14_add5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isN_H14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.quietEnderQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.mem_quietEnderQ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.quietEnderQ_eq_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.gaps_quietEnderQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.genus_quietEnderQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.frobenius_quietEnderQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isQuietEnder_quietEnderQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isN_quietEnderQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.blokInv' does not depend on any axioms
+'SylverCoinage.blokInv_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.blokInv_invol' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.blokInv_closure_pair_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.blok_mate_survival' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.isP_of_blok_pair_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.blokGens' does not depend on any axioms
+'SylverCoinage.blokFamily_gcd_one' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.blokFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_blokFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.testBit_eq_false_of_lt_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.h14_unique_winning_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_H16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_H18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_H20_add5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isN_H20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_H22_add7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isN_H22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.twoQ8Add5' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.mem_twoQ8Add5_iff' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.twoQ8Add5_eq_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.gapMask_twoQ8Add5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_twoQ8Add5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.conwayRefute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.mem_conwayRefute_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.conwayRefute_eq_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.gapMask_conwayRefute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_conwayRefute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.h20_unique_winning_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.h22_losing_moves_partA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.h22_losing_moves_partB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.h22_losing_move_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.h22_losing_move_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.h22_unique_winning_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.h24Sub_0' does not depend on any axioms
+'SylverCoinage.h24Sub_1' does not depend on any axioms
+'SylverCoinage.h24Sub_2' does not depend on any axioms
+'SylverCoinage.h24Sub_3' does not depend on any axioms
+'SylverCoinage.h24Sub_4' does not depend on any axioms
+'SylverCoinage.h24Sub_5' does not depend on any axioms
+'SylverCoinage.h24Sub_6' does not depend on any axioms
+'SylverCoinage.h24Sub_7' does not depend on any axioms
+'SylverCoinage.h24Sub_8' does not depend on any axioms
+'SylverCoinage.h24Sub_9' does not depend on any axioms
+'SylverCoinage.h24Sub_10' does not depend on any axioms
+'SylverCoinage.h24Sub_11' does not depend on any axioms
+'SylverCoinage.h24Sub_12' does not depend on any axioms
+'SylverCoinage.h24Sub_13' does not depend on any axioms
+'SylverCoinage.h24Sub_14' does not depend on any axioms
+'SylverCoinage.h24Sub_15' does not depend on any axioms
+'SylverCoinage.h24Sub_16' does not depend on any axioms
+'SylverCoinage.h24Sub_17' does not depend on any axioms
+'SylverCoinage.h24Sub_18' does not depend on any axioms
+'SylverCoinage.h24Sub_19' does not depend on any axioms
+'SylverCoinage.h24Sub_20' does not depend on any axioms
+'SylverCoinage.h24Sub_21' does not depend on any axioms
+'SylverCoinage.h24Sub_22' does not depend on any axioms
+'SylverCoinage.h24Tree' does not depend on any axioms
+'SylverCoinage.h24Keys_0_0' does not depend on any axioms
+'SylverCoinage.h24Keys_0_1' does not depend on any axioms
+'SylverCoinage.h24Keys_0_2' does not depend on any axioms
+'SylverCoinage.h24Keys_0_3' does not depend on any axioms
+'SylverCoinage.h24Keys_0_4' does not depend on any axioms
+'SylverCoinage.h24Keys_0' does not depend on any axioms
+'SylverCoinage.h24Keys_1_0' does not depend on any axioms
+'SylverCoinage.h24Keys_1_1' does not depend on any axioms
+'SylverCoinage.h24Keys_1_2' does not depend on any axioms
+'SylverCoinage.h24Keys_1' does not depend on any axioms
+'SylverCoinage.h24Keys_2_0' does not depend on any axioms
+'SylverCoinage.h24Keys_2_1' does not depend on any axioms
+'SylverCoinage.h24Keys_2_2' does not depend on any axioms
+'SylverCoinage.h24Keys_2' does not depend on any axioms
+'SylverCoinage.h24Keys_3_0' does not depend on any axioms
+'SylverCoinage.h24Keys_3_1' does not depend on any axioms
+'SylverCoinage.h24Keys_3_2' does not depend on any axioms
+'SylverCoinage.h24Keys_3' does not depend on any axioms
+'SylverCoinage.h24Keys_4_0' does not depend on any axioms
+'SylverCoinage.h24Keys_4_1' does not depend on any axioms
+'SylverCoinage.h24Keys_4_2' does not depend on any axioms
+'SylverCoinage.h24Keys_4' does not depend on any axioms
+'SylverCoinage.h24Keys_5_0' does not depend on any axioms
+'SylverCoinage.h24Keys_5_1' does not depend on any axioms
+'SylverCoinage.h24Keys_5' does not depend on any axioms
+'SylverCoinage.h24Keys_6_0' does not depend on any axioms
+'SylverCoinage.h24Keys_6_1' does not depend on any axioms
+'SylverCoinage.h24Keys_6' does not depend on any axioms
+'SylverCoinage.h24Keys_7_0' does not depend on any axioms
+'SylverCoinage.h24Keys_7_1' does not depend on any axioms
+'SylverCoinage.h24Keys_7' does not depend on any axioms
+'SylverCoinage.h24Tree_toList_eq' depends on axioms: [propext]
+'SylverCoinage.h24Shard_0_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.h24Shard_1_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.h24Shard_2_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.h24Shard_3_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.h24Shard_4_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.h24Shard_5_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.h24Shard_6_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.h24Shard_7_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.isP_of_h24Tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_H24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.ord2630Sub_0' does not depend on any axioms
+'SylverCoinage.ord2630Sub_1' does not depend on any axioms
+'SylverCoinage.ord2630Sub_2' does not depend on any axioms
+'SylverCoinage.ord2630Sub_3' does not depend on any axioms
+'SylverCoinage.ord2630Sub_4' does not depend on any axioms
+'SylverCoinage.ord2630Sub_5' does not depend on any axioms
+'SylverCoinage.ord2630Sub_6' does not depend on any axioms
+'SylverCoinage.ord2630Sub_7' does not depend on any axioms
+'SylverCoinage.ord2630Sub_8' does not depend on any axioms
+'SylverCoinage.ord2630Sub_9' does not depend on any axioms
+'SylverCoinage.ord2630Sub_10' does not depend on any axioms
+'SylverCoinage.ord2630Sub_11' does not depend on any axioms
+'SylverCoinage.ord2630Sub_12' does not depend on any axioms
+'SylverCoinage.ord2630Sub_13' does not depend on any axioms
+'SylverCoinage.ord2630Sub_14' does not depend on any axioms
+'SylverCoinage.ord2630Sub_15' does not depend on any axioms
+'SylverCoinage.ord2630Sub_16' does not depend on any axioms
+'SylverCoinage.ord2630Sub_17' does not depend on any axioms
+'SylverCoinage.ord2630Sub_18' does not depend on any axioms
+'SylverCoinage.ord2630Sub_19' does not depend on any axioms
+'SylverCoinage.ord2630Sub_20' does not depend on any axioms
+'SylverCoinage.ord2630Sub_21' does not depend on any axioms
+'SylverCoinage.ord2630Sub_22' does not depend on any axioms
+'SylverCoinage.ord2630Sub_23' does not depend on any axioms
+'SylverCoinage.ord2630Sub_24' does not depend on any axioms
+'SylverCoinage.ord2630Sub_25' does not depend on any axioms
+'SylverCoinage.ord2630Sub_26' does not depend on any axioms
+'SylverCoinage.ord2630Sub_27' does not depend on any axioms
+'SylverCoinage.ord2630Sub_28' does not depend on any axioms
+'SylverCoinage.ord2630Sub_29' does not depend on any axioms
+'SylverCoinage.ord2630Sub_30' does not depend on any axioms
+'SylverCoinage.ord2630Sub_31' does not depend on any axioms
+'SylverCoinage.ord2630Sub_32' does not depend on any axioms
+'SylverCoinage.ord2630Sub_33' does not depend on any axioms
+'SylverCoinage.ord2630Sub_34' does not depend on any axioms
+'SylverCoinage.ord2630Sub_35' does not depend on any axioms
+'SylverCoinage.ord2630Sub_36' does not depend on any axioms
+'SylverCoinage.ord2630Sub_37' does not depend on any axioms
+'SylverCoinage.ord2630Sub_38' does not depend on any axioms
+'SylverCoinage.ord2630Sub_39' does not depend on any axioms
+'SylverCoinage.ord2630Sub_40' does not depend on any axioms
+'SylverCoinage.ord2630Sub_41' does not depend on any axioms
+'SylverCoinage.ord2630Sub_42' does not depend on any axioms
+'SylverCoinage.ord2630Sub_43' does not depend on any axioms
+'SylverCoinage.ord2630Sub_44' does not depend on any axioms
+'SylverCoinage.ord2630Sub_45' does not depend on any axioms
+'SylverCoinage.ord2630Sub_46' does not depend on any axioms
+'SylverCoinage.ord2630Sub_47' does not depend on any axioms
+'SylverCoinage.ord2630Sub_48' does not depend on any axioms
+'SylverCoinage.ord2630Sub_49' does not depend on any axioms
+'SylverCoinage.ord2630Sub_50' does not depend on any axioms
+'SylverCoinage.ord2630Sub_51' does not depend on any axioms
+'SylverCoinage.ord2630Sub_52' does not depend on any axioms
+'SylverCoinage.ord2630Sub_53' does not depend on any axioms
+'SylverCoinage.ord2630Sub_54' does not depend on any axioms
+'SylverCoinage.ord2630Sub_55' does not depend on any axioms
+'SylverCoinage.ord2630Sub_56' does not depend on any axioms
+'SylverCoinage.ord2630Sub_57' does not depend on any axioms
+'SylverCoinage.ord2630Sub_58' does not depend on any axioms
+'SylverCoinage.ord2630Sub_59' does not depend on any axioms
+'SylverCoinage.ord2630Sub_60' does not depend on any axioms
+'SylverCoinage.ord2630Sub_61' does not depend on any axioms
+'SylverCoinage.ord2630Sub_62' does not depend on any axioms
+'SylverCoinage.ord2630Sub_63' does not depend on any axioms
+'SylverCoinage.ord2630Sub_64' does not depend on any axioms
+'SylverCoinage.ord2630Sub_65' does not depend on any axioms
+'SylverCoinage.ord2630Sub_66' does not depend on any axioms
+'SylverCoinage.ord2630Sub_67' does not depend on any axioms
+'SylverCoinage.ord2630Sub_68' does not depend on any axioms
+'SylverCoinage.ord2630Sub_69' does not depend on any axioms
+'SylverCoinage.ord2630Sub_70' does not depend on any axioms
+'SylverCoinage.ord2630Sub_71' does not depend on any axioms
+'SylverCoinage.ord2630Sub_72' does not depend on any axioms
+'SylverCoinage.ord2630Sub_73' does not depend on any axioms
+'SylverCoinage.ord2630Sub_74' does not depend on any axioms
+'SylverCoinage.ord2630Sub_75' does not depend on any axioms
+'SylverCoinage.ord2630Sub_76' does not depend on any axioms
+'SylverCoinage.ord2630Sub_77' does not depend on any axioms
+'SylverCoinage.ord2630Sub_78' does not depend on any axioms
+'SylverCoinage.ord2630Sub_79' does not depend on any axioms
+'SylverCoinage.ord2630ShardTree_0' does not depend on any axioms
+'SylverCoinage.ord2630ShardTree_1' does not depend on any axioms
+'SylverCoinage.ord2630ShardTree_2' does not depend on any axioms
+'SylverCoinage.ord2630ShardTree_3' does not depend on any axioms
+'SylverCoinage.ord2630ShardTree_4' does not depend on any axioms
+'SylverCoinage.ord2630ShardTree_5' does not depend on any axioms
+'SylverCoinage.ord2630ShardTree_6' does not depend on any axioms
+'SylverCoinage.ord2630ShardTree_7' does not depend on any axioms
+'SylverCoinage.ord2630ShardTree_8' does not depend on any axioms
+'SylverCoinage.ord2630ShardTree_9' does not depend on any axioms
+'SylverCoinage.ord2630ShardTree_10' does not depend on any axioms
+'SylverCoinage.ord2630ShardTree_11' does not depend on any axioms
+'SylverCoinage.ord2630ShardTree_12' does not depend on any axioms
+'SylverCoinage.ord2630ShardTree_13' does not depend on any axioms
+'SylverCoinage.ord2630ShardTree_14' does not depend on any axioms
+'SylverCoinage.ord2630ShardTree_15' does not depend on any axioms
+'SylverCoinage.ord2630Tree' does not depend on any axioms
+'SylverCoinage.ord2630Keys_0_0' does not depend on any axioms
+'SylverCoinage.ord2630Keys_0_1' does not depend on any axioms
+'SylverCoinage.ord2630Keys_0_2' does not depend on any axioms
+'SylverCoinage.ord2630Keys_0_3' does not depend on any axioms
+'SylverCoinage.ord2630Keys_0_4' does not depend on any axioms
+'SylverCoinage.ord2630Keys_0_5' does not depend on any axioms
+'SylverCoinage.ord2630Keys_0_6' does not depend on any axioms
+'SylverCoinage.ord2630Keys_0_7' does not depend on any axioms
+'SylverCoinage.ord2630Keys_0' does not depend on any axioms
+'SylverCoinage.ord2630Keys_1_0' does not depend on any axioms
+'SylverCoinage.ord2630Keys_1_1' does not depend on any axioms
+'SylverCoinage.ord2630Keys_1_2' does not depend on any axioms
+'SylverCoinage.ord2630Keys_1_3' does not depend on any axioms
+'SylverCoinage.ord2630Keys_1_4' does not depend on any axioms
+'SylverCoinage.ord2630Keys_1_5' does not depend on any axioms
+'SylverCoinage.ord2630Keys_1' does not depend on any axioms
+'SylverCoinage.ord2630Keys_2_0' does not depend on any axioms
+'SylverCoinage.ord2630Keys_2_1' does not depend on any axioms
+'SylverCoinage.ord2630Keys_2_2' does not depend on any axioms
+'SylverCoinage.ord2630Keys_2_3' does not depend on any axioms
+'SylverCoinage.ord2630Keys_2_4' does not depend on any axioms
+'SylverCoinage.ord2630Keys_2_5' does not depend on any axioms
+'SylverCoinage.ord2630Keys_2' does not depend on any axioms
+'SylverCoinage.ord2630Keys_3_0' does not depend on any axioms
+'SylverCoinage.ord2630Keys_3_1' does not depend on any axioms
+'SylverCoinage.ord2630Keys_3_2' does not depend on any axioms
+'SylverCoinage.ord2630Keys_3_3' does not depend on any axioms
+'SylverCoinage.ord2630Keys_3_4' does not depend on any axioms
+'SylverCoinage.ord2630Keys_3_5' does not depend on any axioms
+'SylverCoinage.ord2630Keys_3' does not depend on any axioms
+'SylverCoinage.ord2630Keys_4_0' does not depend on any axioms
+'SylverCoinage.ord2630Keys_4_1' does not depend on any axioms
+'SylverCoinage.ord2630Keys_4_2' does not depend on any axioms
+'SylverCoinage.ord2630Keys_4_3' does not depend on any axioms
+'SylverCoinage.ord2630Keys_4_4' does not depend on any axioms
+'SylverCoinage.ord2630Keys_4' does not depend on any axioms
+'SylverCoinage.ord2630Keys_5_0' does not depend on any axioms
+'SylverCoinage.ord2630Keys_5_1' does not depend on any axioms
+'SylverCoinage.ord2630Keys_5_2' does not depend on any axioms
+'SylverCoinage.ord2630Keys_5_3' does not depend on any axioms
+'SylverCoinage.ord2630Keys_5_4' does not depend on any axioms
+'SylverCoinage.ord2630Keys_5' does not depend on any axioms
+'SylverCoinage.ord2630Keys_6_0' does not depend on any axioms
+'SylverCoinage.ord2630Keys_6_1' does not depend on any axioms
+'SylverCoinage.ord2630Keys_6_2' does not depend on any axioms
+'SylverCoinage.ord2630Keys_6_3' does not depend on any axioms
+'SylverCoinage.ord2630Keys_6_4' does not depend on any axioms
+'SylverCoinage.ord2630Keys_6' does not depend on any axioms
+'SylverCoinage.ord2630Keys_7_0' does not depend on any axioms
+'SylverCoinage.ord2630Keys_7_1' does not depend on any axioms
+'SylverCoinage.ord2630Keys_7_2' does not depend on any axioms
+'SylverCoinage.ord2630Keys_7_3' does not depend on any axioms
+'SylverCoinage.ord2630Keys_7_4' does not depend on any axioms
+'SylverCoinage.ord2630Keys_7' does not depend on any axioms
+'SylverCoinage.ord2630Keys_8_0' does not depend on any axioms
+'SylverCoinage.ord2630Keys_8_1' does not depend on any axioms
+'SylverCoinage.ord2630Keys_8_2' does not depend on any axioms
+'SylverCoinage.ord2630Keys_8_3' does not depend on any axioms
+'SylverCoinage.ord2630Keys_8_4' does not depend on any axioms
+'SylverCoinage.ord2630Keys_8' does not depend on any axioms
+'SylverCoinage.ord2630Keys_9_0' does not depend on any axioms
+'SylverCoinage.ord2630Keys_9_1' does not depend on any axioms
+'SylverCoinage.ord2630Keys_9_2' does not depend on any axioms
+'SylverCoinage.ord2630Keys_9_3' does not depend on any axioms
+'SylverCoinage.ord2630Keys_9_4' does not depend on any axioms
+'SylverCoinage.ord2630Keys_9' does not depend on any axioms
+'SylverCoinage.ord2630Keys_10_0' does not depend on any axioms
+'SylverCoinage.ord2630Keys_10_1' does not depend on any axioms
+'SylverCoinage.ord2630Keys_10_2' does not depend on any axioms
+'SylverCoinage.ord2630Keys_10_3' does not depend on any axioms
+'SylverCoinage.ord2630Keys_10' does not depend on any axioms
+'SylverCoinage.ord2630Keys_11_0' does not depend on any axioms
+'SylverCoinage.ord2630Keys_11_1' does not depend on any axioms
+'SylverCoinage.ord2630Keys_11_2' does not depend on any axioms
+'SylverCoinage.ord2630Keys_11_3' does not depend on any axioms
+'SylverCoinage.ord2630Keys_11' does not depend on any axioms
+'SylverCoinage.ord2630Keys_12_0' does not depend on any axioms
+'SylverCoinage.ord2630Keys_12_1' does not depend on any axioms
+'SylverCoinage.ord2630Keys_12_2' does not depend on any axioms
+'SylverCoinage.ord2630Keys_12_3' does not depend on any axioms
+'SylverCoinage.ord2630Keys_12' does not depend on any axioms
+'SylverCoinage.ord2630Keys_13_0' does not depend on any axioms
+'SylverCoinage.ord2630Keys_13_1' does not depend on any axioms
+'SylverCoinage.ord2630Keys_13_2' does not depend on any axioms
+'SylverCoinage.ord2630Keys_13_3' does not depend on any axioms
+'SylverCoinage.ord2630Keys_13' does not depend on any axioms
+'SylverCoinage.ord2630Keys_14_0' does not depend on any axioms
+'SylverCoinage.ord2630Keys_14_1' does not depend on any axioms
+'SylverCoinage.ord2630Keys_14_2' does not depend on any axioms
+'SylverCoinage.ord2630Keys_14_3' does not depend on any axioms
+'SylverCoinage.ord2630Keys_14' does not depend on any axioms
+'SylverCoinage.ord2630Keys_15_0' does not depend on any axioms
+'SylverCoinage.ord2630Keys_15_1' does not depend on any axioms
+'SylverCoinage.ord2630Keys_15_2' does not depend on any axioms
+'SylverCoinage.ord2630Keys_15_3' does not depend on any axioms
+'SylverCoinage.ord2630Keys_15' does not depend on any axioms
+'SylverCoinage.ord2630Tree_toList_eq' depends on axioms: [propext]
+'SylverCoinage.ord2630Shard_0_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.ord2630Shard_1_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.ord2630Shard_2_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.ord2630Shard_3_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.ord2630Shard_4_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.ord2630Shard_5_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.ord2630Shard_6_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.ord2630Shard_7_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.ord2630Shard_8_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.ord2630Shard_9_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.ord2630Shard_10_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.ord2630Shard_11_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.ord2630Shard_12_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.ord2630Shard_13_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.ord2630Shard_14_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.ord2630Shard_15_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.isP_of_ord2630Tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_of_h24_or_ord2630' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_H26_add12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isN_H26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.h26_unique_winning_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_H28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_H30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.pair5Sub_0' does not depend on any axioms
+'SylverCoinage.pair5Sub_1' does not depend on any axioms
+'SylverCoinage.pair5Sub_2' does not depend on any axioms
+'SylverCoinage.pair5Sub_3' does not depend on any axioms
+'SylverCoinage.pair5Sub_4' does not depend on any axioms
+'SylverCoinage.pair5Sub_5' does not depend on any axioms
+'SylverCoinage.pair5Sub_6' does not depend on any axioms
+'SylverCoinage.pair5Sub_7' does not depend on any axioms
+'SylverCoinage.pair5Sub_8' does not depend on any axioms
+'SylverCoinage.pair5Sub_9' does not depend on any axioms
+'SylverCoinage.pair5Sub_10' does not depend on any axioms
+'SylverCoinage.pair5Sub_11' does not depend on any axioms
+'SylverCoinage.pair5Sub_12' does not depend on any axioms
+'SylverCoinage.pair5Sub_13' does not depend on any axioms
+'SylverCoinage.pair5Sub_14' does not depend on any axioms
+'SylverCoinage.pair5Sub_15' does not depend on any axioms
+'SylverCoinage.pair5Sub_16' does not depend on any axioms
+'SylverCoinage.pair5Tree' does not depend on any axioms
+'SylverCoinage.pair5Keys_0_0' does not depend on any axioms
+'SylverCoinage.pair5Keys_0_1' does not depend on any axioms
+'SylverCoinage.pair5Keys_0_2' does not depend on any axioms
+'SylverCoinage.pair5Keys_0_3' does not depend on any axioms
+'SylverCoinage.pair5Keys_0' does not depend on any axioms
+'SylverCoinage.pair5Keys_1_0' does not depend on any axioms
+'SylverCoinage.pair5Keys_1_1' does not depend on any axioms
+'SylverCoinage.pair5Keys_1' does not depend on any axioms
+'SylverCoinage.pair5Keys_2_0' does not depend on any axioms
+'SylverCoinage.pair5Keys_2_1' does not depend on any axioms
+'SylverCoinage.pair5Keys_2' does not depend on any axioms
+'SylverCoinage.pair5Keys_3_0' does not depend on any axioms
+'SylverCoinage.pair5Keys_3' does not depend on any axioms
+'SylverCoinage.pair5Keys_4_0' does not depend on any axioms
+'SylverCoinage.pair5Keys_4' does not depend on any axioms
+'SylverCoinage.pair5Keys_5_0' does not depend on any axioms
+'SylverCoinage.pair5Keys_5' does not depend on any axioms
+'SylverCoinage.pair5Keys_6_0' does not depend on any axioms
+'SylverCoinage.pair5Keys_6' does not depend on any axioms
+'SylverCoinage.pair5Keys_7_0' does not depend on any axioms
+'SylverCoinage.pair5Keys_7' does not depend on any axioms
+'SylverCoinage.pair5Keys_8_0' does not depend on any axioms
+'SylverCoinage.pair5Keys_8' does not depend on any axioms
+'SylverCoinage.pair5Keys_9_0' does not depend on any axioms
+'SylverCoinage.pair5Keys_9' does not depend on any axioms
+'SylverCoinage.pair5Keys_10_0' does not depend on any axioms
+'SylverCoinage.pair5Keys_10' does not depend on any axioms
+'SylverCoinage.pair5Keys_11_0' does not depend on any axioms
+'SylverCoinage.pair5Keys_11' does not depend on any axioms
+'SylverCoinage.pair5Tree_toList_eq' depends on axioms: [propext]
+'SylverCoinage.pair5Shard_0_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.pair5Shard_1_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.pair5Shard_2_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.pair5Shard_3_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.pair5Shard_4_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.pair5Shard_5_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.pair5Shard_6_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.pair5Shard_7_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.pair5Shard_8_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.pair5Shard_9_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.pair5Shard_10_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.pair5Shard_11_exists' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.isP_of_pair5Tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.semigroup5_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.mem_semigroup5_41_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.semigroup5_41_eq_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_5_41_39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_5_41_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.w5_41_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.semigroup5_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.mem_semigroup5_42_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.semigroup5_42_eq_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_5_42_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_5_42_43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.w5_42_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_carrier_iff_isPPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isN_carrier_iff_isNPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.kunz4Set_eq_carrier' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.kunzSliceP_iff_inPC' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.isP_and_isN_disjoint' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.isP_or_isN_of_isNumSemigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_terminal_two_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_of_pairing_involution_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.kunz4_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.kunz4_seven_slices_classification_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.kunz4_tail_period_six_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.kunz4_slice5_slice6_tail_bijections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.boyers_family_kunz4_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.boyers_prop8_counterexample_x13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.boyers_prop8_repaired_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.kunz4_slice7_shift_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_ordinary_le_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_ordinary_H12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.ordinary_H12_kunz_rescue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.ordinary_H14_crossover_unique_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_ordinary_H16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_ordinary_H18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isN_ordinary_H20_via_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.ordinary_H20_crossover_unique_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isN_ordinary_H22_via_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.ordinary_H22_crossover_unique_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_ordinary_H24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.ordinary_H26_crossover_unique_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_ordinary_H28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.isP_ordinary_H30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.quietEnderQ_all_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.twoQ8_refuted_by_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.blokFamily_gcd_one_and_isP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.conway_16_24_dyadic_mate_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.winning_moves_5_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.winning_moves_5_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.two_three_filter_exact_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.weak_antisymmetry_ender_sound_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.bit_reversal_ender_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.poly_doubling_bitmask_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.Sanity.isP_and_isN_disjoint_nonvacuous' does not depend on any axioms
+'SylverCoinage.Sanity.isP_or_isN_of_isNumSemigroup_nonvacuous' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.isP_of_pairing_involution_set_nonvacuous' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.kunz4_seven_slices_classification_set_nonvacuous' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.kunz4_tail_period_six_invariance_nonvacuous' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.boyers_family_kunz4_identity_nonvacuous' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.boyers_prop8_repaired_family_nonvacuous' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.isP_ordinary_le_ten_nonvacuous' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.quietEnderQ_all_m_nonvacuous' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.blokFamily_gcd_one_and_isP_nonvacuous' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.two_three_filter_exact_set_nonvacuous' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.weak_antisymmetry_ender_sound_set_nonvacuous' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.bit_reversal_ender_iff_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.Sanity.poly_doubling_bitmask_transition_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SylverCoinage.Sanity.sanity_isNumSemigroup_aff' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.sanity_isNumSemigroup_neg' does not depend on any axioms
+'SylverCoinage.Sanity.sanity_playMove_aff' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.sanity_playMove_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.Sanity.sanity_outcome_aff' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.sanity_outcome_neg' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.sanity_isP_aff' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.sanity_isP_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.Sanity.sanity_isN_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.Sanity.sanity_isN_neg' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.sanity_inKunz4_aff' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.sanity_inKunz4_neg' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.sanity_kunz4Set_aff' does not depend on any axioms
+'SylverCoinage.Sanity.sanity_kunz4Set_neg' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.sanity_kunzSliceP_aff' does not depend on any axioms
+'SylverCoinage.Sanity.sanity_kunzSliceP_neg' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.sanity_kunzSliceP_mutant_delta5' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.sanity_kunzSliceP_mutant_delta6' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.sanity_hasFrobenius_aff' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.sanity_hasFrobenius_neg' does not depend on any axioms
+'SylverCoinage.Sanity.sanity_isWeakAntisymEnder_aff' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.sanity_isWeakAntisymEnder_neg' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.sanity_isQuietEnderSet_aff' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.sanity_isQuietEnderSet_neg' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.sanity_hasGapMask_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.Sanity.sanity_hasGapMask_neg' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.sanity_lowMask_aff' does not depend on any axioms
+'SylverCoinage.Sanity.sanity_lowMask_neg' does not depend on any axioms
+'SylverCoinage.Sanity.sanity_polyDoubleFuel_aff' depends on axioms: [propext]
+'SylverCoinage.Sanity.sanity_polyDoubleFuel_neg' depends on axioms: [propext]
+'SylverCoinage.Sanity.sanity_stepGapsAt_aff' depends on axioms: [propext]
+'SylverCoinage.Sanity.sanity_stepGapsAt_neg' depends on axioms: [propext]
+'SylverCoinage.Sanity.sanity_ordinarySet_aff' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.sanity_ordinarySet_neg' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.sanity_quietEnderQSet_aff' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.sanity_quietEnderQSet_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.Sanity.sanity_blokFamilySet_aff' depends on axioms: [propext, Quot.sound]
+'SylverCoinage.Sanity.sanity_blokFamilySet_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.Sanity.sanity_not_isP_H14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.Sanity.sanity_not_isN_H12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.Sanity.sanity_not_isP_Q5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.Sanity.sanity_not_isN_blok31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.Sanity.sanity_not_isP_H20_add7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.Sanity.sanity_not_isP_H22_add5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.Sanity.sanity_not_isN_H24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.Sanity.sanity_not_isP_kunz4_20_7_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.Sanity.sanity_not_isN_kunz4_14_7_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.Sanity.sanity_not_isP_H26_add5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.Sanity.sanity_not_isN_H28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.Sanity.sanity_not_isN_H30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.Sanity.sanity_not_isP_5_41_add43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SylverCoinage.Sanity.sanity_not_isP_5_42_add44' depends on axioms: [propext, Classical.choice, Quot.sound]
