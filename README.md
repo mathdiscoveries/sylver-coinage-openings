@@ -24,6 +24,13 @@ Three barrier groups remain outside Lean 4 — short `gcd = 2` quiet-end P-posit
 lake build
 ```
 
+## Prior Work and Antecedents
+
+- **Richard K. Guy**, *"Twenty Questions Concerning Conway's Sylver Coinage"* (`doi:10.1080/00029890.1976.11994197`) — Foundational problem paper introducing Conway's 1976 Sylver Coinage game.
+- **Rachel Eaton, Kurt Herzinger, Ian Pierce, and Jeremy Thompson**, *"Numerical Semigroups and the Game of Sylver Coinage"* (`doi:10.1080/00029890.2020.1785254`) — Amer. Math. Monthly 127(8) (2020), 706-715. Numerical-semigroup formulation of Sylver Coinage and algebraic proof of the Quiet End Theorem.
+- **Rachel Eaton and Kurt Herzinger**, *"A Further Investigation of Positions in Sylver Coinage for Which Four Has Been Chosen"* (`doi:10.5281/zenodo.7859047`) — Integers 23 (2023), Article #G2. Introduced shifted mod-4 Kunz coordinates, proved slices k_2 in {1, 2} (Propositions 10-11), stated slice k_2 = 3 with its (3, 3, 2) -> 7 exception on p. 16 without proof, and left higher slices open.
+- **Boyers, Burton, Rushall, Warner, and Zurick**, *"On Winning Strategies in Sylver Coinage When 4 Has Been Chosen"* (`doi:10.5281/zenodo.13909213`) — Integers 24 (2024), Article #G2. Restated Eaton and Herzinger (2023) Propositions 10-11 on slices c <= 3 in Proposition 8(1)-(4) without new proofs and stated Proposition 8(5) omitting the x = 13 ((3, 3, 2)) exception repaired here.
+
 ## Provenance and Review Status
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof. Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline.
