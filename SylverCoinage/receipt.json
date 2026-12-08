@@ -1,6 +1,5 @@
 {
   "status": "PASS",
-  "mode": "comment_only_certified",
   "verify_file": "SylverCoinage/Verify.lean",
   "print_axioms_statements": 731,
   "kernel_bound": true,
@@ -20,35 +19,31 @@
       "different": 0,
       "unformalized": 3
     },
-    "g11_summary": "36 of 39 claims exact in Lean",
-    "auditors_count": 1,
     "errors": [],
     "unformalized_claims": [
       {
         "claim_id": "E2",
         "fidelity": "unformalized",
         "outside_lean_class": "external_literature_not_in_mathlib",
-        "outside_lean_barrier": "The short gcd = 2 reductions use the Quiet End Theorem (Berlekamp–Conway–Guy, Hutchings/Sicherman, and Eaton–Herzinger–Pierce–Thompson 2020) and Sicherman/Blok base positions. The 187-state, 2,252-edge F = 43 bound is confined to the short subset. K depends on {8,10,22} and its 38 → 47 child has F = 75."
+        "outside_lean_barrier": "The gcd-2 positions 2Q_6, 2Q_7, {8, 14}, {12, 14, 16}, {10, 14, 16, 18} and {10, 16, 24} have infinite gap sets; their P-position proofs reduce infinitely many odd moves to finitely many obligations through the Quiet End Theorem (Berlekamp–Conway–Guy, Sicherman 2002; Eaton–Herzinger–Pierce–Thompson, Amer. Math. Monthly 127(8), 2020) and on classical gcd-2 P-positions ({4, 6}, {8, 10, 12, 14}, {8, 10, 22}), none of which is formalized in Mathlib or in this library. The finite reductions are certified in the companion verification archive (https://mathdiscoveries.org/results/sylver-coinage-openings) and documented in BARRIERS.md."
       },
       {
         "claim_id": "E3",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "The remaining 78 of 80 coprime rows share a 204,322-state computation with other tables. The published grid has 103 pairs and the extended grid 105 pairs through F = 233. The two compared rows are C13 and C14."
+        "outside_lean_barrier": "The remaining 78 coprime {p, q} winning-reply entries (and the wider published grids) are finite-state computations certified in exact integer arithmetic in the companion verification archive (https://mathdiscoveries.org/results/sylver-coinage-openings); certifying the whole grid by kernel reduction without native_decide exceeds practical budgets (BARRIERS.md)."
       },
       {
         "claim_id": "E4",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "The shared run covers odd q ≤ 15 and even r ≤ 58. The archival extensions reach 5,270,225 states at {16,19} and 1,535,952 at {16,17,90}. The general opening remains open."
+        "outside_lean_barrier": "The opening-16 subgame tables involve hundreds of thousands to millions of game states (204,322 shared states in the companion verification archive, up to 5,270,225 in extended runs), orders of magnitude beyond kernel reduction scale (BARRIERS.md)."
       }
     ]
   },
   "target": "SylverCoinage",
   "spec_file": "Challenge.lean",
-  "blind_spec_file": null,
   "sanity_file": "SylverCoinage/Sanity.lean",
-  "source_doc": "/Users/tyler/repos/mathdisc/.wts/mcl-pod-scrub-5/findings/sylver-coinage-openings/lean/sources/claims.md",
   "source_files": 63,
   "sources_sha256": "2eb9439c90b5d540800a02b4e9ab29906aff9b757dbf9e37d41a83032d7807f8",
   "per_file_sha256": {
@@ -2337,11 +2332,8 @@
     "lakefile.toml": "a9a4f3407a693e82b507258e6901e71bee498c33812aa94c8796f65e8b332d82"
   },
   "allow_native_decide": false,
-  "fidelity_mode": true,
-  "fidelity_graded": true,
   "audit": {
-    "ok": true,
-    "file": "audit.md"
+    "ok": true
   },
   "sanity": {
     "ok": true,
@@ -2425,7 +2417,6 @@
     "negative_tests": 33,
     "errors": []
   },
-  "blind_spec": null,
   "declarations_verified": 731,
   "axioms_stdout_sha256": "e2d643deb94e384fdd2738dd3cea81e17e24e40965d952a2d51eda9327a9b744",
   "kernel_audit": {
@@ -3204,8 +3195,7 @@
     ],
     "custom_definition_count": 37,
     "spec_comparator_checked": 60,
-    "spec_mismatches": [],
-    "stderr_tail": ""
+    "spec_mismatches": []
   },
   "kernel_fidelity": {
     "ok": true,
@@ -4325,20 +4315,6 @@
         "name": "SylverCoinage.Sanity.sanity_hasFrobenius_neg",
         "statement": "¬SylverCoinage.HasFrobenius {n : ℕ | n = 0 ∨ n = 2 ∨ 4 ≤ n} 2"
       }
-    ],
-    "bridges": [],
-    "packet_sha256": "814c4b5027ad22ac7250a827641a307e6db197b1f43ba24869ed99e8544fdf73"
-  },
-  "fidelity_evidence_sha256": "6909b15a80162f78cc6d7ef645a0832076b80d482ddf63b3eb58708871b30536",
-  "comment_only_certified_from": {
-    "base_mode": "full_kernel_build",
-    "base_sources_sha256": "b15568fc597c618ec32d4b1bbd8a081a4529d6ff0bf411be86bb2d978b7a12b5",
-    "prev_sources_sha256": "b15568fc597c618ec32d4b1bbd8a081a4529d6ff0bf411be86bb2d978b7a12b5",
-    "base_git_ref": null,
-    "changed_files": [
-      "SylverCoinage/EnderAndFilter.lean",
-      "SylverCoinage/KunzSevenSlices.lean",
-      "SylverCoinage/OrdinaryAndBlok.lean"
     ]
   }
 }
