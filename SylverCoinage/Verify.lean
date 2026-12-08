@@ -10,11 +10,13 @@ public import SylverCoinage
 /-!
 # Kernel Type and Axiom Verification Audit for `SylverCoinage`
 
-Verifies via `#check` and `#print axioms` that **100%** (731 of 731) of public
-structures, definitions, inductives, instances, theorems, and sanity witnesses across
-all 61 implementation and audit modules of `SylverCoinage` compile cleanly and depend
-ONLY on Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`)
-— never `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
+Verifies via `#check` and `#print axioms` that the 731 explicitly audited named
+declarations (structures, definitions, inductives, instances, theorems, and sanity
+witnesses) listed across all 61 implementation and audit modules of `SylverCoinage`
+compile cleanly and depend ONLY on Lean 4's three standard axioms (`propext`,
+`Classical.choice`, `Quot.sound`) — never `sorryAx`, `Lean.ofReduceBool`,
+`Lean.trustCompiler`, or any custom axiom (compiler-generated projections and
+constructors are not separately enumerated).
 
 Generated and checked by AI systems.
 -/

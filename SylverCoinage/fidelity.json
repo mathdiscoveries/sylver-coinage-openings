@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "target": "SylverCoinage",
-  "sources_sha256": "2eb9439c90b5d540800a02b4e9ab29906aff9b757dbf9e37d41a83032d7807f8",
+  "sources_sha256": "d744c794647c427e6a8b0589e00eb05a1f61a32c0bcdcf373b920c19af45c336",
   "claims": [
     {
       "id": "claim-a1",
@@ -432,5 +432,6 @@
   ],
   "external_hypotheses": [],
   "open_problems": [],
-  "footgun_signoffs": []
+  "footgun_signoffs": [],
+  "shipped_source_files": 63
 }

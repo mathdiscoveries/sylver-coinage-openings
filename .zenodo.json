@@ -5,8 +5,8 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Sylver Coinage: Closed-Form Mod-4 Kunz Slices k_2 in {0..6}, Boyers Prop. 8(5) Repair, and Non-Monotone H_{12}..H_{30} Crossover",
-  "description": "Pure-kernel Lean 4 formalization (sylver-coinage-openings; with Mathlib, zero sorry, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/sylver-coinage-openings",
+  "title": "Sylver Coinage: Closed-Form Mod-4 Kunz Slices k_2 in {0..6}, Boyers Prop. 8(5) Repair, and Non-Monotone Even-Indexed H_{12}..H_{30} Crossover",
+  "description": "Pure-kernel Lean 4 formalization (sylver-coinage-openings; with Mathlib; zero sorry, zero native_decide, and standard axioms only in Solution.lean and the audited SylverCoinage library, while Challenge.lean intentionally holds the 36 Palomar Comparator specification sorry placeholders). Covers even-indexed ordinary semigroups H_{2k} (1 <= k <= 15). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/sylver-coinage-openings",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",

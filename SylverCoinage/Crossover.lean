@@ -10,7 +10,7 @@ public import SylverCoinage.OrdinaryAndBlok
 import Mathlib.Tactic
 
 /-!
-# Complete `H_{12}..H_{22}` Crossover, `2 Q_8 → 5`, and Conway `{16, 24}` Finite Refutation
+# Complete Even-Indexed `H_{12}..H_{22}` Crossover, `2 Q_8 → 5`, and Explicit Reply `11` on `⟨10, 14, 16, 24⟩`
 
 Extends `SylverCoinage.OrdinaryAndBlok` with pure-kernel bitmask strategy certifications
 (checked in small chunks via `isP_of_bitmaskCert`, zero `sorry`, zero `native_decide`):
@@ -18,7 +18,7 @@ Extends `SylverCoinage.OrdinaryAndBlok` with pure-kernel bitmask strategy certif
 2. Re-stabilization `H_{16} ∈ P` (`isP_H16`) and `H_{18} ∈ P` (`isP_H18`),
 3. Second crossover flips `H_{20} ∈ N` via `5` (`isN_H20`) and `H_{22} ∈ N` via `7` (`isN_H22`),
 4. Exact `gcd = 1` witness `2 Q_8 ∪ {5} = ⟨5, 16, 18, 20, 22, 24, 26, 28⟩ ∈ P` (`isP_twoQ8Add5`),
-5. Conway `{16, 24}` dyadic-mate refutation `⟨10, 11, 14, 16, 24⟩ ∈ P` (`isP_conwayRefute`).
+5. Explicit winning reply `11` on `⟨10, 14, 16, 24⟩`: `⟨10, 11, 14, 16, 24⟩ ∈ P` (`isP_conwayRefute`; note that `⟨10, 16, 24⟩ ∈ P` refuting Conway's `{16, 24}` conjecture lies outside Lean under barrier E2).
 
 Generated and checked by AI systems.
 -/
@@ -517,7 +517,7 @@ theorem isP_H22_add7 : IsPPosition (addMove (ordinarySemigroup 11 (by omega)) 7)
 theorem isN_H22 : IsNPosition (ordinarySemigroup 11 (by omega)) :=
   ⟨7, ⟨by omega, by simp [mem_ordinarySemigroup_iff]⟩, isP_H22_add7⟩
 
-/-! ### Part 3: `2 Q_8 ∪ {5} ∈ P` and Conway `{16, 24}` Finite Refutation `⟨10, 11, 14, 16, 24⟩ ∈ P` -/
+/-! ### Part 3: `2 Q_8 ∪ {5} ∈ P` and Explicit Reply `11` on `⟨10, 14, 16, 24⟩` (`⟨10, 11, 14, 16, 24⟩ ∈ P`) -/
 
 /-- The finite-complement semigroup `2 Q_8 ∪ {5} = ⟨5, 16, 18, 20, 22, 24, 26, 28⟩`. -/
 def twoQ8Add5 : NumSemigroup where
@@ -625,7 +625,7 @@ theorem isP_twoQ8Add5 : IsPPosition twoQ8Add5 := by
   rw [gapMask_twoQ8Add5]
   decide
 
-/-- The finite-complement semigroup `⟨10, 11, 14, 16, 24⟩` refuting Conway's `{16, 24}` dyadic mate. -/
+/-- The finite-complement semigroup `⟨10, 11, 14, 16, 24⟩`, proving the explicit winning reply `11` on `⟨10, 14, 16, 24⟩`. -/
 def conwayRefute : NumSemigroup where
   carrier := {n : ℕ | n = 0 ∨ n = 10 ∨ n = 11 ∨ n = 14 ∨ n = 16 ∨ (20 ≤ n ∧ n ≠ 23 ∧ n ≠ 29)}
   zero_mem' := Or.inl rfl
@@ -784,7 +784,7 @@ private theorem check_certConwayRefute_5 : certConwayRefute_5.all (checkBitmaskC
 private theorem checkBitmaskCert_certConwayRefute : checkBitmaskCert certConwayRefute = true :=
   all_append_of_all _ _ _ check_certConwayRefute_0 (all_append_of_all _ _ _ check_certConwayRefute_1 (all_append_of_all _ _ _ check_certConwayRefute_2 (all_append_of_all _ _ _ check_certConwayRefute_3 (all_append_of_all _ _ _ check_certConwayRefute_4 (check_certConwayRefute_5)))))
 
-/-- `⟨10, 11, 14, 16, 24⟩` is a P-position (pure-kernel verified), refuting Conway's `{16, 24}` dyadic mate. -/
+/-- `⟨10, 11, 14, 16, 24⟩` is a P-position (pure-kernel verified), establishing the explicit winning reply `11` on `⟨10, 14, 16, 24⟩`. -/
 theorem isP_conwayRefute : IsPPosition conwayRefute := by
   apply isP_of_bitmaskCert certConwayRefute checkBitmaskCert_certConwayRefute
   rw [gapMask_conwayRefute]

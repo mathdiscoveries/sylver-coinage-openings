@@ -4,17 +4,17 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "40755415d664259d3942668390db9a36c9c3ca58715f2845dcb92e3bf20b4bc1",
+      "source_sha256": "feb761aa15d0ace7aa347e3dbb121db0123b59346532ac9df65d9c3bd8b46f9e",
       "source_lines": 50,
-      "reader_sha256": "2629bb6ddddae6ae5a2402509857124ba48f0c889b66abb4f9280c91b32f1157",
+      "reader_sha256": "78d691816b8a2ed9e5371baffc9173fc860ac6a1c286fbfc497bbc0a43d3b747",
       "reader_lines": 60,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "9b1b8dbb7c847b4d3d2d6a1d39152223d1f56c167923af58563266604ff7f69a",
+      "source_sha256": "43d27f35e825512f42baa0014b47f85ef0891ca9ccaf07a972719578b0359196",
       "source_lines": 37,
-      "reader_sha256": "cb1c9094d9073e7a7e5d74e6baa4deb4ee263a13ab7bc033135e444abee87721",
+      "reader_sha256": "32e3f893b4c85fd0f3bd3267ecfd20e738c923aed6755fd82556b0658e66bb94",
       "reader_lines": 39,
       "summary": "reader checksum note added"
     },
@@ -30,15 +30,15 @@
       "path": "SylverCoinage/fidelity.json",
       "source_sha256": "00026ca08dd6fb777834c87993c7db62b425e0b6c1fe3e758c13e4dd9a17ed1a",
       "source_lines": 496,
-      "reader_sha256": "291c5d29ffa81aaf36e9e849b2a8d20b1b7b057d13b1ce85bca29a987ab512e9",
-      "reader_lines": 436,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "268c179bf91ae0d027cebcb02c0274479712d19e81163503903e9e0db3101b4a",
+      "reader_lines": 437,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "SylverCoinage/receipt.json",
-      "source_sha256": "d0c43a82f0cbc5fe8e52692ccf5e1d11e627ff025c2f4253f8ceca0e2ab75757",
-      "source_lines": 4346,
-      "reader_sha256": "433b3394f7f71a2a4b9e0458c79ba00f14a04baaad45f8070606c00b5d7f214c",
+      "source_sha256": "39408e433361cb769f97aaa75bea453009923f759c008cef3f23d03dda083d81",
+      "source_lines": 4343,
+      "reader_sha256": "f9239c3f11e60f52a24f50ce3e0f40f7f0898616f2a39ad7e05467fc8744a33f",
       "reader_lines": 4320,
       "summary": "standalone reader metadata export"
     }
