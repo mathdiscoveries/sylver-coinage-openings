@@ -385,9 +385,10 @@ theorem blokFamily_gcd_one_and_isP (a b : ℕ) (hb : 1 ≤ b) (hba : b < a) :
     Nat.gcd (4 * a + 1) (4 * a + 3) = 1 ∧ IsP (blokFamilySet a b) := by
   sorry
 
-/-- Explicit reply `11` on `⟨10, 14, 16, 24⟩`: `⟨10, 11, 14, 16, 24⟩` is a P-position,
-proving `⟨10, 14, 16, 24⟩` is an N-position (noting `⟨10, 16, 24⟩ ∈ P` refutes Conway's
-`{16, 24}` conjecture while `⟨10, 11, 14, 16, 24⟩ ∈ P` verifies reply `11` on `⟨10, 14, 16, 24⟩`). -/
+/-- Explicit reply `11` on `⟨10, 14, 16, 24⟩`: proves `⟨10, 11, 14, 16, 24⟩ ∈ P` and hence
+`⟨10, 14, 16, 24⟩ ∈ N` (despite the legacy identifier name, this theorem does not prove
+`⟨10, 16, 24⟩ ∈ P` or refute Conway's `{16, 24}` conjecture; `⟨10, 16, 24⟩ ∈ P` lies outside
+Lean under barrier `E2`). -/
 theorem conway_16_24_dyadic_mate_refuted :
     IsP (AddSubmonoid.closure ({10, 11, 14, 16, 24} : Set ℕ) : Set ℕ) ∧
     IsN (AddSubmonoid.closure ({10, 14, 16, 24} : Set ℕ) : Set ℕ) := by

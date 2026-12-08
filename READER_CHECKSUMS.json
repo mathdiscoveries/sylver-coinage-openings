@@ -30,15 +30,15 @@
       "path": "SylverCoinage/fidelity.json",
       "source_sha256": "00026ca08dd6fb777834c87993c7db62b425e0b6c1fe3e758c13e4dd9a17ed1a",
       "source_lines": 496,
-      "reader_sha256": "268c179bf91ae0d027cebcb02c0274479712d19e81163503903e9e0db3101b4a",
+      "reader_sha256": "cac068ee9167a259db72f54289ccd155495e919f77786f0f1addf6090aabdccb",
       "reader_lines": 437,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "SylverCoinage/receipt.json",
-      "source_sha256": "39408e433361cb769f97aaa75bea453009923f759c008cef3f23d03dda083d81",
-      "source_lines": 4343,
-      "reader_sha256": "f9239c3f11e60f52a24f50ce3e0f40f7f0898616f2a39ad7e05467fc8744a33f",
+      "source_sha256": "89aa983305824ac944f0235d42932699c21ffcf551f3ca1bad6858e6d8225aa2",
+      "source_lines": 4344,
+      "reader_sha256": "7b4ddbbd00283c6f3bbe445e97233e7fb9e63577fcb9c21fe181437063616ba2",
       "reader_lines": 4320,
       "summary": "standalone reader metadata export"
     }

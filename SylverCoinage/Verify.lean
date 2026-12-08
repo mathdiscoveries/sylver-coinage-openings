@@ -874,7 +874,7 @@ Generated and checked by AI systems.
 #check @SylverCoinage.Sanity.sanity_not_isP_5_41_add43
 #check @SylverCoinage.Sanity.sanity_not_isP_5_42_add44
 
--- Exhaustive axiom audit for all public declarations
+-- Axiom audit for the 731 explicitly audited named declarations (excluding compiler-generated projections and constructors)
 
 #print axioms SylverCoinage.IsNumSemigroup
 #print axioms SylverCoinage.playMove

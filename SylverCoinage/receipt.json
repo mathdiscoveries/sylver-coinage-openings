@@ -45,7 +45,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "SylverCoinage/Sanity.lean",
   "source_files": 63,
-  "sources_sha256": "d744c794647c427e6a8b0589e00eb05a1f61a32c0bcdcf373b920c19af45c336",
+  "sources_sha256": "0e2834b0b1f4d7f7aba3440727b1b89e62282c78a93efab8fc79ee03cef16ae6",
   "per_file_sha256": {
     "SylverCoinage.lean": "3309fb2dd44ba957ed5614e0c61b7e90cfa3003b03a51ed2c5db6ccfce9c2042",
     "SylverCoinage/Basic.lean": "595987d254ff69c3bcf0370763b87a6f60d6df99d182cef1a56b18c49910cb56",
@@ -59,7 +59,7 @@
     "SylverCoinage/CrossoverUniq22D.lean": "d00aef3dcf259bdf802599b16b67747b9bdf7ad8b67d338ee9d17ffb2e59fef2",
     "SylverCoinage/Defs.lean": "b12ba7c2ecac061cfafa86bcbcff928661ad375ab006d51b4e4a812b2b29100b",
     "SylverCoinage/EnderAndFilter.lean": "182840f52f14264e4a0ad4b640ddaf7b1b60066354fcacc11d3f7ade0b91cabe",
-    "SylverCoinage/Export.lean": "221291cf64d6daf5932aec34ae849ed750715c927c11f19a60b4e04b900e00c2",
+    "SylverCoinage/Export.lean": "3a6b594fe212bebebdd2109c47158b87d322d9e7ea32ae6839925c6c7f6d4c53",
     "SylverCoinage/KunzCone.lean": "3bec5dbdab23170fcfb82b4bf3b8b53e10bcdeddb399fa69107070695fdebe09",
     "SylverCoinage/KunzSevenSlices.lean": "39cd02c069ea6a814ee0b3554d93154ff3cce5d6d89fad9b1b8e3160323ddeb9",
     "SylverCoinage/KunzSlice7.lean": "7304ff63f2e3710276f4c84d3a06499556c348d80cdf80b1f9ac96907dbc28af",
@@ -109,10 +109,10 @@
     "SylverCoinage/Pair5S8.lean": "eeb41ba00e4184f8e5609302cb9c52d9c35ccf0e707463bb5bc3b4e5755bf903",
     "SylverCoinage/Pair5S9.lean": "839f55502e07f5f1ed3917930f6bf8b3fcf7df9e186bd147c87585ba27051126",
     "SylverCoinage/Sanity.lean": "545a22d3aa74d74114c41865217f4658dba4cdd99def618b8aced13dee9db66a",
-    "SylverCoinage/Verify.lean": "383165d15f8e4a80021099bc8a57f311034f0441d025fa4a55aaf4259f572430"
+    "SylverCoinage/Verify.lean": "bcf0a2feba9b8a17436106100cc9dd5e35d999081de87af7be2bd81fc90c9ef1"
   },
   "inputs_sha256": {
-    "SylverCoinage/Verify.lean": "383165d15f8e4a80021099bc8a57f311034f0441d025fa4a55aaf4259f572430",
+    "SylverCoinage/Verify.lean": "bcf0a2feba9b8a17436106100cc9dd5e35d999081de87af7be2bd81fc90c9ef1",
     "SylverCoinage.lean": "3309fb2dd44ba957ed5614e0c61b7e90cfa3003b03a51ed2c5db6ccfce9c2042",
     "SylverCoinage/Basic.lean": "595987d254ff69c3bcf0370763b87a6f60d6df99d182cef1a56b18c49910cb56",
     "SylverCoinage/CertTree.lean": "e6a25c03d447d1d0ecfa937cce0adddb0a01a0b5617864a23994a1c0049d13f9",
@@ -125,7 +125,7 @@
     "SylverCoinage/CrossoverUniq22D.lean": "d00aef3dcf259bdf802599b16b67747b9bdf7ad8b67d338ee9d17ffb2e59fef2",
     "SylverCoinage/Defs.lean": "b12ba7c2ecac061cfafa86bcbcff928661ad375ab006d51b4e4a812b2b29100b",
     "SylverCoinage/EnderAndFilter.lean": "182840f52f14264e4a0ad4b640ddaf7b1b60066354fcacc11d3f7ade0b91cabe",
-    "SylverCoinage/Export.lean": "221291cf64d6daf5932aec34ae849ed750715c927c11f19a60b4e04b900e00c2",
+    "SylverCoinage/Export.lean": "3a6b594fe212bebebdd2109c47158b87d322d9e7ea32ae6839925c6c7f6d4c53",
     "SylverCoinage/KunzCone.lean": "3bec5dbdab23170fcfb82b4bf3b8b53e10bcdeddb399fa69107070695fdebe09",
     "SylverCoinage/KunzSevenSlices.lean": "39cd02c069ea6a814ee0b3554d93154ff3cce5d6d89fad9b1b8e3160323ddeb9",
     "SylverCoinage/KunzSlice7.lean": "7304ff63f2e3710276f4c84d3a06499556c348d80cdf80b1f9ac96907dbc28af",

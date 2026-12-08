@@ -171,7 +171,7 @@ alignment:
     - name: "blokFamily_gcd_one_and_isP"
       informal: "All-`(a, b)` two-parameter `gcd = 1` Blok family (`1 ≤ b < a`): `M_{a, b} = ⟨8, 12, 4a + 1, 4a + 3, 8b + 2, 8b + 6⟩ ∈ P`."
     - name: "conway_16_24_dyadic_mate_refuted"
-      informal: "Explicit reply `11` on `⟨10, 14, 16, 24⟩`: `⟨10, 11, 14, 16, 24⟩ ∈ P` and `⟨10, 14, 16, 24⟩ ∈ N` (noting `⟨10, 16, 24⟩ ∈ P` refutes Conway's `{16, 24}` conjecture while `⟨10, 11, 14, 16, 24⟩ ∈ P` verifies reply `11` on `⟨10, 14, 16, 24⟩`)."
+      informal: "Explicit reply `11` on `⟨10, 14, 16, 24⟩`: proves `⟨10, 11, 14, 16, 24⟩ ∈ P` and `⟨10, 14, 16, 24⟩ ∈ N` (legacy identifier name; does not prove `⟨10, 16, 24⟩ ∈ P`, which lies outside Lean under barrier E2)."
     - name: "winning_moves_5_41"
       informal: "Exact winning-move set of `⟨5, 41⟩`: `⟨5, 41⟩ ∈ N` with exact legal winning moves `{39, 42}` (`W(5, 41) = {39, 42}`)."
     - name: "winning_moves_5_42"
