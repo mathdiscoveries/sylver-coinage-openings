@@ -68,6 +68,15 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Integers 24 (2024), Article #G2. Restated Eaton and Herzinger (2023) Propositions 10-11 on slices c <= 3 in Proposition 8(1)-(4) without new proofs and stated Proposition 8(5) omitting the x = 13 ((3, 3, 2)) exception repaired here."
+  - title: "Theory and practice of sylver coinage"
+    authors:
+      - "George Sicherman"
+    id: "doi:10.5281/zenodo.7590153"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.7590153"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Integers 2 (2002), Paper G2. Develops the Strong and Weak Antisymmetry Principles for enders, discusses the Quiet End Theorem for gcd = 2 positions, and studies the enclosure function E(S)."
 
 related_formalizations: []
 
@@ -82,14 +91,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean) and Palomar Comparator; individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, Verify.lean) and packaged for Palomar Comparator comparison; individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine and cloud build worker"
-      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) and Palomar Comparator performed mechanical proof checking. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "All 36 compared theorems formalize the algebraic Kunz-4 seven-slice classification, slice-7 period-6 shift counterexample ((14, 7, 17) in P vs (20, 7, 23) in N via 67), Boyers Prop. 8(5) repair, full H_2..H_30 crossover including exact winning-move uniqueness W(H_14) = {5}, W(H_20) = {5}, W(H_22) = {7}, W(H_26) = {12} and P-positions H_24, H_28, H_30, quiet ender family Q_m, 2 Q_8 -> 5 refutation, two-parameter Blok family M_{a,b}, explicit reply 11 on <10, 14, 16, 24>, exact winning-move sets W(5, 41) = {39, 42} and W(5, 42) = {41, 43}, and exact {2, 3}-filter / weak-antisymmetry ender / polynomial-doubling bitmask machinery. Three barrier groups remain outside Lean 4: short gcd = 2 quiet-end P-position reductions (2 Q_6, 2 Q_7, E, F, {10, 14, 16, 18}, K; external_literature_not_in_mathlib via the unformalized Quiet End Theorem of Eaton-Herzinger-Pierce-Thompson 2020 and Sicherman/Blok gcd = 2 P-positions) and two external_compute_scale tables (remaining coprime {p, q} rows beyond {5, 41}/{5, 42} and opening-16 multi-million-state subgames), all certified separately in exact integer Python; weak-antisymmetry ender soundness formalizes the exact sound direction and bit-reversal equivalence (omitting an unsound prose converse)."
@@ -98,7 +107,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked via SylverCoinage/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent mechanical replay in the Palomar submission pipeline is pending submission. An automated statement-fidelity assessment mapped the 36 formal Lean theorem statements against their informal mathematical statements; the pinned SylverCoinage/fidelity.json records the claim-mapping ledger, non-vacuity witness references (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
+  notes: "Checked locally via SylverCoinage/Verify.lean (zero sorry, zero native_decide, and standard axioms only in Solution.lean and the audited library; Challenge.lean holds the 36 intentional Palomar Comparator specification sorry placeholders). Independent Palomar Comparator mechanical replay and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 36 formal Lean theorem statements against their informal mathematical statements; the pinned SylverCoinage/fidelity.json records the claim-mapping ledger, non-vacuity witness references, and domain/quantifier signoffs. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "SylverCoinage"

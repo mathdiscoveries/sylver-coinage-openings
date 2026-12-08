@@ -1,6 +1,6 @@
 # Sylver Coinage: Closed-Form Mod-4 Kunz Slices `k_2 ∈ {0..6}`, Boyers Prop. 8(5) Repair, and Non-Monotone `H_{12}..H_{30}` Crossover
 
-Pure-kernel Lean 4 formalization (with Mathlib, zero `sorry`, zero `native_decide`, standard axioms only) packaged for the Palomar Registry.
+Pure-kernel Lean 4 formalization (with Mathlib; zero `sorry` in `Solution.lean` and the audited `SylverCoinage` library, zero `native_decide`, standard axioms only; `Challenge.lean` intentionally holds the 36 Palomar Comparator specification `sorry` placeholders) packaged for the Palomar Registry.
 
 - **Author / Maintainer:** Tyler B. Hughes
 - **Companion page:** https://mathdiscoveries.org/results/sylver-coinage-openings
@@ -30,6 +30,7 @@ lake build
 - **Rachel Eaton, Kurt Herzinger, Ian Pierce, and Jeremy Thompson**, *"Numerical Semigroups and the Game of Sylver Coinage"* (`doi:10.1080/00029890.2020.1785254`) — Amer. Math. Monthly 127(8) (2020), 706-715. Numerical-semigroup formulation of Sylver Coinage and algebraic proof of the Quiet End Theorem.
 - **Rachel Eaton and Kurt Herzinger**, *"A Further Investigation of Positions in Sylver Coinage for Which Four Has Been Chosen"* (`doi:10.5281/zenodo.7859047`) — Integers 23 (2023), Article #G2. Introduced shifted mod-4 Kunz coordinates, proved slices k_2 in {1, 2} (Propositions 10-11), stated slice k_2 = 3 with its (3, 3, 2) -> 7 exception on p. 16 without proof, and left higher slices open.
 - **Boyers, Burton, Rushall, Warner, and Zurick**, *"On Winning Strategies in Sylver Coinage When 4 Has Been Chosen"* (`doi:10.5281/zenodo.13909213`) — Integers 24 (2024), Article #G2. Restated Eaton and Herzinger (2023) Propositions 10-11 on slices c <= 3 in Proposition 8(1)-(4) without new proofs and stated Proposition 8(5) omitting the x = 13 ((3, 3, 2)) exception repaired here.
+- **George Sicherman**, *"Theory and practice of sylver coinage"* (`doi:10.5281/zenodo.7590153`) — Integers 2 (2002), Paper G2. Develops the Strong and Weak Antisymmetry Principles for enders, discusses the Quiet End Theorem for gcd = 2 positions, and studies the enclosure function E(S).
 
 ## Provenance and Review Status
 
