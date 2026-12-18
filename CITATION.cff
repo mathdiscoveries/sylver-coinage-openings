@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "Sylver Coinage: Closed-Form Mod-4 Kunz Slices k_2 in {0..6}, Boyers Prop. 8(5) Repair, and Non-Monotone H_{12}..H_{30} Crossover"
+title: "Mod-4 Kunz Slices, Boyers Proposition 8(5) Repair, and Crossover in Conway's Sylver Coinage"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

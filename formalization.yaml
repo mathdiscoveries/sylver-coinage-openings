@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Sylver Coinage: Closed-Form Mod-4 Kunz Slices k_2 in {0..6}, Boyers Prop. 8(5) Repair, and Non-Monotone H_{12}..H_{30} Crossover"
+  name: "Mod-4 Kunz Slices, Boyers Proposition 8(5) Repair, and Crossover in Conway's Sylver Coinage"
   description: "In Conway's Sylver Coinage game (1976), players alternately name positive integers outside the additive submonoid of prior moves, and naming 1 loses. Across 36 compared pure-kernel theorems, we prove: (1) an exact P-position classification across mod-4 Kunz slices c in {0..6} via (+6, 0, +6) shift invariance and period-6 bijections on c in {5, 6}, plus the slice-7 counterexample (14, 7, 17) in P vs (20, 7, 23) in N via 67; (2) a repair to Boyers et al. (2024) Prop. 8(5) (<4, 11, 13, 14> in N with replies {5, 7}; <4, 8s+3, 8s+5, 14> in P for s >= 2); (3) the even-indexed ordinary crossover H_{2k} (1 <= k <= 15: H_2..H_12 even, H_16, H_18, H_24, H_28, H_30 in P; H_14, H_20, H_22, H_26 in N with unique winning moves), quiet enders Q_m, 2 Q_8 in N, Blok M_{a,b} in P, <10, 11, 14, 16, 24> in P, W(5, 41), W(5, 42); and (4) exact {2, 3}-filtering, weak-antisymmetry ender soundness, and polynomial-doubling closure. https://mathdiscoveries.org/results/sylver-coinage-openings"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["91A46", "20M14"]
 
 sources:
-  - title: "Sylver Coinage: Closed-Form Mod-4 Kunz Slices k_2 in {0..6}, Boyers Prop. 8(5) Repair, and Non-Monotone H_{12}..H_{30} Crossover"
+  - title: "Mod-4 Kunz Slices, Boyers Proposition 8(5) Repair, and Crossover in Conway's Sylver Coinage"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24756933"
@@ -67,7 +67,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.13909213"
     relationship: background
     author_endorsement: not-contacted
-    note: "Integers 24 (2024), Article #G2. Restated Eaton and Herzinger (2023) Propositions 10-11 on slices c <= 3 in Proposition 8(1)-(4) without new proofs and stated Proposition 8(5) omitting the x = 13 ((3, 3, 2)) exception repaired here."
+    note: "Integers 24 (2024), Article #G2. Restated Eaton and Herzinger (2023) Propositions 10-11 on slices c <= 3 in Proposition 8(1)-(4) without new proofs and stated Proposition 8(5) omitting both the x = 13 ((3, 3, 2)) and x = 5 (<3, 4, 5, 14> in N) exceptions repaired here. Gaudin and facebookresearch/atlas-lean formalized H_2, H_4 and noted Boyers's x = 13 exception in Lean 4."
   - title: "Theory and practice of sylver coinage"
     authors:
       - "George Sicherman"
@@ -77,8 +77,66 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Integers 2 (2002), Paper G2. Develops the Strong and Weak Antisymmetry Principles for enders, discusses the Quiet End Theorem for gcd = 2 positions, and studies the enclosure function E(S)."
+  - title: "Winning Ways for Your Mathematical Plays, Vol. 3"
+    authors:
+      - "E. R. Berlekamp"
+      - "J. H. Conway"
+      - "R. K. Guy"
+    id: "https://zbmath.org/?q=an:1083.00003"
+    type: book
+    location: "2nd ed., A K Peters, Natick, MA (2003), Zbl 1083.00003"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Historical background on Conway's game, 3-smooth composite openings, Hutchings's theorem / Quiet End Theorem attribution, and Conway's {16, 24} conjecture (book body offline/uninspected directly; consulted via zbMATH Open record Zbl 1083.00003 and cross-referenced via Sicherman 2002 and sicherman.net/sylver/)."
+  - title: "Construction of an endgame rulebook for sylver coinage using trees of numerical semigroups"
+    authors:
+      - "M. Bras-Amorós"
+      - "G. Moskowitz"
+      - "V. Ponomarenko"
+    id: "https://doi.org/10.1080/00927872.2025.2456089"
+    type: paper
+    location: "Comm. Algebra 53 (2025), 4053-4062"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Prior-work positioning of tree-based numerical-semigroup endgame rulebooks (Crossref DOI metadata and abstract verified; paywalled publisher body not read directly, article-level prior-work citation only)."
+  - title: "sylver-coinage"
+    authors:
+      - "R. Cilibrasi"
+    id: "https://github.com/rudi-cilibrasi/sylver-coinage"
+    type: other
+    location: "GitHub repository (commit f1a77d40, 2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Certified even-reply table and campaign certificates for opening 16 inspected in full at commit f1a77d40."
+  - title: "A248380 -- Sylver Coinage: oracle-validated spec + kernel-certified base content (Lean 4)"
+    authors:
+      - "F. Gaudin"
+    id: "https://doi.org/10.5281/zenodo.24244923"
+    type: other
+    location: "Zenodo (2026), https://doi.org/10.5281/zenodo.24244923"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Prior Lean 4 base formalization reference (Zenodo record API metadata verified; A248380(1..3), H_2, H_4). Gaudin and facebookresearch/atlas-lean formalized H_2, H_4 and noted Boyers's x = 13 exception in Lean 4."
+  - title: "atlas-lean (WantedExt/Combinatorics/SylverCoinageFourWanted.lean)"
+    authors:
+      - "facebookresearch"
+    id: "https://github.com/facebookresearch/atlas-lean"
+    type: other
+    location: "GitHub repository (2026), https://github.com/facebookresearch/atlas-lean"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Source file WantedExt/Combinatorics/SylverCoinageFourWanted.lean inspected in full: six Lean 4 theorem_wanted declarations for Boyers et al. (2024) noting the x = 13 counterexample <4, 11, 13, 14> via move 5. Gaudin and facebookresearch/atlas-lean formalized H_2, H_4 and noted Boyers's x = 13 exception in Lean 4."
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.24244923"
+    relationship: independent
+    note: "Independent Lean 4 base formalization by F. Gaudin (2026) covering A248380(1..3) and H_2, H_4 (Zenodo record metadata verified). Gaudin and facebookresearch/atlas-lean formalized H_2, H_4 and noted Boyers's x = 13 exception in Lean 4; this package independently proves all seven mod-4 Kunz slices c in {0..6}, the full Boyers Prop. 8(5) repair for s >= 2 (with exact reply set {5, 7} at x = 13), and H_{2k} through H_{30}."
+  - id: "https://github.com/facebookresearch/atlas-lean"
+    relationship: independent
+    note: "Independent Lean 4 repository (WantedExt/Combinatorics/SylverCoinageFourWanted.lean) stating six theorem_wanted declarations for Boyers et al. (2024) and noting the x = 13 counterexample <4, 11, 13, 14> via move 5. Gaudin and facebookresearch/atlas-lean formalized H_2, H_4 and noted Boyers's x = 13 exception in Lean 4; this package independently proves the repaired Boyers family for all s >= 2, all seven Kunz slices c in {0..6}, and the H_2..H_{30} crossover."
+  - id: "https://github.com/rudi-cilibrasi/sylver-coinage"
+    relationship: other
+    note: "External computational repository (commit f1a77d40, not a Lean 4 formalization) supplying certified opening-16 even-reply tables and campaign witnesses referenced for prior-work context."
 
 status:
   scope: "Pure-kernel Lean 4 formalization using Mathlib (zero sorry, zero native_decide, standard axioms only)."
@@ -91,15 +149,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, Verify.lean) and packaged for Palomar Comparator comparison; individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine and cloud build worker"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
-
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: "All 36 compared theorems formalize the algebraic Kunz-4 seven-slice classification, slice-7 period-6 shift counterexample ((14, 7, 17) in P vs (20, 7, 23) in N via 67), Boyers Prop. 8(5) repair, full even-indexed ordinary-semigroup crossover H_{2k} (1 <= k <= 15) including exact winning-move uniqueness W(H_14) = {5}, W(H_20) = {5}, W(H_22) = {7}, W(H_26) = {12} and P-positions H_2, H_4, ..., H_12, H_16, H_18, H_24, H_28, H_30, quiet ender family Q_m, 2 Q_8 -> 5 refutation, two-parameter Blok family M_{a,b}, explicit reply 11 on <10, 14, 16, 24>, exact winning-move sets W(5, 41) = {39, 42} and W(5, 42) = {41, 43}, and exact {2, 3}-filter / weak-antisymmetry ender / polynomial-doubling bitmask machinery. Three barrier groups remain outside Lean 4: short gcd = 2 quiet-end P-position reductions (2 Q_6, 2 Q_7, E, F, {10, 14, 16, 18}, K; external_literature_not_in_mathlib via the unformalized Quiet End Theorem of Eaton-Herzinger-Pierce-Thompson 2020 and Sicherman/Blok gcd = 2 P-positions) and two external_compute_scale tables (remaining coprime {p, q} rows beyond {5, 41}/{5, 42} and opening-16 multi-million-state subgames), all reported in the companion materials outside Lean; weak-antisymmetry ender soundness formalizes the exact sound direction and bit-reversal equivalence (omitting an unsound prose converse)."
 
@@ -107,7 +164,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked locally via SylverCoinage/Verify.lean (zero sorry, zero native_decide, and standard axioms only in Solution.lean and the audited library; Challenge.lean holds the 36 intentional Palomar Comparator specification sorry placeholders). Independent Palomar Comparator mechanical replay and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 36 formal Lean theorem statements against their informal mathematical statements; the pinned SylverCoinage/fidelity.json records the claim-mapping ledger, non-vacuity witness references, and domain/quantifier signoffs. No human mathematician has yet refereed the proof."
+  notes: "Checked locally via SylverCoinage/Verify.lean (zero sorry, zero native_decide, and standard axioms only in Solution.lean and the audited library; Challenge.lean holds the 36 intentional Palomar Comparator specification sorry placeholders). Independent Palomar Comparator mechanical replay and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 36 formal Lean theorem statements against their informal mathematical statements; the pinned SylverCoinage/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, and domain/quantifier signoffs. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "SylverCoinage"
