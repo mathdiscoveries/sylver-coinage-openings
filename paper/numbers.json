@@ -1,0 +1,580 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "kunz_total_positive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h_crossover_count",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "blok_count_matches_tri",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sg_f17_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "all_7_16_equal",
+      "ok": true
+    },
+    {
+      "detail": "5,2:[3]; 5,3:[2]; 5,4:[11]; 5,6:[19]; 5,7:[8]; 5,8:[7]; 5,9:[31]; 5,11:[4]; 5,12:[33]; 5,13:[37]; 5,14:[18]; 5,16:[18]; 5,17:[18]; 5,18:[14, 16, 17]; 5,19:[6]; 5,21:[69]; 5,22:[23]; 5,23:[22, 26]; 5,24:[71]; 5,26:[23]; 5,27:[29]; 5,28:[29]; 5,29:[27, 28]; 5,31:[9]; 5,32:[103]; 5,33:[12]; 5,34:[101]; 5,36:[109]; 5,37:[13]; 5,38:[39]; 5,39:[38, 41]; 5,41:[39, 42]; 5,42:[41, 43]; 7,2:[3]; 7,3:[2]; 7,4:[13]; 7,5:[8]; 7,6:[16]; 7,8:[5]; 7,9:[19, 24]; 7,10:[12]; 7,11:[24, 34]; 7,12:[10]; 7,13:[4]; 7,15:[16]; 7,16:[6, 15]; 7,17:[50]; 7,18:[38]; 7,19:[9]; 7,20:[92]; 7,22:[61]; 7,23:[55]; 7,24:[9, 11, 26]; 7,25:[47, 83]; 7,26:[24, 58]; 11,2:[3]; 11,3:[2]; 11,4:[5]; 11,5:[4]; 11,6:[26]; 11,7:[24, 34]; 11,8:[23]; 11,9:[13, 30]; 11,10:[24, 28, 47]; 11,12:[49]; 11,13:[9, 19]; 11,14:[93]; 11,15:[102]; 13,2:[3]; 13,3:[2]; 13,4:[7]; 13,5:[37]; 13,6:[23, 28]; 13,7:[4]; 13,8:[25]; 13,9:[11]; 13,10:[28]; 13,11:[9, 19]; 13,12:[59]; 13,14:[155]",
+      "name": "pq_core_winners_all_80",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "blok_a_max",
+      "note": "input_param: upper bound on first Blok parameter a",
+      "raw": "8"
+    },
+    {
+      "key": "frob_all_max",
+      "note": "input_param: exhaustive finite semigroup Frobenius bound",
+      "raw": "17"
+    },
+    {
+      "key": "h_max_k",
+      "note": "input_param: Lean-certified ordinary semigroup bound k <= 15 (H_30)",
+      "raw": "15"
+    },
+    {
+      "key": "kunz_box_max",
+      "note": "input_param: Kunz-4 DP box bound",
+      "raw": "80"
+    },
+    {
+      "key": "kunz_k1_max",
+      "note": "input_param: k1 bound with 100% K_4 closure inside box",
+      "raw": "72"
+    },
+    {
+      "key": "open16_odd_max",
+      "note": "input_param: odd reply cap certified live for opening 16",
+      "raw": "15"
+    },
+    {
+      "key": "shift_dp_hi",
+      "note": "input_param: upper k1 bound for explicit shift-invariance DP check",
+      "raw": "48"
+    },
+    {
+      "key": "shift_dp_lo",
+      "note": "input_param: lower k1 bound for explicit shift-invariance DP check",
+      "raw": "24"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "kunz_slices_table": "0 & 2 & $(1,0)$ & 1 \\\\\n1 & 6 & $k_3=k_1$ ($k_1\\ge 1$) & 72 \\\\\n2 & 10 & $(2s+1,2s+2),\\,(2s+2,2s+1)$ ($s\\ge 0$) & 72 \\\\\n3 & 14 & $(3,1)$;\\ $(2s,2s+1)$ ($s\\ge 1$);\\ $(2s+1,2s)$ ($s\\ge 2$) & 71 \\\\\n4 & 18 & $(2,4)$;\\ $(2s,2s+2)$,\\ $(2s+1,2s-1)$ ($s\\ge 2$) & 70 \\\\\n5 & 22 & 6 base points + tail map $T_5$ ($k_1\\ge 10$, type $(4,2)$) & 69 \\\\\n6 & 26 & 6 base points + tail map $T_6$ ($k_1\\ge 10$, one $6$-cycle) & 69 \\\\",
+    "opening16_even_table": "$16\\to 2\\to 3$ & 1 & \\multicolumn{2}{@{}l}{$\\langle 2,3,16\\rangle$} & 1 & 0 \\\\\n$16\\to 6\\to 7$ & 17 & \\multicolumn{2}{@{}l}{$\\langle 6,7,16\\rangle$} & 27 & 7 \\\\\n$16\\to 10\\to 9$ & 33 & \\multicolumn{2}{@{}l}{$\\langle 9,10,16\\rangle$} & 264 & 37 \\\\\n$16\\to 18\\to 5$ & 29 & \\multicolumn{2}{@{}l}{$\\langle 5,16,18\\rangle$} & 104 & 21 \\\\\n$16\\to 58\\to 11$ & 111 & \\multicolumn{2}{@{}l}{$\\langle 11,16,58\\rangle$} & 23,919 & 366 \\\\",
+    "opening16_odd_table": "3 & 29 & 15 & $\\{2\\}$ & 14 & 0 \\\\\n5 & 59 & 30 & $\\{18\\}$ & 189 & 30 \\\\\n7 & 89 & 45 & $\\{6,15\\}$ & 390 & 52 \\\\\n9 & 119 & 60 & $\\{10\\}$ & 3,030 & 165 \\\\\n11 & 149 & 75 & $\\{57,58\\}$ & 29,571 & 415 \\\\\n13 & 179 & 90 & $\\{137,140\\}$ & 164,070 & 1,024 \\\\\n15 & 209 & 105 & $\\{7\\}$ & 66,708 & 826 \\\\",
+    "ordinary_crossover_table": "$H_{2}^{\\dagger}$ & 1 & $\\mathcal{P}$ & $\\emptyset$ & Adjacent pairing \\\\\n$H_{4}^{\\dagger}$ & 3 & $\\mathcal{P}$ & $\\emptyset$ & Adjacent pairing \\\\\n$H_{6}^{\\dagger}$ & 5 & $\\mathcal{P}$ & $\\emptyset$ & Adjacent pairing \\\\\n$H_{8}^{\\dagger}$ & 7 & $\\mathcal{P}$ & $\\emptyset$ & Adjacent pairing \\\\\n$H_{10}$ & 9 & $\\mathcal{P}$ & $\\emptyset$ & Adjacent pairing \\\\\n$H_{12}$ & 11 & $\\mathcal{P}$ & $\\emptyset$ & Kunz rescue $\\{6,7,9\\}$ \\\\\n$H_{14}$ & 13 & $\\mathcal{N}$ & $\\{5\\}$ & First crossover flip \\\\\n$H_{16}$ & 15 & $\\mathcal{P}$ & $\\emptyset$ & Re-stabilization \\\\\n$H_{18}$ & 17 & $\\mathcal{P}$ & $\\emptyset$ & Re-stabilization \\\\\n$H_{20}$ & 19 & $\\mathcal{N}$ & $\\{5\\}$ & Second crossover flip \\\\\n$H_{22}$ & 21 & $\\mathcal{N}$ & $\\{7\\}$ & Third $\\mathcal{N}$; shift to move $7$ \\\\\n$H_{24}$ & 23 & $\\mathcal{P}$ & $\\emptyset$ & Re-stabilization ($\\mathcal{P}$ recur) \\\\\n$H_{26}$ & 25 & $\\mathcal{N}$ & $\\{12\\}$ & Fourth $\\mathcal{N}$; move $12$ \\\\\n$H_{28}$ & 27 & $\\mathcal{P}$ & $\\emptyset$ & Re-stabilization ($\\mathcal{P}$) \\\\\n$H_{30}$ & 29 & $\\mathcal{P}$ & $\\emptyset$ & Re-stabilization ($\\mathcal{P}$) \\\\"
+  },
+  "values": {
+    "blok_a_max": {
+      "auxiliary": false,
+      "key": "blok_a_max",
+      "note": "input_param: upper bound on first Blok parameter a",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "blok_verified_count": {
+      "auxiliary": false,
+      "key": "blok_verified_count",
+      "note": "Two-parameter Blok M_{a,b} instances 1 <= b < a <= 8 verified",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "boyers_s_checked": {
+      "auxiliary": false,
+      "key": "boyers_s_checked",
+      "note": "Boyers s=1..12 Apery identities verified",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "boyers_x13_rep1": {
+      "auxiliary": false,
+      "key": "boyers_x13_rep1",
+      "note": "Smaller winning move for Boyers s=1 counterexample",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "boyers_x13_rep2": {
+      "auxiliary": false,
+      "key": "boyers_x13_rep2",
+      "note": "Larger winning move for Boyers s=1 counterexample",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "c7_frob_n": {
+      "auxiliary": false,
+      "key": "c7_frob_n",
+      "note": "Frobenius of kunz4(20,7,23) in N",
+      "ratio": null,
+      "raw": "91",
+      "tex": "91",
+      "word": "ninety-one"
+    },
+    "c7_frob_p": {
+      "auxiliary": false,
+      "key": "c7_frob_p",
+      "note": "Frobenius of kunz4(14,7,17) in P",
+      "ratio": null,
+      "raw": "67",
+      "tex": "67",
+      "word": "sixty-seven"
+    },
+    "c7_win": {
+      "auxiliary": false,
+      "key": "c7_win",
+      "note": "Unique winning move of kunz4(20,7,23)",
+      "ratio": null,
+      "raw": "67",
+      "tex": "67",
+      "word": "sixty-seven"
+    },
+    "conway_1014_obs": {
+      "auxiliary": false,
+      "key": "conway_1014_obs",
+      "note": "Short gcd=2 obligations for <10,14,16,18>",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "conway_frob": {
+      "auxiliary": false,
+      "key": "conway_frob",
+      "note": "Frobenius number of <10,11,14,16,24>",
+      "ratio": null,
+      "raw": "29",
+      "tex": "29",
+      "word": "twenty-nine"
+    },
+    "frob_2q8_5": {
+      "auxiliary": false,
+      "key": "frob_2q8_5",
+      "note": "Frobenius of <5, 16..28>",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "frob_5_41": {
+      "auxiliary": false,
+      "key": "frob_5_41",
+      "note": "Frobenius number of <5, 41>",
+      "ratio": null,
+      "raw": "159",
+      "tex": "159",
+      "word": "one hundred fifty-nine"
+    },
+    "frob_5_42": {
+      "auxiliary": false,
+      "key": "frob_5_42",
+      "note": "Frobenius number of <5, 42>",
+      "ratio": null,
+      "raw": "163",
+      "tex": "163",
+      "word": "one hundred sixty-three"
+    },
+    "frob_all_max": {
+      "auxiliary": false,
+      "key": "frob_all_max",
+      "note": "input_param: exhaustive finite semigroup Frobenius bound",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "h12_trap_reply": {
+      "auxiliary": false,
+      "key": "h12_trap_reply",
+      "note": "Unique refutation to H_12 + {4,5}",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "h14_win": {
+      "auxiliary": false,
+      "key": "h14_win",
+      "note": "Unique winning move for H_14",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "h20_win": {
+      "auxiliary": false,
+      "key": "h20_win",
+      "note": "Unique winning move for H_20",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "h22_win": {
+      "auxiliary": false,
+      "key": "h22_win",
+      "note": "Unique winning move for H_22",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "h26_win": {
+      "auxiliary": false,
+      "key": "h26_win",
+      "note": "Unique winning move for H_26",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "h_max_k": {
+      "auxiliary": false,
+      "key": "h_max_k",
+      "note": "input_param: Lean-certified ordinary semigroup bound k <= 15 (H_30)",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "h_n_count": {
+      "auxiliary": false,
+      "key": "h_n_count",
+      "note": "Count of N-positions among H_2..H_30",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "h_p_count": {
+      "auxiliary": false,
+      "key": "h_p_count",
+      "note": "Count of P-positions among H_2..H_30",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "kunz_blocks_checked": {
+      "auxiliary": false,
+      "key": "kunz_blocks_checked",
+      "note": "Period-6 blocks [6q+4, 6q+9] bijections, T_5 (4,2) cycles, & T_6 6-cycle checked",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "kunz_box_max": {
+      "auxiliary": false,
+      "key": "kunz_box_max",
+      "note": "input_param: Kunz-4 DP box bound",
+      "ratio": null,
+      "raw": "80",
+      "tex": "80",
+      "word": "eighty"
+    },
+    "kunz_k1_max": {
+      "auxiliary": false,
+      "key": "kunz_k1_max",
+      "note": "input_param: k1 bound with 100% K_4 closure inside box",
+      "ratio": null,
+      "raw": "72",
+      "tex": "72",
+      "word": "seventy-two"
+    },
+    "kunz_shift_checked": {
+      "auxiliary": false,
+      "key": "kunz_shift_checked",
+      "note": "Shifted Kunz triples checked in DP box",
+      "ratio": null,
+      "raw": "1350",
+      "tex": "1350",
+      "word": "one thousand three hundred fifty"
+    },
+    "kunz_total_states": {
+      "auxiliary": false,
+      "key": "kunz_total_states",
+      "note": "Total Kunz-4 states in k1,k3 <= 80 box",
+      "ratio": null,
+      "raw": "4283",
+      "tex": "4283",
+      "word": "four thousand two hundred eighty-three"
+    },
+    "open16_13_a": {
+      "auxiliary": false,
+      "key": "open16_13_a",
+      "note": "Smaller winning reply to {16, 13}",
+      "ratio": null,
+      "raw": "137",
+      "tex": "137",
+      "word": "one hundred thirty-seven"
+    },
+    "open16_15_frob": {
+      "auxiliary": false,
+      "key": "open16_15_frob",
+      "note": "Frobenius of {16, 15}",
+      "ratio": null,
+      "raw": "209",
+      "tex": "209",
+      "word": "two hundred nine"
+    },
+    "open16_15_states": {
+      "auxiliary": false,
+      "key": "open16_15_states",
+      "note": "Fresh-memo states for {16, 15}",
+      "ratio": null,
+      "raw": "66708",
+      "tex": "66{,}708",
+      "word": "sixty-six thousand seven hundred eight"
+    },
+    "open16_15_win": {
+      "auxiliary": false,
+      "key": "open16_15_win",
+      "note": "Unique winning reply to {16, 15}",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "open16_core_prunes_sum": {
+      "auxiliary": false,
+      "key": "open16_core_prunes_sum",
+      "note": "Sum of ender prunes across q=3..15",
+      "ratio": null,
+      "raw": "2512",
+      "tex": "2512",
+      "word": "two thousand five hundred twelve"
+    },
+    "open16_core_states_sum": {
+      "auxiliary": false,
+      "key": "open16_core_states_sum",
+      "note": "Sum of fresh-memo states across q=3..15",
+      "ratio": null,
+      "raw": "263972",
+      "tex": "263{,}972",
+      "word": "two hundred sixty-three thousand nine hundred seventy-two"
+    },
+    "open16_odd_max": {
+      "auxiliary": false,
+      "key": "open16_odd_max",
+      "note": "input_param: odd reply cap certified live for opening 16",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "plain_7_16_states": {
+      "auxiliary": false,
+      "key": "plain_7_16_states",
+      "note": "Memoized DAG states for {7,16} without pruning",
+      "ratio": null,
+      "raw": "422",
+      "tex": "422",
+      "word": "four hundred twenty-two"
+    },
+    "pq_core_count": {
+      "auxiliary": false,
+      "key": "pq_core_count",
+      "note": "Core coprime {p, q} winning-reply pairs computed live",
+      "ratio": null,
+      "raw": "80",
+      "tex": "80",
+      "word": "eighty"
+    },
+    "pq_core_states": {
+      "auxiliary": false,
+      "key": "pq_core_states",
+      "note": "Fresh BitmaskEngine memo states for the 80 ordered coprime {p, q} pairs",
+      "ratio": null,
+      "raw": "190367",
+      "tex": "190{,}367",
+      "word": "one hundred ninety thousand three hundred sixty-seven"
+    },
+    "pq_core_unordered_count": {
+      "auxiliary": false,
+      "key": "pq_core_unordered_count",
+      "note": "Distinct unordered pairs in core coprime {p, q} table",
+      "ratio": null,
+      "raw": "74",
+      "tex": "74",
+      "word": "seventy-four"
+    },
+    "pq_core_winners_all": {
+      "auxiliary": true,
+      "key": "pq_core_winners_all",
+      "note": "All 80 ordered W(p,q) winning-move lists in core suite",
+      "ratio": null,
+      "raw": "5,2:[3]; 5,3:[2]; 5,4:[11]; 5,6:[19]; 5,7:[8]; 5,8:[7]; 5,9:[31]; 5,11:[4]; 5,12:[33]; 5,13:[37]; 5,14:[18]; 5,16:[18]; 5,17:[18]; 5,18:[14, 16, 17]; 5,19:[6]; 5,21:[69]; 5,22:[23]; 5,23:[22, 26]; 5,24:[71]; 5,26:[23]; 5,27:[29]; 5,28:[29]; 5,29:[27, 28]; 5,31:[9]; 5,32:[103]; 5,33:[12]; 5,34:[101]; 5,36:[109]; 5,37:[13]; 5,38:[39]; 5,39:[38, 41]; 5,41:[39, 42]; 5,42:[41, 43]; 7,2:[3]; 7,3:[2]; 7,4:[13]; 7,5:[8]; 7,6:[16]; 7,8:[5]; 7,9:[19, 24]; 7,10:[12]; 7,11:[24, 34]; 7,12:[10]; 7,13:[4]; 7,15:[16]; 7,16:[6, 15]; 7,17:[50]; 7,18:[38]; 7,19:[9]; 7,20:[92]; 7,22:[61]; 7,23:[55]; 7,24:[9, 11, 26]; 7,25:[47, 83]; 7,26:[24, 58]; 11,2:[3]; 11,3:[2]; 11,4:[5]; 11,5:[4]; 11,6:[26]; 11,7:[24, 34]; 11,8:[23]; 11,9:[13, 30]; 11,10:[24, 28, 47]; 11,12:[49]; 11,13:[9, 19]; 11,14:[93]; 11,15:[102]; 13,2:[3]; 13,3:[2]; 13,4:[7]; 13,5:[37]; 13,6:[23, 28]; 13,7:[4]; 13,8:[25]; 13,9:[11]; 13,10:[28]; 13,11:[9, 19]; 13,12:[59]; 13,14:[155]",
+      "tex": "5,2:[3]; 5,3:[2]; 5,4:[11]; 5,6:[19]; 5,7:[8]; 5,8:[7]; 5,9:[31]; 5,11:[4]; 5,12:[33]; 5,13:[37]; 5,14:[18]; 5,16:[18]; 5,17:[18]; 5,18:[14, 16, 17]; 5,19:[6]; 5,21:[69]; 5,22:[23]; 5,23:[22, 26]; 5,24:[71]; 5,26:[23]; 5,27:[29]; 5,28:[29]; 5,29:[27, 28]; 5,31:[9]; 5,32:[103]; 5,33:[12]; 5,34:[101]; 5,36:[109]; 5,37:[13]; 5,38:[39]; 5,39:[38, 41]; 5,41:[39, 42]; 5,42:[41, 43]; 7,2:[3]; 7,3:[2]; 7,4:[13]; 7,5:[8]; 7,6:[16]; 7,8:[5]; 7,9:[19, 24]; 7,10:[12]; 7,11:[24, 34]; 7,12:[10]; 7,13:[4]; 7,15:[16]; 7,16:[6, 15]; 7,17:[50]; 7,18:[38]; 7,19:[9]; 7,20:[92]; 7,22:[61]; 7,23:[55]; 7,24:[9, 11, 26]; 7,25:[47, 83]; 7,26:[24, 58]; 11,2:[3]; 11,3:[2]; 11,4:[5]; 11,5:[4]; 11,6:[26]; 11,7:[24, 34]; 11,8:[23]; 11,9:[13, 30]; 11,10:[24, 28, 47]; 11,12:[49]; 11,13:[9, 19]; 11,14:[93]; 11,15:[102]; 13,2:[3]; 13,3:[2]; 13,4:[7]; 13,5:[37]; 13,6:[23, 28]; 13,7:[4]; 13,8:[25]; 13,9:[11]; 13,10:[28]; 13,11:[9, 19]; 13,12:[59]; 13,14:[155]",
+      "word": null
+    },
+    "pq_outside_lean_count": {
+      "auxiliary": false,
+      "key": "pq_outside_lean_count",
+      "note": "Remaining core coprime {p, q} pairs outside Lean-proved {5,41} and {5,42}",
+      "ratio": null,
+      "raw": "78",
+      "tex": "78",
+      "word": "seventy-eight"
+    },
+    "pq_outside_lean_states": {
+      "auxiliary": true,
+      "key": "pq_outside_lean_states",
+      "note": "Fresh BitmaskEngine memo states for the 78 outside-Lean coprime {p, q} pairs alone",
+      "ratio": null,
+      "raw": "188714",
+      "tex": "188{,}714",
+      "word": "one hundred eighty-eight thousand seven hundred fourteen"
+    },
+    "pruned_7_16_states": {
+      "auxiliary": false,
+      "key": "pruned_7_16_states",
+      "note": "Memoized DAG states for {7,16} with {2,3}-filter & ender pruning",
+      "ratio": null,
+      "raw": "390",
+      "tex": "390",
+      "word": "three hundred ninety"
+    },
+    "q6_2_obs": {
+      "auxiliary": false,
+      "key": "q6_2_obs",
+      "note": "Short gcd=2 obligations checked for 2Q_6",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "q7_2_obs": {
+      "auxiliary": false,
+      "key": "q7_2_obs",
+      "note": "Short gcd=2 obligations checked for 2Q_7",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "qm_checked": {
+      "auxiliary": false,
+      "key": "qm_checked",
+      "note": "Quiet enders Q_3..Q_8 checked",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "sg_f17_count": {
+      "auxiliary": false,
+      "key": "sg_f17_count",
+      "note": "Total numerical semigroups avoiding 1 with Frobenius <= 17",
+      "ratio": null,
+      "raw": "1249",
+      "tex": "1249",
+      "word": "one thousand two hundred forty-nine"
+    },
+    "sg_f17_enders": {
+      "auxiliary": false,
+      "key": "sg_f17_enders",
+      "note": "Weak-antisymmetric enders among Frobenius <= 17 semigroups",
+      "ratio": null,
+      "raw": "68",
+      "tex": "68",
+      "word": "sixty-eight"
+    },
+    "sg_f17_p_count": {
+      "auxiliary": false,
+      "key": "sg_f17_p_count",
+      "note": "P-positions among Frobenius <= 17 semigroups",
+      "ratio": null,
+      "raw": "245",
+      "tex": "245",
+      "word": "two hundred forty-five"
+    },
+    "sg_f17_q_enders": {
+      "auxiliary": false,
+      "key": "sg_f17_q_enders",
+      "note": "Nonterminal (t >= 2) quiet enders among Frobenius <= 17 semigroups",
+      "ratio": null,
+      "raw": "45",
+      "tex": "45",
+      "word": "forty-five"
+    },
+    "shift_dp_hi": {
+      "auxiliary": false,
+      "key": "shift_dp_hi",
+      "note": "input_param: upper k1 bound for explicit shift-invariance DP check",
+      "ratio": null,
+      "raw": "48",
+      "tex": "48",
+      "word": "forty-eight"
+    },
+    "shift_dp_lo": {
+      "auxiliary": false,
+      "key": "shift_dp_lo",
+      "note": "input_param: lower k1 bound for explicit shift-invariance DP check",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "w5_41_a": {
+      "auxiliary": false,
+      "key": "w5_41_a",
+      "note": "Smaller winning move for {5,41}",
+      "ratio": null,
+      "raw": "39",
+      "tex": "39",
+      "word": "thirty-nine"
+    },
+    "w5_41_b": {
+      "auxiliary": false,
+      "key": "w5_41_b",
+      "note": "Larger winning move for {5,41}",
+      "ratio": null,
+      "raw": "42",
+      "tex": "42",
+      "word": "forty-two"
+    },
+    "w5_42_a": {
+      "auxiliary": false,
+      "key": "w5_42_a",
+      "note": "Smaller winning move for {5,42}",
+      "ratio": null,
+      "raw": "41",
+      "tex": "41",
+      "word": "forty-one"
+    },
+    "w5_42_b": {
+      "auxiliary": false,
+      "key": "w5_42_b",
+      "note": "Larger winning move for {5,42}",
+      "ratio": null,
+      "raw": "43",
+      "tex": "43",
+      "word": "forty-three"
+    }
+  }
+}
