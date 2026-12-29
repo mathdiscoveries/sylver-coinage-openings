@@ -371,7 +371,7 @@ def main() -> None:
     e.emit("boyers_x13_rep1", x13_wins[0], note="Smaller winning move for Boyers s=1 counterexample")
     e.emit("boyers_x13_rep2", x13_wins[1], note="Larger winning move for Boyers s=1 counterexample")
 
-    # Delta_5 and Delta_6 permutation check on q=1..10
+    # Tail maps T_5 and T_6: permutation check on q=1..10
     blocks_checked = 0
     for q in range(1, 11):
         base_k = 6 * q + 4
@@ -385,7 +385,7 @@ def main() -> None:
             imgs6.append(cand6[0])
         assert sorted(imgs5) == list(range(base_k, base_k + 6))
         assert sorted(imgs6) == list(range(base_k, base_k + 6))
-        # Verify Delta_5 (4, 2) cycle partition on block and Delta_6 single 6-cycle
+        # Verify the (4, 2) cycle partition of T_5 and the single 6-cycle of T_6 on the block
         assert imgs5[0] == base_k + 3 and imgs5[3] == base_k + 5 and imgs5[5] == base_k + 2 and imgs5[2] == base_k
         assert imgs5[1] == base_k + 4 and imgs5[4] == base_k + 1
         cur = base_k
@@ -488,7 +488,7 @@ def main() -> None:
     assert eng.is_p(g_2q8_5) is True
     e.emit("q6_2_obs", c2q6_e + c2q6_o, note="Short gcd=2 obligations checked for 2Q_6")
     e.emit("q7_2_obs", c2q7_e + c2q7_o, note="Short gcd=2 obligations checked for 2Q_7")
-    e.emit("frob_2q8_5", frob_2q8_5, note="Frobenius of <5, 16..28>")
+    e.emit("frob_2q8_5", frob_2q8_5, note="Frobenius of <5, 16, 18, 20, 22, 24, 26, 28>")
 
     # Blok M_{a,b} for 1 <= b < a <= 8 (28 instances)
     blok_count = 0

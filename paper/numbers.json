@@ -174,7 +174,7 @@
     "frob_2q8_5": {
       "auxiliary": false,
       "key": "frob_2q8_5",
-      "note": "Frobenius of <5, 16..28>",
+      "note": "Frobenius of <5, 16, 18, 20, 22, 24, 26, 28>",
       "ratio": null,
       "raw": "19",
       "tex": "19",
